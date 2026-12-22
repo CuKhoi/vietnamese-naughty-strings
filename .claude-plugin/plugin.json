@@ -1,6 +1,6 @@
 {
   "name": "vietnamese-naughty-strings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Test a project with Vietnamese names, addresses, money and dates that often break software.",
   "author": { "name": "Võ Cự Khôi" },
   "repository": "https://github.com/CuKhoi/vietnamese-naughty-strings",
