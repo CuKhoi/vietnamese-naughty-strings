@@ -1,0 +1,57 @@
+# Vietnamese diacritics and Unicode.
+# Write anything that is not plain NFC (combining marks, invisible characters)
+# as \uXXXX, so that no editor can silently change it.
+
+[[case]]
+id = "unicode-001"
+input = "Ho\u0300a"
+why = "Chữ \"Hòa\" ở dạng NFD: chữ o và dấu huyền là hai mã riêng. Nhìn giống hệt dạng NFC nhưng so bằng === thì khác nhau, nên đăng nhập, tìm kiếm và chống trùng đều có thể sai."
+why_en = "\"Hòa\" in NFD: the letter o and the grave accent are two code points. It looks identical to the NFC form but fails ===, which breaks login, search and duplicate checks."
+level = "fact"
+check = { op = "same_text", other = "Hòa", expected = true }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-002"
+input = "Đặng Đình Đức"
+why = "Cách bỏ dấu quen thuộc là chuyển sang NFD rồi xóa dấu, nhưng Đ/đ không tách được thành D cộng dấu. Kết quả còn sót chữ Đ."
+why_en = "The usual trick is NFD followed by deleting combining marks, but Đ/đ has no decomposition, so the Đ stays behind."
+level = "fact"
+check = { op = "strip_marks", expected = "Dang Dinh Duc" }
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-003"
+input = "Ánh"
+why = "Sắp xếp theo mã Unicode đẩy Á (U+00C1) xuống sau mọi chữ A-Z, nên \"Ánh\" đứng sau \"Em\"."
+why_en = "Sorting by code point puts Á (U+00C1) after every A-Z letter, so \"Ánh\" lands after \"Em\"."
+level = "fact"
+check = { op = "sort", others = ["Đạt", "Dũng", "Em", "An"], expected = ["An", "Ánh", "Dũng", "Đạt", "Em"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-004"
+input = "Nguye\u0302\u0303n"
+why = "Tên có 6 chữ nhưng ở dạng NFD là 8 mã. Giới hạn độ dài tính theo mã hoặc byte sẽ từ chối tên hợp lệ."
+why_en = "Six visible letters, but eight code points in NFD. A length limit counted in code points or bytes rejects valid names."
+level = "fact"
+check = { op = "length", expected = { graphemes = 6, codepoints = 8, utf16 = 8, utf8 = 10 } }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-005"
+input = "Hie\u0302\u0301u"
+why = "Cắt chuỗi theo số mã có thể cắt ngay giữa chữ ế, làm rơi dấu: \"Hiế\" thành \"Hiê\" hoặc \"Hie\"."
+why_en = "Cutting by code point can split the letter ế and drop its marks: \"Hiế\" becomes \"Hiê\" or \"Hie\"."
+level = "fact"
+check = { op = "truncate", max = 3, expected = "Hie\u0302\u0301" }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-006"
+input = "nguyễn thị ngọc ánh"
+why = "Hàm viết hoa chỉ biết ASCII bỏ qua các chữ có dấu, ra \"NGUYễN THị NGọC áNH\"."
+why_en = "An ASCII-only uppercase function skips accented letters and yields \"NGUYễN THị NGọC áNH\"."
+level = "fact"
+check = { op = "upper", expected = "NGUYỄN THỊ NGỌC ÁNH" }
+sources = ["unicodedata"]

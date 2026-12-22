@@ -1,0 +1,12 @@
+{
+  "name": "vietnamese-naughty-strings",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "test": "python3 tests/check.py && node tests/check.mjs"
+  }
+}

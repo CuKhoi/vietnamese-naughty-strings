@@ -1,0 +1,21 @@
+# Sources cited by the cases. Key = short name used in `sources = [...]`.
+
+[uax15]
+title = "Unicode Standard Annex #15: Unicode Normalization Forms"
+url = "https://www.unicode.org/reports/tr15/"
+
+[unicodedata]
+title = "Unicode Character Database: UnicodeData.txt"
+url = "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+
+[cldr-collation]
+title = "Unicode CLDR: Vietnamese collation (vi.xml)"
+url = "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+
+[cldr-vi]
+title = "Unicode CLDR: Vietnamese locale data (vi.xml)"
+url = "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+
+[tzdb]
+title = "IANA Time Zone Database: asia"
+url = "https://data.iana.org/time-zones/tzdb/asia"

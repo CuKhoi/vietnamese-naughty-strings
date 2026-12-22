@@ -1,0 +1,18 @@
+# Phone numbers, citizen IDs and vehicle plates.
+[[case]]
+id = "identity-001"
+input = "001300000001"
+why = "Số căn cước có 12 chữ số và có thể bắt đầu bằng số 0. Lưu thành kiểu số sẽ mất số 0 đầu. Số này là số giả."
+why_en = "A citizen ID has 12 digits and may start with 0. Storing it as a number drops the leading zeros. This number is made up."
+level = "fact"
+check = { op = "parse_citizen_id", expected = { province = "001", gender = "female", birth_year = 2000 } }
+sources = ["uax15"]
+
+[[case]]
+id = "identity-002"
+input = "+84 912 345 678"
+why = "Mã nước +84 thay cho số 0 đầu. Regex chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "+84 replaces the leading 0. A pattern that only accepts numbers starting with 0 rejects it. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", expected = "+84912345678" }
+sources = ["uax15"]

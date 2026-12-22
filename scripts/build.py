@@ -1,0 +1,105 @@
+"""Build the dataset without changing the spelling or normalization of any value."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+import tomllib
+import unicodedata as ud
+
+ROOT = Path(__file__).resolve().parents[1]
+CATEGORIES = ("name", "unicode", "address", "identity", "money", "datetime")
+
+
+def validate_source(text, filename):
+    case_id = "source"
+    for number, line in enumerate(text.splitlines(), 1):
+        match = re.match(r'\s*id\s*=\s*"([^"]+)"', line)
+        if match:
+            case_id = match[1]
+        for char in line:
+            category = ud.category(char)
+            if (category.startswith("M") or category == "Cf"
+                    or (category == "Zs" and char != " ")):
+                raise ValueError(
+                    f"{filename}:{number} [{case_id}]: raw U+{ord(char):04X}; use a Unicode escape"
+                )
+        if ud.normalize("NFC", line) != line:
+            raise ValueError(f"{filename}:{number} [{case_id}]: raw text is not NFC")
+
+
+def read_source(path):
+    text = path.read_bytes().decode("utf-8")
+    validate_source(text, path)
+    return tomllib.loads(text)
+
+
+def escape(value):
+    result = []
+    for char in value:
+        if char in '\\"':
+            result.append("\\" + char)
+        elif " " <= char <= "~":
+            result.append(char)
+        else:
+            units = char.encode("utf-16-be")
+            result.extend(f"\\u{int.from_bytes(units[i:i + 2], 'big'):04X}"
+                          for i in range(0, len(units), 2))
+    return "".join(result)
+
+
+def generate(root=ROOT):
+    source_file = root / "data/sources.toml"
+    sources = read_source(source_file)
+    cases = []
+    for category in CATEGORIES:
+        path = root / f"data/{category}.toml"
+        for raw in read_source(path)["case"]:
+            case_id = raw.get("id", "missing id")
+            if not isinstance(case_id, str) or not re.fullmatch(re.escape(category) + r"-[0-9]{3}", case_id):
+                raise ValueError(f"{path} [{case_id}]: id must be {category}-NNN")
+            case = {"id": case_id, "category": category, "input": raw["input"],
+                    "escaped": escape(raw["input"])}
+            for key in ("why", "why_en", "level", "check", "options", "options_en"):
+                if key in raw:
+                    case[key] = raw[key]
+            case["sources"] = []
+            for key in raw.get("sources", []):
+                if key not in sources:
+                    raise ValueError(f"{path} [{case_id}]: unknown source key {key!r}")
+                source = sources[key]
+                case["sources"].append({"title": source["title"], "url": source["url"]})
+            cases.append(case)
+    return {
+        "vietnamese-naughty-strings.json": (json.dumps(cases, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+        "vietnamese-naughty-strings.txt": "".join(c["input"] + "\n" for c in cases).encode("utf-8"),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="compare dist without writing")
+    args = parser.parse_args()
+    try:
+        outputs = generate()
+        different = []
+        for name, content in outputs.items():
+            path = ROOT / "dist" / name
+            if args.check:
+                if not path.exists() or path.read_bytes() != content:
+                    different.append(f"dist/{name}")
+            else:
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(content)
+        if different:
+            raise ValueError("generated files differ: " + ", ".join(different))
+    except (ValueError, OSError, KeyError) as error:
+        print(f"build: {error}", file=sys.stderr)
+        return 1
+    print("build: dist is current" if args.check else "build: wrote 2 files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

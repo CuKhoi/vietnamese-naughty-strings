@@ -1,0 +1,19 @@
+# Dates and times.
+
+[[case]]
+id = "datetime-001"
+input = "03/04/2025"
+why = "Tiếng Việt viết ngày trước tháng sau: đây là ngày 3 tháng 4. new Date(\"03/04/2025\") trong JavaScript hiểu thành ngày 4 tháng 3."
+why_en = "Vietnamese dates are day first: this is 3 April. JavaScript's new Date(\"03/04/2025\") reads it as 4 March."
+level = "fact"
+check = { op = "parse_date", expected = "2025-04-03" }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "datetime-002"
+input = "01/01/2025 06:30"
+why = "Việt Nam ở UTC+7. Đổi sang UTC thì giờ này rơi vào ngày hôm trước, cũng là năm trước, nên báo cáo theo ngày UTC bị lệch."
+why_en = "Vietnam is UTC+7. In UTC this moment falls on the previous day, and the previous year, so reports grouped by UTC date are off."
+level = "fact"
+check = { op = "to_utc", expected = "2024-12-31T23:30:00Z" }
+sources = ["tzdb"]

@@ -1,0 +1,554 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^(name|unicode|address|identity|money|datetime)-[0-9]{3}(?![\\s\\S])"
+      },
+      "category": {
+        "enum": [
+          "name",
+          "unicode",
+          "address",
+          "identity",
+          "money",
+          "datetime"
+        ]
+      },
+      "input": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]+(?![\\s\\S])"
+      },
+      "escaped": {
+        "type": "string"
+      },
+      "why": {
+        "type": "string",
+        "minLength": 1
+      },
+      "why_en": {
+        "type": "string",
+        "minLength": 1
+      },
+      "level": {
+        "enum": [
+          "fact",
+          "choice"
+        ]
+      },
+      "check": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "same_text"
+              },
+              "other": {
+                "type": "string"
+              },
+              "expected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "op",
+              "other",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "nfc"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "nfd"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "strip_marks"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "upper"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "lower"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "round_trip"
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "length"
+              },
+              "expected": {
+                "type": "object",
+                "properties": {
+                  "graphemes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "codepoints": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "utf16": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "utf8": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "graphemes",
+                  "codepoints",
+                  "utf16",
+                  "utf8"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "truncate"
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "expected": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "op",
+              "max",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "sort"
+              },
+              "others": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "expected": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "op",
+              "others",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "valid_name"
+              },
+              "expected": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "parse_money"
+              },
+              "expected": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "parse_date"
+              },
+              "expected": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "to_utc"
+              },
+              "expected": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z(?![\\s\\S])"
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "phone_e164"
+              },
+              "expected": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "parse_citizen_id"
+              },
+              "expected": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "province": {
+                        "type": "string",
+                        "pattern": "^[0-9]{3}(?![\\s\\S])"
+                      },
+                      "gender": {
+                        "enum": [
+                          "male",
+                          "female"
+                        ]
+                      },
+                      "birth_year": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "province",
+                      "gender",
+                      "birth_year"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "split_address"
+              },
+              "levels": {
+                "const": 2
+              },
+              "expected": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "detail": {
+                        "type": "string"
+                      },
+                      "commune": {
+                        "type": "string"
+                      },
+                      "province": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "detail",
+                      "commune",
+                      "province"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "levels",
+              "expected"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "split_address"
+              },
+              "levels": {
+                "const": 3
+              },
+              "expected": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "detail": {
+                        "type": "string"
+                      },
+                      "commune": {
+                        "type": "string"
+                      },
+                      "district": {
+                        "type": "string"
+                      },
+                      "province": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "detail",
+                      "commune",
+                      "district",
+                      "province"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "levels",
+              "expected"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "options": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2
+      },
+      "options_en": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "title",
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "id",
+      "category",
+      "input",
+      "escaped",
+      "why",
+      "why_en",
+      "level",
+      "sources"
+    ],
+    "additionalProperties": false,
+    "oneOf": [
+      {
+        "properties": {
+          "level": {
+            "const": "fact"
+          },
+          "sources": {
+            "minItems": 1
+          },
+          "options": false,
+          "options_en": false
+        },
+        "required": [
+          "check"
+        ]
+      },
+      {
+        "properties": {
+          "level": {
+            "const": "choice"
+          },
+          "check": false
+        },
+        "required": [
+          "options",
+          "options_en"
+        ]
+      }
+    ]
+  }
+}

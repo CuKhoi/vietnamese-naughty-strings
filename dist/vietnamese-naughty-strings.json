@@ -1,0 +1,314 @@
+[
+  {
+    "id": "name-001",
+    "category": "name",
+    "input": "H'Hen Niê",
+    "escaped": "H'Hen Ni\\u00EA",
+    "why": "Dấu nháy là một phần của tên người Ê Đê. Biểu thức /^[a-zA-ZÀ-ỹ\\s]+$/ không cho phép dấu nháy nên từ chối tên này.",
+    "why_en": "The apostrophe is part of this Ê Đê name. The pattern /^[a-zA-ZÀ-ỹ\\s]+$/ has no apostrophe, so it rejects the name.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "name-002",
+    "category": "name",
+    "input": "H’Hen Niê",
+    "escaped": "H\\u2019Hen Ni\\u00EA",
+    "why": "Bàn phím điện thoại hay tự đổi dấu nháy thẳng ' (U+0027) thành nháy cong ’ (U+2019). Unicode coi đây là hai ký tự khác nhau, chuẩn hóa NFC không gộp lại.",
+    "why_en": "Phone keyboards often turn the straight ' (U+0027) into a curly ’ (U+2019). Unicode treats them as different characters and NFC does not merge them.",
+    "level": "choice",
+    "options": [
+      "Giữ nguyên khi hiển thị, quy về một loại nháy khi tìm kiếm và chống trùng.",
+      "Quy về một loại nháy ngay khi lưu, áp dụng cho mọi nguồn nhập."
+    ],
+    "options_en": [
+      "Keep it for display; fold both apostrophes to one form for search and duplicate checks.",
+      "Fold to one form on save, consistently for every input channel."
+    ],
+    "sources": []
+  },
+  {
+    "id": "unicode-001",
+    "category": "unicode",
+    "input": "Hòa",
+    "escaped": "Ho\\u0300a",
+    "why": "Chữ \"Hòa\" ở dạng NFD: chữ o và dấu huyền là hai mã riêng. Nhìn giống hệt dạng NFC nhưng so bằng === thì khác nhau, nên đăng nhập, tìm kiếm và chống trùng đều có thể sai.",
+    "why_en": "\"Hòa\" in NFD: the letter o and the grave accent are two code points. It looks identical to the NFC form but fails ===, which breaks login, search and duplicate checks.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Hòa",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-002",
+    "category": "unicode",
+    "input": "Đặng Đình Đức",
+    "escaped": "\\u0110\\u1EB7ng \\u0110\\u00ECnh \\u0110\\u1EE9c",
+    "why": "Cách bỏ dấu quen thuộc là chuyển sang NFD rồi xóa dấu, nhưng Đ/đ không tách được thành D cộng dấu. Kết quả còn sót chữ Đ.",
+    "why_en": "The usual trick is NFD followed by deleting combining marks, but Đ/đ has no decomposition, so the Đ stays behind.",
+    "level": "fact",
+    "check": {
+      "op": "strip_marks",
+      "expected": "Dang Dinh Duc"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-003",
+    "category": "unicode",
+    "input": "Ánh",
+    "escaped": "\\u00C1nh",
+    "why": "Sắp xếp theo mã Unicode đẩy Á (U+00C1) xuống sau mọi chữ A-Z, nên \"Ánh\" đứng sau \"Em\".",
+    "why_en": "Sorting by code point puts Á (U+00C1) after every A-Z letter, so \"Ánh\" lands after \"Em\".",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "Đạt",
+        "Dũng",
+        "Em",
+        "An"
+      ],
+      "expected": [
+        "An",
+        "Ánh",
+        "Dũng",
+        "Đạt",
+        "Em"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-004",
+    "category": "unicode",
+    "input": "Nguyễn",
+    "escaped": "Nguye\\u0302\\u0303n",
+    "why": "Tên có 6 chữ nhưng ở dạng NFD là 8 mã. Giới hạn độ dài tính theo mã hoặc byte sẽ từ chối tên hợp lệ.",
+    "why_en": "Six visible letters, but eight code points in NFD. A length limit counted in code points or bytes rejects valid names.",
+    "level": "fact",
+    "check": {
+      "op": "length",
+      "expected": {
+        "graphemes": 6,
+        "codepoints": 8,
+        "utf16": 8,
+        "utf8": 10
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-005",
+    "category": "unicode",
+    "input": "Hiếu",
+    "escaped": "Hie\\u0302\\u0301u",
+    "why": "Cắt chuỗi theo số mã có thể cắt ngay giữa chữ ế, làm rơi dấu: \"Hiế\" thành \"Hiê\" hoặc \"Hie\".",
+    "why_en": "Cutting by code point can split the letter ế and drop its marks: \"Hiế\" becomes \"Hiê\" or \"Hie\".",
+    "level": "fact",
+    "check": {
+      "op": "truncate",
+      "max": 3,
+      "expected": "Hiế"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-006",
+    "category": "unicode",
+    "input": "nguyễn thị ngọc ánh",
+    "escaped": "nguy\\u1EC5n th\\u1ECB ng\\u1ECDc \\u00E1nh",
+    "why": "Hàm viết hoa chỉ biết ASCII bỏ qua các chữ có dấu, ra \"NGUYễN THị NGọC áNH\".",
+    "why_en": "An ASCII-only uppercase function skips accented letters and yields \"NGUYễN THị NGọC áNH\".",
+    "level": "fact",
+    "check": {
+      "op": "upper",
+      "expected": "NGUYỄN THỊ NGỌC ÁNH"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "address-001",
+    "category": "address",
+    "input": "12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh",
+    "escaped": "12/3/4A L\\u00EA L\\u1EE3i, Ph\\u01B0\\u1EDDng S\\u00E0i G\\u00F2n, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Từ 1/7/2025 địa chỉ chỉ còn hai cấp dưới tên đường: xã/phường rồi tỉnh/thành phố. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng.",
+    "why_en": "Since 1 July 2025 only two levels follow the street: commune, then province. A form that requires a district blocks a correct address.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "12/3/4A Lê Lợi",
+        "commune": "Phường Sài Gòn",
+        "province": "Thành phố Hồ Chí Minh"
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "identity-001",
+    "category": "identity",
+    "input": "001300000001",
+    "escaped": "001300000001",
+    "why": "Số căn cước có 12 chữ số và có thể bắt đầu bằng số 0. Lưu thành kiểu số sẽ mất số 0 đầu. Số này là số giả.",
+    "why_en": "A citizen ID has 12 digits and may start with 0. Storing it as a number drops the leading zeros. This number is made up.",
+    "level": "fact",
+    "check": {
+      "op": "parse_citizen_id",
+      "expected": {
+        "province": "001",
+        "gender": "female",
+        "birth_year": 2000
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "identity-002",
+    "category": "identity",
+    "input": "+84 912 345 678",
+    "escaped": "+84 912 345 678",
+    "why": "Mã nước +84 thay cho số 0 đầu. Regex chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "+84 replaces the leading 0. A pattern that only accepts numbers starting with 0 rejects it. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": "+84912345678"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "money-001",
+    "category": "money",
+    "input": "1.500.000",
+    "escaped": "1.500.000",
+    "why": "Tiếng Việt dùng dấu chấm để ngăn hàng nghìn. parseFloat(\"1.500.000\") ra 1.5, một triệu rưỡi thành một đồng rưỡi.",
+    "why_en": "Vietnamese groups thousands with dots. parseFloat(\"1.500.000\") returns 1.5, turning one and a half million into one and a half.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-002",
+    "category": "money",
+    "input": "1,5 triệu",
+    "escaped": "1,5 tri\\u1EC7u",
+    "why": "Dấu phẩy là dấu thập phân. Xóa dấu phẩy như kiểu Anh Mỹ sẽ ra 15 triệu.",
+    "why_en": "The comma is the decimal separator. Deleting it, as US-style parsers do, yields 15 million.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-001",
+    "category": "datetime",
+    "input": "03/04/2025",
+    "escaped": "03/04/2025",
+    "why": "Tiếng Việt viết ngày trước tháng sau: đây là ngày 3 tháng 4. new Date(\"03/04/2025\") trong JavaScript hiểu thành ngày 4 tháng 3.",
+    "why_en": "Vietnamese dates are day first: this is 3 April. JavaScript's new Date(\"03/04/2025\") reads it as 4 March.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2025-04-03"
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-002",
+    "category": "datetime",
+    "input": "01/01/2025 06:30",
+    "escaped": "01/01/2025 06:30",
+    "why": "Việt Nam ở UTC+7. Đổi sang UTC thì giờ này rơi vào ngày hôm trước, cũng là năm trước, nên báo cáo theo ngày UTC bị lệch.",
+    "why_en": "Vietnam is UTC+7. In UTC this moment falls on the previous day, and the previous year, so reports grouped by UTC date are off.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "2024-12-31T23:30:00Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  }
+]

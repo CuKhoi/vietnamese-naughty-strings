@@ -1,0 +1,19 @@
+# Personal names. The names are fine; it is the software that needs fixing.
+
+[[case]]
+id = "name-001"
+input = "H'Hen Niê"
+why = "Dấu nháy là một phần của tên người Ê Đê. Biểu thức /^[a-zA-ZÀ-ỹ\\s]+$/ không cho phép dấu nháy nên từ chối tên này."
+why_en = "The apostrophe is part of this Ê Đê name. The pattern /^[a-zA-ZÀ-ỹ\\s]+$/ has no apostrophe, so it rejects the name."
+level = "fact"
+check = { op = "valid_name", expected = true }
+sources = ["uax15"]
+
+[[case]]
+id = "name-002"
+input = "H’Hen Niê"
+why = "Bàn phím điện thoại hay tự đổi dấu nháy thẳng ' (U+0027) thành nháy cong ’ (U+2019). Unicode coi đây là hai ký tự khác nhau, chuẩn hóa NFC không gộp lại."
+why_en = "Phone keyboards often turn the straight ' (U+0027) into a curly ’ (U+2019). Unicode treats them as different characters and NFC does not merge them."
+level = "choice"
+options = ["Giữ nguyên khi hiển thị, quy về một loại nháy khi tìm kiếm và chống trùng.", "Quy về một loại nháy ngay khi lưu, áp dụng cho mọi nguồn nhập."]
+options_en = ["Keep it for display; fold both apostrophes to one form for search and duplicate checks.", "Fold to one form on save, consistently for every input channel."]

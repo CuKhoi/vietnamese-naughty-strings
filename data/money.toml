@@ -1,0 +1,19 @@
+# Money.
+
+[[case]]
+id = "money-001"
+input = "1.500.000"
+why = "Tiếng Việt dùng dấu chấm để ngăn hàng nghìn. parseFloat(\"1.500.000\") ra 1.5, một triệu rưỡi thành một đồng rưỡi."
+why_en = "Vietnamese groups thousands with dots. parseFloat(\"1.500.000\") returns 1.5, turning one and a half million into one and a half."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "money-002"
+input = "1,5 triệu"
+why = "Dấu phẩy là dấu thập phân. Xóa dấu phẩy như kiểu Anh Mỹ sẽ ra 15 triệu."
+why_en = "The comma is the decimal separator. Deleting it, as US-style parsers do, yields 15 million."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["cldr-vi"]

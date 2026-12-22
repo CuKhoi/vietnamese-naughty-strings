@@ -1,0 +1,9 @@
+# Addresses.
+[[case]]
+id = "address-001"
+input = "12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh"
+why = "Từ 1/7/2025 địa chỉ chỉ còn hai cấp dưới tên đường: xã/phường rồi tỉnh/thành phố. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng."
+why_en = "Since 1 July 2025 only two levels follow the street: commune, then province. A form that requires a district blocks a correct address."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "12/3/4A Lê Lợi", commune = "Phường Sài Gòn", province = "Thành phố Hồ Chí Minh" } }
+sources = ["uax15"]
