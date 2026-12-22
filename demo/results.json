@@ -1,0 +1,2098 @@
+{
+  "before": {
+    "passed": 30,
+    "failed": 63,
+    "skipped": 63,
+    "cases": [
+      {
+        "id": "name-001",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "name-002",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-003",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "name-004",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "name-005",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "name-006",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-007",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-008",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-009",
+        "status": "failed",
+        "got": null,
+        "expected": 12
+      },
+      {
+        "id": "name-010",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-011",
+        "status": "passed",
+        "got": "Adrong",
+        "expected": "Adrong"
+      },
+      {
+        "id": "name-012",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "name-013",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-016",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-017",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-018",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "name-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-023",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-024",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-025",
+        "status": "passed",
+        "got": 47,
+        "expected": 47
+      },
+      {
+        "id": "name-026",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "name-027",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-028",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-029",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "name-030",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "name-031",
+        "status": "failed",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "unicode-001",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "unicode-002",
+        "status": "failed",
+        "got": "Đang Đinh Đuc",
+        "expected": "Dang Dinh Duc"
+      },
+      {
+        "id": "unicode-003",
+        "status": "failed",
+        "got": [
+          "An",
+          "Dũng",
+          "Em",
+          "Ánh",
+          "Đạt"
+        ],
+        "expected": [
+          "An",
+          "Ánh",
+          "Dũng",
+          "Đạt",
+          "Em"
+        ]
+      },
+      {
+        "id": "unicode-004",
+        "status": "failed",
+        "got": 8,
+        "expected": 6
+      },
+      {
+        "id": "unicode-005",
+        "status": "failed",
+        "got": "Hie",
+        "expected": "Hiế"
+      },
+      {
+        "id": "unicode-006",
+        "status": "passed",
+        "got": "NGUYỄN THỊ NGỌC ÁNH",
+        "expected": "NGUYỄN THỊ NGỌC ÁNH"
+      },
+      {
+        "id": "unicode-007",
+        "status": "failed",
+        "got": "Tiếng Việt",
+        "expected": "Tiếng Việt"
+      },
+      {
+        "id": "unicode-008",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "unicode-009",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "unicode-010",
+        "status": "failed",
+        "got": false,
+        "expected": true
+      },
+      {
+        "id": "unicode-011",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-012",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-013",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-015",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-017",
+        "status": "failed",
+        "got": "đuong Đe La Thanh",
+        "expected": "duong De La Thanh"
+      },
+      {
+        "id": "unicode-018",
+        "status": "passed",
+        "got": "Truong",
+        "expected": "Truong"
+      },
+      {
+        "id": "unicode-019",
+        "status": "skipped",
+        "reason": "No form field for lower."
+      },
+      {
+        "id": "unicode-020",
+        "status": "passed",
+        "got": "ĐỖ Ư Ơ Ă",
+        "expected": "ĐỖ Ư Ơ Ă"
+      },
+      {
+        "id": "unicode-021",
+        "status": "failed",
+        "got": [
+          "ma",
+          "mà",
+          "má",
+          "mã",
+          "mạ",
+          "mả"
+        ],
+        "expected": [
+          "ma",
+          "mà",
+          "mả",
+          "mã",
+          "má",
+          "mạ"
+        ]
+      },
+      {
+        "id": "unicode-022",
+        "status": "failed",
+        "got": [
+          "at",
+          "ba",
+          "ân",
+          "ăn"
+        ],
+        "expected": [
+          "at",
+          "ăn",
+          "ân",
+          "ba"
+        ]
+      },
+      {
+        "id": "unicode-023",
+        "status": "failed",
+        "got": [
+          "da",
+          "dùng",
+          "em",
+          "đá"
+        ],
+        "expected": [
+          "da",
+          "dùng",
+          "đá",
+          "em"
+        ]
+      },
+      {
+        "id": "unicode-024",
+        "status": "failed",
+        "got": [
+          "oan",
+          "ong",
+          "ông",
+          "ơn",
+          "ốc"
+        ],
+        "expected": [
+          "oan",
+          "ong",
+          "ốc",
+          "ông",
+          "ơn"
+        ]
+      },
+      {
+        "id": "unicode-025",
+        "status": "failed",
+        "got": [
+          "ung",
+          "uy",
+          "vai",
+          "ưa"
+        ],
+        "expected": [
+          "ung",
+          "uy",
+          "ưa",
+          "vai"
+        ]
+      },
+      {
+        "id": "unicode-026",
+        "status": "failed",
+        "got": [
+          "ban",
+          "bang",
+          "bàn",
+          "bán"
+        ],
+        "expected": [
+          "ban",
+          "bàn",
+          "bán",
+          "bang"
+        ]
+      },
+      {
+        "id": "unicode-027",
+        "status": "passed",
+        "got": [
+          "An",
+          "Ánh",
+          "Bình",
+          "Em"
+        ],
+        "expected": [
+          "An",
+          "Ánh",
+          "Bình",
+          "Em"
+        ]
+      },
+      {
+        "id": "unicode-028",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-029",
+        "status": "passed",
+        "got": 6,
+        "expected": 6
+      },
+      {
+        "id": "unicode-030",
+        "status": "failed",
+        "got": 3,
+        "expected": 1
+      },
+      {
+        "id": "unicode-031",
+        "status": "passed",
+        "got": "Đườ",
+        "expected": "Đườ"
+      },
+      {
+        "id": "unicode-032",
+        "status": "failed",
+        "got": "Trư",
+        "expected": "Trườ"
+      },
+      {
+        "id": "unicode-033",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "unicode-034",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "unicode-035",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-036",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-037",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-038",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-039",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-040",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-001",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "12/3/4A Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-002",
+        "status": "passed",
+        "got": {
+          "detail": "12 Lê Lợi",
+          "commune": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "12 Lê Lợi",
+          "commune": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-003",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-004",
+        "status": "passed",
+        "got": {
+          "detail": "15 Hạ Long",
+          "commune": "Phường Thắng Tam",
+          "district": "Thành phố Vũng Tàu",
+          "province": "Tỉnh Bà Rịa - Vũng Tàu"
+        },
+        "expected": {
+          "detail": "15 Hạ Long",
+          "commune": "Phường Thắng Tam",
+          "district": "Thành phố Vũng Tàu",
+          "province": "Tỉnh Bà Rịa - Vũng Tàu"
+        }
+      },
+      {
+        "id": "address-005",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "Bến Đầm",
+          "commune": "Đặc khu Côn Đảo",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-006",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "20A Trần Phú",
+          "commune": "Phường 1 Bảo Lộc",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-007",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "8 Trần Phú",
+          "commune": "Phường B’Lao",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-008",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-009",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-010",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "Thôn 3",
+          "commune": "Xã Ea H’Leo",
+          "province": "Tỉnh Đắk Lắk"
+        }
+      },
+      {
+        "id": "address-011",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "Thôn 1",
+          "commune": "Xã Ia O",
+          "province": "Tỉnh Gia Lai"
+        }
+      },
+      {
+        "id": "address-012",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "",
+          "commune": "Phường Xuân Hương - Đà Lạt",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-013",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-014",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "detail": "20-1 Trần Phú",
+          "commune": "Phường Vũng Tàu",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-015",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-001",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "province": "001",
+          "gender": "female",
+          "birth_year": 2000
+        }
+      },
+      {
+        "id": "identity-002",
+        "status": "failed",
+        "got": null,
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-003",
+        "status": "failed",
+        "got": null,
+        "expected": {
+          "province": "079",
+          "gender": "male",
+          "birth_year": 1999
+        }
+      },
+      {
+        "id": "identity-004",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-005",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-006",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-007",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-008",
+        "status": "failed",
+        "got": null,
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-009",
+        "status": "failed",
+        "got": null,
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-010",
+        "status": "failed",
+        "got": null,
+        "expected": "+842101234567"
+      },
+      {
+        "id": "identity-011",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-012",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-013",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-016",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-017",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-018",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-019",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-001",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000
+      },
+      {
+        "id": "money-002",
+        "status": "failed",
+        "got": 1,
+        "expected": 1500000
+      },
+      {
+        "id": "money-003",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500
+      },
+      {
+        "id": "money-004",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000
+      },
+      {
+        "id": "money-005",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000
+      },
+      {
+        "id": "money-006",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000
+      },
+      {
+        "id": "money-007",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000
+      },
+      {
+        "id": "money-008",
+        "status": "failed",
+        "got": 2.3,
+        "expected": 2300000000
+      },
+      {
+        "id": "money-009",
+        "status": "failed",
+        "got": 2,
+        "expected": 2300000000
+      },
+      {
+        "id": "money-010",
+        "status": "failed",
+        "got": 1,
+        "expected": 1500000
+      },
+      {
+        "id": "money-011",
+        "status": "failed",
+        "got": 0,
+        "expected": 500000000
+      },
+      {
+        "id": "money-012",
+        "status": "failed",
+        "got": 1.5,
+        "expected": 1500000000000
+      },
+      {
+        "id": "money-013",
+        "status": "failed",
+        "got": -1.5,
+        "expected": -1500000
+      },
+      {
+        "id": "money-014",
+        "status": "failed",
+        "got": 1.5,
+        "expected": null
+      },
+      {
+        "id": "money-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-023",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-024",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-001",
+        "status": "failed",
+        "got": "2025-03-03",
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-002",
+        "status": "passed",
+        "got": "2024-12-31T23:30:00Z",
+        "expected": "2024-12-31T23:30:00Z"
+      },
+      {
+        "id": "datetime-003",
+        "status": "failed",
+        "got": null,
+        "expected": "2025-12-31"
+      },
+      {
+        "id": "datetime-004",
+        "status": "failed",
+        "got": "2025-03-03",
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-005",
+        "status": "failed",
+        "got": null,
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-006",
+        "status": "failed",
+        "got": null,
+        "expected": "2024-02-29"
+      },
+      {
+        "id": "datetime-007",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "datetime-008",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "datetime-009",
+        "status": "failed",
+        "got": "2025-03-03T17:00:00Z",
+        "expected": "2025-04-02T17:00:00Z"
+      },
+      {
+        "id": "datetime-010",
+        "status": "failed",
+        "got": "2025-01-06T17:00:00Z",
+        "expected": "2025-06-30T17:00:00Z"
+      },
+      {
+        "id": "datetime-011",
+        "status": "failed",
+        "got": null,
+        "expected": "2025-12-31T16:59:59Z"
+      },
+      {
+        "id": "datetime-012",
+        "status": "failed",
+        "got": "2024-01-02T23:59:00Z",
+        "expected": "2024-02-29T23:59:00Z"
+      },
+      {
+        "id": "datetime-013",
+        "status": "failed",
+        "got": "1975-01-06T00:00:00Z",
+        "expected": "1975-06-01T00:00:00Z"
+      },
+      {
+        "id": "datetime-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      }
+    ]
+  },
+  "after": {
+    "passed": 93,
+    "failed": 0,
+    "skipped": 63,
+    "cases": [
+      {
+        "id": "name-001",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-002",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-003",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-004",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-005",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "name-006",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-007",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-008",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-009",
+        "status": "passed",
+        "got": 12,
+        "expected": 12
+      },
+      {
+        "id": "name-010",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-011",
+        "status": "passed",
+        "got": "Adrong",
+        "expected": "Adrong"
+      },
+      {
+        "id": "name-012",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-013",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-016",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-017",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-018",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "name-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-023",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-024",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-025",
+        "status": "passed",
+        "got": 47,
+        "expected": 47
+      },
+      {
+        "id": "name-026",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "name-027",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-028",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "name-029",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "name-030",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "name-031",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-001",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "unicode-002",
+        "status": "passed",
+        "got": "Dang Dinh Duc",
+        "expected": "Dang Dinh Duc"
+      },
+      {
+        "id": "unicode-003",
+        "status": "passed",
+        "got": [
+          "An",
+          "Ánh",
+          "Dũng",
+          "Đạt",
+          "Em"
+        ],
+        "expected": [
+          "An",
+          "Ánh",
+          "Dũng",
+          "Đạt",
+          "Em"
+        ]
+      },
+      {
+        "id": "unicode-004",
+        "status": "passed",
+        "got": 6,
+        "expected": 6
+      },
+      {
+        "id": "unicode-005",
+        "status": "passed",
+        "got": "Hiế",
+        "expected": "Hiế"
+      },
+      {
+        "id": "unicode-006",
+        "status": "passed",
+        "got": "NGUYỄN THỊ NGỌC ÁNH",
+        "expected": "NGUYỄN THỊ NGỌC ÁNH"
+      },
+      {
+        "id": "unicode-007",
+        "status": "passed",
+        "got": "Tiếng Việt",
+        "expected": "Tiếng Việt"
+      },
+      {
+        "id": "unicode-008",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "unicode-009",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "unicode-010",
+        "status": "passed",
+        "got": true,
+        "expected": true
+      },
+      {
+        "id": "unicode-011",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-012",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-013",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-015",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-017",
+        "status": "passed",
+        "got": "duong De La Thanh",
+        "expected": "duong De La Thanh"
+      },
+      {
+        "id": "unicode-018",
+        "status": "passed",
+        "got": "Truong",
+        "expected": "Truong"
+      },
+      {
+        "id": "unicode-019",
+        "status": "skipped",
+        "reason": "No form field for lower."
+      },
+      {
+        "id": "unicode-020",
+        "status": "passed",
+        "got": "ĐỖ Ư Ơ Ă",
+        "expected": "ĐỖ Ư Ơ Ă"
+      },
+      {
+        "id": "unicode-021",
+        "status": "passed",
+        "got": [
+          "ma",
+          "mà",
+          "mả",
+          "mã",
+          "má",
+          "mạ"
+        ],
+        "expected": [
+          "ma",
+          "mà",
+          "mả",
+          "mã",
+          "má",
+          "mạ"
+        ]
+      },
+      {
+        "id": "unicode-022",
+        "status": "passed",
+        "got": [
+          "at",
+          "ăn",
+          "ân",
+          "ba"
+        ],
+        "expected": [
+          "at",
+          "ăn",
+          "ân",
+          "ba"
+        ]
+      },
+      {
+        "id": "unicode-023",
+        "status": "passed",
+        "got": [
+          "da",
+          "dùng",
+          "đá",
+          "em"
+        ],
+        "expected": [
+          "da",
+          "dùng",
+          "đá",
+          "em"
+        ]
+      },
+      {
+        "id": "unicode-024",
+        "status": "passed",
+        "got": [
+          "oan",
+          "ong",
+          "ốc",
+          "ông",
+          "ơn"
+        ],
+        "expected": [
+          "oan",
+          "ong",
+          "ốc",
+          "ông",
+          "ơn"
+        ]
+      },
+      {
+        "id": "unicode-025",
+        "status": "passed",
+        "got": [
+          "ung",
+          "uy",
+          "ưa",
+          "vai"
+        ],
+        "expected": [
+          "ung",
+          "uy",
+          "ưa",
+          "vai"
+        ]
+      },
+      {
+        "id": "unicode-026",
+        "status": "passed",
+        "got": [
+          "ban",
+          "bàn",
+          "bán",
+          "bang"
+        ],
+        "expected": [
+          "ban",
+          "bàn",
+          "bán",
+          "bang"
+        ]
+      },
+      {
+        "id": "unicode-027",
+        "status": "passed",
+        "got": [
+          "An",
+          "Ánh",
+          "Bình",
+          "Em"
+        ],
+        "expected": [
+          "An",
+          "Ánh",
+          "Bình",
+          "Em"
+        ]
+      },
+      {
+        "id": "unicode-028",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-029",
+        "status": "passed",
+        "got": 6,
+        "expected": 6
+      },
+      {
+        "id": "unicode-030",
+        "status": "passed",
+        "got": 1,
+        "expected": 1
+      },
+      {
+        "id": "unicode-031",
+        "status": "passed",
+        "got": "Đườ",
+        "expected": "Đườ"
+      },
+      {
+        "id": "unicode-032",
+        "status": "passed",
+        "got": "Trườ",
+        "expected": "Trườ"
+      },
+      {
+        "id": "unicode-033",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "unicode-034",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "unicode-035",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-036",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-037",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-038",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-039",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "unicode-040",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-001",
+        "status": "passed",
+        "got": {
+          "detail": "12/3/4A Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "12/3/4A Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-002",
+        "status": "passed",
+        "got": {
+          "detail": "12 Lê Lợi",
+          "commune": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "12 Lê Lợi",
+          "commune": "Phường Bến Nghé",
+          "district": "Quận 1",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-003",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-004",
+        "status": "passed",
+        "got": {
+          "detail": "15 Hạ Long",
+          "commune": "Phường Thắng Tam",
+          "district": "Thành phố Vũng Tàu",
+          "province": "Tỉnh Bà Rịa - Vũng Tàu"
+        },
+        "expected": {
+          "detail": "15 Hạ Long",
+          "commune": "Phường Thắng Tam",
+          "district": "Thành phố Vũng Tàu",
+          "province": "Tỉnh Bà Rịa - Vũng Tàu"
+        }
+      },
+      {
+        "id": "address-005",
+        "status": "passed",
+        "got": {
+          "detail": "Bến Đầm",
+          "commune": "Đặc khu Côn Đảo",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "Bến Đầm",
+          "commune": "Đặc khu Côn Đảo",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-006",
+        "status": "passed",
+        "got": {
+          "detail": "20A Trần Phú",
+          "commune": "Phường 1 Bảo Lộc",
+          "province": "Tỉnh Lâm Đồng"
+        },
+        "expected": {
+          "detail": "20A Trần Phú",
+          "commune": "Phường 1 Bảo Lộc",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-007",
+        "status": "passed",
+        "got": {
+          "detail": "8 Trần Phú",
+          "commune": "Phường B’Lao",
+          "province": "Tỉnh Lâm Đồng"
+        },
+        "expected": {
+          "detail": "8 Trần Phú",
+          "commune": "Phường B’Lao",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-008",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-009",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-010",
+        "status": "passed",
+        "got": {
+          "detail": "Thôn 3",
+          "commune": "Xã Ea H’Leo",
+          "province": "Tỉnh Đắk Lắk"
+        },
+        "expected": {
+          "detail": "Thôn 3",
+          "commune": "Xã Ea H’Leo",
+          "province": "Tỉnh Đắk Lắk"
+        }
+      },
+      {
+        "id": "address-011",
+        "status": "passed",
+        "got": {
+          "detail": "Thôn 1",
+          "commune": "Xã Ia O",
+          "province": "Tỉnh Gia Lai"
+        },
+        "expected": {
+          "detail": "Thôn 1",
+          "commune": "Xã Ia O",
+          "province": "Tỉnh Gia Lai"
+        }
+      },
+      {
+        "id": "address-012",
+        "status": "passed",
+        "got": {
+          "detail": "",
+          "commune": "Phường Xuân Hương - Đà Lạt",
+          "province": "Tỉnh Lâm Đồng"
+        },
+        "expected": {
+          "detail": "",
+          "commune": "Phường Xuân Hương - Đà Lạt",
+          "province": "Tỉnh Lâm Đồng"
+        }
+      },
+      {
+        "id": "address-013",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-014",
+        "status": "passed",
+        "got": {
+          "detail": "20-1 Trần Phú",
+          "commune": "Phường Vũng Tàu",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "20-1 Trần Phú",
+          "commune": "Phường Vũng Tàu",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-015",
+        "status": "skipped",
+        "reason": "No form field for round_trip (encoding and transport pipeline)."
+      },
+      {
+        "id": "address-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-001",
+        "status": "passed",
+        "got": {
+          "province": "001",
+          "gender": "female",
+          "birth_year": 2000
+        },
+        "expected": {
+          "province": "001",
+          "gender": "female",
+          "birth_year": 2000
+        }
+      },
+      {
+        "id": "identity-002",
+        "status": "passed",
+        "got": "+84912345678",
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-003",
+        "status": "passed",
+        "got": {
+          "province": "079",
+          "gender": "male",
+          "birth_year": 1999
+        },
+        "expected": {
+          "province": "079",
+          "gender": "male",
+          "birth_year": 1999
+        }
+      },
+      {
+        "id": "identity-004",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-005",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-006",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-007",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-008",
+        "status": "passed",
+        "got": "+84912345678",
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-009",
+        "status": "passed",
+        "got": "+84912345678",
+        "expected": "+84912345678"
+      },
+      {
+        "id": "identity-010",
+        "status": "passed",
+        "got": "+842101234567",
+        "expected": "+842101234567"
+      },
+      {
+        "id": "identity-011",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-012",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-013",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "identity-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-016",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-017",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-018",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-019",
+        "status": "skipped",
+        "reason": "No form field for parse_plate."
+      },
+      {
+        "id": "identity-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-001",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-002",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-003",
+        "status": "passed",
+        "got": 1500,
+        "expected": 1500
+      },
+      {
+        "id": "money-004",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-005",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-006",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-007",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-008",
+        "status": "passed",
+        "got": 2300000000,
+        "expected": 2300000000
+      },
+      {
+        "id": "money-009",
+        "status": "passed",
+        "got": 2300000000,
+        "expected": 2300000000
+      },
+      {
+        "id": "money-010",
+        "status": "passed",
+        "got": 1500000,
+        "expected": 1500000
+      },
+      {
+        "id": "money-011",
+        "status": "passed",
+        "got": 500000000,
+        "expected": 500000000
+      },
+      {
+        "id": "money-012",
+        "status": "passed",
+        "got": 1500000000000,
+        "expected": 1500000000000
+      },
+      {
+        "id": "money-013",
+        "status": "passed",
+        "got": -1500000,
+        "expected": -1500000
+      },
+      {
+        "id": "money-014",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "money-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-020",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-023",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "money-024",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-001",
+        "status": "passed",
+        "got": "2025-04-03",
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-002",
+        "status": "passed",
+        "got": "2024-12-31T23:30:00Z",
+        "expected": "2024-12-31T23:30:00Z"
+      },
+      {
+        "id": "datetime-003",
+        "status": "passed",
+        "got": "2025-12-31",
+        "expected": "2025-12-31"
+      },
+      {
+        "id": "datetime-004",
+        "status": "passed",
+        "got": "2025-04-03",
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-005",
+        "status": "passed",
+        "got": "2025-04-03",
+        "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-006",
+        "status": "passed",
+        "got": "2024-02-29",
+        "expected": "2024-02-29"
+      },
+      {
+        "id": "datetime-007",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "datetime-008",
+        "status": "passed",
+        "got": null,
+        "expected": null
+      },
+      {
+        "id": "datetime-009",
+        "status": "passed",
+        "got": "2025-04-02T17:00:00Z",
+        "expected": "2025-04-02T17:00:00Z"
+      },
+      {
+        "id": "datetime-010",
+        "status": "passed",
+        "got": "2025-06-30T17:00:00Z",
+        "expected": "2025-06-30T17:00:00Z"
+      },
+      {
+        "id": "datetime-011",
+        "status": "passed",
+        "got": "2025-12-31T16:59:59Z",
+        "expected": "2025-12-31T16:59:59Z"
+      },
+      {
+        "id": "datetime-012",
+        "status": "passed",
+        "got": "2024-02-29T23:59:00Z",
+        "expected": "2024-02-29T23:59:00Z"
+      },
+      {
+        "id": "datetime-013",
+        "status": "passed",
+        "got": "1975-06-01T00:00:00Z",
+        "expected": "1975-06-01T00:00:00Z"
+      },
+      {
+        "id": "datetime-014",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-015",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-016",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-017",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-018",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-019",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      }
+    ]
+  }
+}
