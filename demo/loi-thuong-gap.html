@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Năm lỗi thường gặp</title>
+<link rel="stylesheet" href="form.css">
+<link rel="stylesheet" href="poster.css">
+<main class="poster">
+<h1>Năm đoạn code quen tay, năm kết quả sai</h1>
+<p class="lead">Cột “Máy trả về” do chính trình duyệt tính ra lúc chụp ảnh.</p>
+<table><thead><tr><th>Dữ liệu</th><th>Code hay gặp</th><th>Máy trả về</th><th>Đúng ra</th></tr></thead><tbody></tbody></table>
+</main>
+<script>
+const rows = [
+  ["H'Hen Niê", String.raw`/^[a-zA-ZÀ-ỹ\s]+$/.test(ten)`, ten => /^[a-zA-ZÀ-ỹ\s]+$/.test(ten) ? 'Nhận' : 'Từ chối', 'Nhận'],
+  ['Hòa và Hòa', 'a === b', () => 'Hòa'.normalize('NFC') === 'Hòa'.normalize('NFD') ? 'Giống nhau' : 'Khác nhau', 'Giống nhau'],
+  ['Đặng Đình Đức', 'ten.normalize("NFD")\n.replace(/[\\u0300-\\u036f]/g, "")', ten => ten.normalize('NFD').replace(/[\u0300-\u036f]/g, ''), 'Dang Dinh Duc'],
+  ['Đạt, Dũng, Em, An, Ánh', 'danhSach.sort()', text => text.split(', ').sort().join(', '), 'An, Ánh, Dũng, Đạt, Em'],
+  ['1.500.000', 'parseFloat(tien)', text => String(parseFloat(text)).replace('.', ',') + ' đồng', '1.500.000 đồng'],
+];
+for (const [input, code, run, right] of rows) {
+  const tr = document.querySelector('tbody').insertRow();
+  tr.insertCell().textContent = input;
+  tr.insertCell().append(Object.assign(document.createElement('code'), { textContent: code }));
+  Object.assign(tr.insertCell(), { textContent: run(input), className: 'bad' });
+  Object.assign(tr.insertCell(), { textContent: right, className: 'ok' });
+}
+</script>
+</html>

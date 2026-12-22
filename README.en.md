@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.md)
 
-![The same sign-up form twice: the broken one rejects the name H'Hen Niê and gets 30 of 94 cases right; the fixed one gets 94 of 94](demo/screenshot.png)
+![The same sign-up form twice: the broken one rejects the name H'Hen Niê and gets 30 of 94 cases right; the fixed one gets 94 of 94](demo/images/bia.png)
 
 `vietnamese-naughty-strings` is a set of 157 Vietnamese strings that often break software: names, diacritics, addresses, phone numbers, citizen IDs, plates, money, dates. Every case says **why it breaks things**. 106 cases have a **correct result** with sources; the other 51 depend on the product and list reasonable ways to handle them.
 
@@ -115,4 +115,4 @@ Adding a case takes about five minutes: see [CONTRIBUTING.md](CONTRIBUTING.md) (
 
 Inspired by the [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings) by Max Woolf. The data here was written separately and is not copied from that project.
 
-[MIT](LICENSE) licensed.
+[MIT](LICENSE) licensed. The font in `demo/fonts` is Be Vietnam Pro, under the [SIL OFL 1.1](demo/fonts/OFL.txt).

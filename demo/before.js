@@ -3,13 +3,26 @@ const names = [];
 const shortParam = new URLSearchParams(location.search).get('short');
 const limit = shortParam !== null && /^\d+$/.test(shortParam) ? Number(shortParam) : 12;
 const labels = {
-  name: 'Họ và tên đã lưu', nameUpper: 'Tên in hoa trên thẻ', namePlain: 'Tên không dấu',
+  name: 'Họ và tên', nameUpper: 'In trên thẻ', namePlain: 'Tên không dấu',
   nameLength: 'Số ký tự', nameShort: 'Tên rút gọn',
-  phone: 'Điện thoại E.164', id: 'Số căn cước', province: 'Mã tỉnh', gender: 'Giới tính', birth_year: 'Năm sinh',
-  birthDate: 'Ngày sinh ISO', appointmentUtc: 'Giờ hẹn UTC', detail: 'Địa chỉ chi tiết',
-  commune: 'Xã / phường', district: 'Quận / huyện', addressProvince: 'Tỉnh / thành phố', deposit: 'Tiền đặt cọc (đồng)',
+  phone: 'Điện thoại', id: 'Số căn cước', province: 'Mã tỉnh', gender: 'Giới tính', birth_year: 'Năm sinh',
+  birthDate: 'Ngày sinh', appointmentUtc: 'Giờ hẹn (UTC)', detail: 'Số nhà, đường',
+  commune: 'Xã / phường', district: 'Quận / huyện', addressProvince: 'Tỉnh / thành phố', deposit: 'Tiền cọc (đồng)',
 };
+const hints = {
+  name: 'Họ tên không hợp lệ.', phone: 'Số điện thoại không hợp lệ.', id: 'Số căn cước không hợp lệ.',
+  birthDate: 'Ngày sinh không hợp lệ.', appointmentUtc: 'Giờ hẹn không hợp lệ.',
+  address: 'Địa chỉ không hợp lệ.', deposit: 'Số tiền không hợp lệ.',
+};
+function showStatus(kind, message) {
+  const status = document.getElementById('status');
+  status.className = `status ${kind}`;
+  status.textContent = message;
+  status.hidden = false;
+}
 function showError(field, message) {
+  const count = form.querySelectorAll('[aria-invalid]').length + 1;
+  showStatus('bad', `Chưa lưu được. Có ${count} mục cần sửa.`);
   document.getElementById(field + '-error').textContent = message;
   form.elements[field].setAttribute('aria-invalid', 'true');
 }
@@ -31,7 +44,7 @@ form.addEventListener('submit', event => {
     try {
       Object.assign(output, parseField(field, text));
     } catch {
-      showError(field, 'Thông tin không hợp lệ.');
+      showError(field, hints[field]);
       invalid = true;
     }
   }
@@ -58,6 +71,7 @@ form.addEventListener('submit', event => {
     dl.append(dt, dd);
   }
   result.hidden = false;
+  showStatus('good', values.name ? `Đã lưu hồ sơ của ${values.name}.` : 'Đã lưu hồ sơ.');
 });
 function requireValue(condition) {
   if (!condition) throw new Error('Invalid field');

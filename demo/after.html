@@ -4,20 +4,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Đăng ký khách hàng</title>
 <link rel="stylesheet" href="form.css">
-<main>
+<main class="sheet">
 <h1>Đăng ký khách hàng</h1>
-<p class="hint">Điền ít nhất một mục để lưu hồ sơ.</p>
+<p class="hint">Điền ít nhất một mục.</p>
+<p id="status" class="status" role="status" hidden></p>
 <form novalidate>
-<div class="field"><label for="name">Họ và tên</label><input type="text" id="name" name="name" aria-describedby="name-error"><span id="name-error" class="error" role="alert"></span></div>
+<div class="field wide"><label for="name">Họ và tên</label><input type="text" id="name" name="name" aria-describedby="name-error"><span id="name-error" class="error" role="alert"></span></div>
 <div class="field"><label for="phone">Số điện thoại</label><input type="text" id="phone" name="phone" aria-describedby="phone-error"><span id="phone-error" class="error" role="alert"></span></div>
 <div class="field"><label for="id">Số căn cước</label><input type="text" id="id" name="id" aria-describedby="id-error"><span id="id-error" class="error" role="alert"></span></div>
-<div class="field"><label for="birthDate">Ngày sinh (dd/mm/yyyy)</label><input type="text" id="birthDate" name="birthDate" aria-describedby="birthDate-error"><span id="birthDate-error" class="error" role="alert"></span></div>
-<div class="field"><label for="appointmentUtc">Giờ hẹn (dd/mm/yyyy HH:MM)</label><input type="text" id="appointmentUtc" name="appointmentUtc" aria-describedby="appointmentUtc-error"><span id="appointmentUtc-error" class="error" role="alert"></span></div>
-<div class="field"><label for="address">Địa chỉ</label><input type="text" id="address" name="address" aria-describedby="address-error"><span id="address-error" class="error" role="alert"></span></div>
-<div class="field"><label for="deposit">Số tiền đặt cọc</label><input type="text" id="deposit" name="deposit" aria-describedby="deposit-error"><span id="deposit-error" class="error" role="alert"></span></div>
+<div class="field"><label for="birthDate">Ngày sinh <small>ngày/tháng/năm</small></label><input type="text" id="birthDate" name="birthDate" aria-describedby="birthDate-error"><span id="birthDate-error" class="error" role="alert"></span></div>
+<div class="field"><label for="appointmentUtc">Giờ hẹn <small>ngày/tháng/năm giờ</small></label><input type="text" id="appointmentUtc" name="appointmentUtc" aria-describedby="appointmentUtc-error"><span id="appointmentUtc-error" class="error" role="alert"></span></div>
+<div class="field wide"><label for="address">Địa chỉ</label><input type="text" id="address" name="address" aria-describedby="address-error"><span id="address-error" class="error" role="alert"></span></div>
+<div class="field wide"><label for="deposit">Tiền đặt cọc</label><input type="text" id="deposit" name="deposit" aria-describedby="deposit-error"><span id="deposit-error" class="error" role="alert"></span></div>
 <button type="submit">Đăng ký</button>
 </form>
-<section id="result" hidden aria-live="polite"><h2 class="success">Hồ sơ đã lưu</h2><dl></dl></section>
+<section id="result" hidden><h2>Hồ sơ đã lưu</h2><dl></dl></section>
 <section><h2>Danh sách khách</h2><ul id="customers"></ul></section>
 </main>
 <script src="after.js" defer></script>

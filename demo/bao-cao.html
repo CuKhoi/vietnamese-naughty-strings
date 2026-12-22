@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Trích báo cáo của skill</title>
+<link rel="stylesheet" href="form.css">
+<link rel="stylesheet" href="poster.css">
+<!-- Excerpt of a real report: the skill was run on a copy of before.html and before.js, saved as app.js. -->
+<main class="poster">
+<h1>Gõ một câu, nhận danh sách lỗi</h1>
+<p class="lead">Trích báo cáo Claude Code viết sau khi chạy thử bản form có lỗi.</p>
+<table><thead><tr><th>Tệp và dòng</th><th>Mẫu</th><th>Nhận được</th><th>Đúng ra</th><th>Cách sửa</th></tr></thead><tbody>
+<tr><td><code>app.js:110</code></td><td>1.500.000</td><td class="bad">1.5</td><td class="ok">1500000</td><td>Bỏ parseFloat, khớp cả chuỗi</td></tr>
+<tr><td><code>app.js:93</code></td><td>001300000001</td><td class="bad">Từ chối</td><td class="ok">Nhận</td><td>Bỏ Number(), kiểm tra ngay trên chuỗi</td></tr>
+<tr><td><code>app.js:83</code></td><td>H'Hen Niê</td><td class="bad">Từ chối</td><td class="ok">Nhận</td><td>Cho phép dấu nháy, dùng \p{L} và \p{M}</td></tr>
+<tr><td><code>app.js:85</code></td><td>Đặng Đình Đức</td><td class="bad">Đang Đinh Đuc</td><td class="ok">Dang Dinh Duc</td><td>Đổi thêm đ thành d, Đ thành D</td></tr>
+</tbody></table>
+</main>
+</html>

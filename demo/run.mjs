@@ -83,6 +83,29 @@ async function checkSide(browser, side) {
   await page.close();
   return results;
 }
+async function takePictures(browser, results) {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2, timezoneId: 'Asia/Ho_Chi_Minh' });
+  const record = { name: "H'Hen Niê", appointmentUtc: '15/01/2026 08:30',
+    address: '20A Trần Phú, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng', deposit: '1.500.000 ₫' };
+  // The cover shows only the top of each form; the comparison stops after the saved record.
+  for (const [name, values, height] of [['bia', { name: record.name }, 372], ['so-sanh', record], ['loi-thuong-gap'], ['bao-cao']]) {
+    await page.goto(new URL(`${name}.html`, here).href);
+    for (const side of values ? ['before', 'after'] : []) {
+      const { passed, failed } = results[side];
+      await page.locator(`[data-score="${side}"]`).evaluate((node, text) => { node.textContent = text; }, `${passed}/${passed + failed}`);
+      const frame = page.frameLocator(`iframe[src="${side}.html"]`);
+      for (const [field, value] of Object.entries(values)) await frame.locator(`#${field}`).fill(value);
+      await frame.locator('button').click();
+      await frame.locator('button').blur();
+      const bottom = await frame.locator('main').evaluate(node => (node.querySelector('#result:not([hidden])') ?? node).getBoundingClientRect().bottom + scrollY + 20);
+      await page.locator('iframe').evaluateAll((nodes, px) => { for (const node of nodes) node.style.height = `${px}px`; }, height ?? bottom);
+      await frame.locator('html').evaluate(() => scrollTo(0, 0));
+    }
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('.poster').screenshot({ path: fileURLToPath(new URL(`images/${name}.png`, here)) });
+  }
+}
 let browser;
 try {
   browser = await chromium.launch({ headless: true });
@@ -96,24 +119,7 @@ try {
       if (item.status === 'skipped') console.log(`  ${item.id}: skipped — ${item.reason}`);
     }
   }
-  const compare = new URL('compare.html', here);
-  let html = await readFile(compare, 'utf8');
-  for (const [side, result] of Object.entries(results)) {
-    const text = `Đúng ${result.passed} trên ${result.passed + result.failed} mẫu`;
-    html = html.replace(new RegExp(`(data-count="${side}">)[^<]*`), `$1${text}`);
-  }
-  await writeFile(compare, html);
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 });
-  await page.goto(compare.href);
-  for (const side of ['before', 'after']) {
-    const frame = page.frameLocator(`iframe[src="${side}.html"]`);
-    for (const [field, value] of Object.entries({
-      name: "H'Hen Niê",
-      appointmentUtc: '15/01/2025 08:30', address: '20A Trần Phú, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng', deposit: '1.500.000 ₫',
-    })) await frame.locator(`#${field}`).fill(value);
-    await frame.locator('button').click();
-  }
-  await page.screenshot({ path: fileURLToPath(new URL('screenshot.png', here)) });
+  await takePictures(browser, results);
   process.exitCode = after.failed > 0 || before.failed === 0 ? 1 : 0;
 } catch (error) {
   console.error(error.message);

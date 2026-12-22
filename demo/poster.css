@@ -1,0 +1,33 @@
+/* Pages that are only photographed for the README. */
+.poster { width: 1200px; padding: 52px 56px 56px 104px; position: relative;
+  background: linear-gradient(90deg, transparent 71px, #eda1ad 71px 73px, transparent 73px),
+    repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 28px), var(--paper); }
+.poster h1 { font-size: 44px; line-height: 1.2; color: var(--ink); letter-spacing: -.01em; }
+.poster .lead { font-size: 23px; line-height: 1.45; color: var(--text); margin-top: 12px; max-width: 42em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 32px; align-items: start; }
+.paper { background: #fff; border: 1.5px solid var(--rule); }
+.mark { display: grid; grid-template-columns: 190px 1fr; border-bottom: 1.5px solid var(--rule); }
+.mark > div { padding: 12px 18px 14px; }
+.mark > div + div { border-left: 1.5px solid var(--rule); }
+.mark b { display: block; font-size: 16px; color: var(--soft); font-weight: 400; }
+.mark strong { display: block; font-size: 40px; line-height: 1.15; }
+.mark p { font-size: 20px; line-height: 1.35; font-weight: 700; }
+.fail strong, .fail p { color: var(--pen); }
+.pass strong, .pass p { color: var(--pass); }
+iframe { display: block; width: 100%; border: 0; }
+.paper h2 { font-size: 22px; color: var(--ink); padding: 12px 18px; border-bottom: 1.5px solid var(--rule); }
+
+/* The marks software tends to lose are red. The circumflex sits above .565em from the baseline. */
+.name { font-size: 158px; line-height: 1.12; font-weight: 700; letter-spacing: -.03em; margin: 0 14px 0 -8px; }
+.name i { font-style: normal; color: var(--pen); }
+.name .hat { color: transparent; background: linear-gradient(var(--pen) .435em, var(--ink) .435em); -webkit-background-clip: text; background-clip: text; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1.5px solid var(--rule); margin-top: 32px; font-size: 22px; line-height: 1.35; }
+th { text-align: left; font-size: 18px; font-weight: 400; color: var(--soft); }
+th, td { padding: 13px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+code { font: 18px/1.5 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; }
+td.bad { color: var(--pen); font-weight: 700; }
+td.ok { color: var(--pass); font-weight: 700; }
+tbody tr:last-child td { border-bottom: 0; }
+td code { white-space: pre; }

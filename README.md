@@ -1,16 +1,17 @@
 # Phần mềm của bạn có chấp nhận tên H'Hen Niê không?
 
-[English](README.en.md)
+![Ảnh bìa: cùng nhập tên H'Hen Niê, bản có lỗi báo "Họ tên không hợp lệ" và đúng 30 trên 94 mẫu; bản đã sửa lưu được và đúng 94 trên 94 mẫu](demo/images/bia.png)
 
-![Cùng một form đăng ký: bản có lỗi từ chối tên H'Hen Niê, đúng 30 trên 94 mẫu; bản đã sửa đúng 94 trên 94 mẫu](demo/screenshot.png)
+[![Kiểm tra](https://github.com/CuKhoi/vietnamese-naughty-strings/actions/workflows/check.yml/badge.svg)](https://github.com/CuKhoi/vietnamese-naughty-strings/actions/workflows/check.yml)
+[![Giấy phép MIT](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-MIT-35267f)](LICENSE)
 
-`vietnamese-naughty-strings` là 157 mẫu tiếng Việt hay làm phần mềm bị lỗi: tên người, dấu, địa chỉ, số điện thoại, căn cước, biển số, tiền, ngày giờ. Mỗi mẫu nói rõ **vì sao dễ lỗi**. 106 mẫu có **kết quả đúng** kèm nguồn; 51 mẫu tùy từng sản phẩm thì nêu các cách xử lý hợp lý.
+**157 mẫu tiếng Việt hay làm phần mềm chạy sai**, dành cho lập trình viên và người kiểm thử. Mỗi mẫu nói rõ vì sao dễ lỗi. Mẫu nào có đáp án thì kèm kết quả đúng và nguồn để bạn tự tra lại.
 
-Ảnh trên là kết quả chạy thật: 94 mẫu có ô tương ứng trên form được gõ vào cả hai bản qua trình duyệt. 63 mẫu còn lại không tính, vì form không có chỗ thử hoặc vì mẫu không có một đáp án duy nhất.
+[Dùng trong 2 phút](#dùng-trong-2-phút) | [Lỗi thường gặp](#năm-lỗi-thường-gặp) | [Có những mẫu gì](#có-những-mẫu-gì) | [Dùng với Claude Code](#để-claude-code-kiểm-tra-giúp) | [Lưu ý an toàn](#lưu-ý-an-toàn) | [English](README.en.md)
 
 ## Dùng trong 2 phút
 
-Cần Node 20 trở lên. Không phải cài gói nào.
+Cần Node 20 trở lên, không phải cài thêm gói nào.
 
 ```sh
 git clone https://github.com/CuKhoi/vietnamese-naughty-strings.git
@@ -18,43 +19,78 @@ cd vietnamese-naughty-strings
 node examples/node.mjs
 ```
 
-Bạn sẽ thấy những cái tên mà một biểu thức kiểm tra quen thuộc từ chối nhầm hoặc cho qua nhầm, kèm lý do. Mở `examples/node.mjs`, thay hàm `acceptsName` bằng hàm của bạn rồi chạy lại.
+Kết quả là những cái tên mà một đoạn kiểm tra quen thuộc xử lý sai, kèm lý do:
 
-| Muốn thử | Xem |
+```
+name-001  H'Hen Niê
+    Dấu nháy là một phần của tên người Ê Đê. Biểu thức /^[a-zA-ZÀ-ỹ\s]+$/ không cho phép dấu nháy nên từ chối tên này.
+```
+
+Giờ mở `examples/node.mjs`, thay hàm `acceptsName` bằng hàm của bạn rồi chạy lại. Không in ra gì nghĩa là hàm của bạn xử lý đúng mọi mẫu kiểm tra tên trong bộ này.
+
+| Bạn muốn thử | Bắt đầu từ |
 |---|---|
 | Hàm JavaScript | [`examples/node.mjs`](examples/node.mjs) |
 | Hàm Python | [`examples/python_example.py`](examples/python_example.py), chạy bằng `python3 examples/python_example.py` |
-| Trang web qua trình duyệt | [`examples/signup.spec.mjs`](examples/signup.spec.mjs), dùng Playwright |
-| Chỉ cần dữ liệu | [`dist/vietnamese-naughty-strings.json`](dist/vietnamese-naughty-strings.json) hoặc [`.txt`](dist/vietnamese-naughty-strings.txt), mỗi dòng một chuỗi |
+| Trang web, qua trình duyệt | [`examples/signup.spec.mjs`](examples/signup.spec.mjs), dùng Playwright |
+| Ngôn ngữ khác | [Tệp JSON](dist/vietnamese-naughty-strings.json) có đủ thông tin từng mẫu |
+| Dán tay vào ô nhập | [Tệp TXT](dist/vietnamese-naughty-strings.txt), mỗi dòng một chuỗi |
 
-Ví dụ Playwright cần cài thêm: `npm install`, `npx playwright install chromium`, rồi `npx playwright test`.
+<details>
+<summary>Cài thêm gì để chạy ví dụ Playwright?</summary>
 
-## Để Claude Code kiểm tra dự án của bạn
-
-Trong Claude Code:
-
+```sh
+npm install
+npx playwright install chromium
+npx playwright test
 ```
-/plugin marketplace add CuKhoi/vietnamese-naughty-strings
-/plugin install vietnamese-naughty-strings@vietnamese-naughty-strings
-```
 
-Mở dự án của bạn và gõ: `kiểm tra dự án này với dữ liệu tiếng Việt`.
+</details>
 
-Skill tìm chỗ xử lý tên, địa chỉ, tiền và ngày, chạy thử trên máy bạn, rồi báo tệp, dòng, mẫu gây lỗi và cách sửa. Lỗi đã chạy ra và lỗi mới nghi ngờ được ghi riêng. Skill không gửi dữ liệu lên web thật.
+## Năm lỗi thường gặp
 
-## Vài lỗi có trong bộ này
+![Bảng năm đoạn code hay gặp: biểu thức chính quy từ chối H'Hen Niê, hai chữ Hòa nhìn giống nhau nhưng so sánh ra khác, bỏ dấu còn sót chữ Đ, sort xếp Ánh sau Em, parseFloat đọc 1.500.000 thành 1,5](demo/images/loi-thuong-gap.png)
 
-| Chuỗi | Đoạn code quen thuộc | Kết quả sai |
-|---|---|---|
-| `H'Hen Niê` | `/^[a-zA-ZÀ-ỹ\s]+$/.test(s)` | bị từ chối |
-| `Hòa` (NFC) và `Hòa` (NFD) | `a === b` | `false` |
-| `Đặng Đình Đức` | `s.normalize("NFD")` rồi xóa U+0300 đến U+036F | `Đang Đinh Đuc` |
-| `Đạt, Dũng, Em, An, Ánh` | `.sort()` | `Ánh` đứng sau `Em` |
-| `1.500.000` | `parseFloat(s)` | `1.5` |
+**Vì sao hai chữ "Hòa" lại khác nhau?** Unicode có hai cách lưu chữ có dấu. Dạng NFC lưu `ò` thành một mã. Dạng NFD lưu chữ `o` rồi thêm một dấu huyền rời. Mắt nhìn không phân biệt được, nhưng máy coi là hai chuỗi khác nhau, nên tìm kiếm và kiểm tra trùng đều có thể sai.
 
-NFC và NFD là hai cách lưu chữ có dấu trong Unicode. NFC lưu `ò` thành một mã, NFD lưu thành `o` cộng một dấu huyền rời. Nhìn giống hệt nhau, nhưng máy coi là hai chuỗi khác nhau.
+## Thử trên một form thật
 
-## Một mẫu trông thế nào
+Repo có sẵn hai bản của cùng một form đăng ký. Toàn bộ dữ liệu được gõ tự động vào cả hai qua trình duyệt.
+
+![Hai form đăng ký đặt cạnh nhau, cùng dữ liệu. Bản có lỗi chặn họ tên, giờ hẹn và địa chỉ. Bản đã sửa lưu được và tách đúng từng phần](demo/images/so-sanh.png)
+
+| Nhóm | Bản có lỗi | Bản đã sửa |
+|---|---:|---:|
+| Tên người | 11/18 | 18/18 |
+| Dấu tiếng Việt | 10/28 | 28/28 |
+| Địa chỉ | 2/10 | 10/10 |
+| Điện thoại, căn cước | 4/10 | 10/10 |
+| Tiền | 0/14 | 14/14 |
+| Ngày giờ | 3/14 | 14/14 |
+| **Tổng** | **30/94** | **94/94** |
+
+63 mẫu còn lại không tính điểm, vì form không có chỗ để thử hoặc vì mẫu không có một đáp án chung. Bản đã sửa được viết để minh họa, nên 94/94 không có nghĩa là nó đúng với mọi dữ liệu ngoài đời.
+
+Muốn tự xem thì mở [`demo/before.html`](demo/before.html) và [`demo/after.html`](demo/after.html) trên máy. Lệnh `npm run demo` chấm điểm lại và chụp lại các ảnh trên; lệnh này cần Playwright như ở phần trước.
+
+## Có những mẫu gì
+
+| Nhóm | Số mẫu | Ví dụ |
+|---|---:|---|
+| Tên người (`name`) | 31 | tên người dân tộc thiểu số, hai loại dấu nháy ' và ’, tên rất ngắn, rất dài |
+| Dấu tiếng Việt (`unicode`) | 40 | NFC và NFD, Đ/đ, hoà và hòa, viết hoa, sắp xếp, bỏ dấu, đếm chữ, cắt chuỗi |
+| Địa chỉ (`address`) | 21 | địa chỉ hai cấp từ 1/7/2025, địa chỉ ba cấp cũ, số nhà có dấu / |
+| Giấy tờ (`identity`) | 21 | số điện thoại, căn cước, biển số xe |
+| Tiền (`money`) | 24 | 1.500.000, 1,5 triệu, 1tr5, ₫, đ và VND |
+| Ngày giờ (`datetime`) | 20 | ngày/tháng/năm, 03/04 dễ nhầm, múi giờ +7 |
+
+Mỗi mẫu thuộc một trong hai mức, đừng tính chung:
+
+- **`fact`, 106 mẫu: có đáp án.** Có luật, chuẩn hoặc tài liệu xác nhận. Làm khác là lỗi.
+- **`choice`, 51 mẫu: tùy sản phẩm.** Chẳng hạn ô nhập có nên hiểu `1tr5` không. Mẫu chỉ liệt kê các cách xử lý hợp lý để bạn chọn.
+
+<details>
+<summary>Xem một mẫu đầy đủ trong tệp JSON</summary>
 
 ```json
 {
@@ -70,36 +106,56 @@ NFC và NFD là hai cách lưu chữ có dấu trong Unicode. NFC lưu `ò` thà
 }
 ```
 
-- `level: "fact"`: có luật, chuẩn hoặc tài liệu xác nhận. Có `check` với kết quả đúng. `expected: null` nghĩa là phải từ chối.
-- `level: "choice"`: tùy từng sản phẩm. Không có đáp án, chỉ có `options` là các cách xử lý hợp lý. Đừng tính là lỗi.
+- `escaped`: chuỗi viết bằng mã Unicode, để thấy dấu rời và ký tự vô hình.
+- `check.op`: việc cần thử. Xem [danh sách các phép kiểm tra](CONTRIBUTING.md#các-phép-kiểm-tra).
+- `check.expected`: kết quả đúng. `null` nghĩa là phải từ chối.
+- Mẫu `choice` không có `check`, thay bằng `options`.
 
-| Nhóm | Số mẫu | Nội dung |
-|---|---|---|
-| `name` | 31 | tên người dân tộc thiểu số, dấu nháy ' và ’, tên rất ngắn, rất dài |
-| `unicode` | 40 | NFC/NFD, Đ/đ, hoà/hòa, viết hoa, sắp xếp, bỏ dấu, độ dài, cắt chuỗi |
-| `address` | 21 | địa chỉ hai cấp từ 1/7/2025, địa chỉ ba cấp cũ, số nhà có dấu / |
-| `identity` | 21 | số điện thoại, căn cước, biển số xe |
-| `money` | 24 | 1.500.000, 1,5 triệu, 1tr5, ₫/đ/VND |
-| `datetime` | 20 | dd/mm/yyyy, 03/04 dễ nhầm, múi giờ +7 |
+Cấu trúc đầy đủ nằm trong [JSON Schema](schema/cases.schema.json).
 
-Ý nghĩa từng `op` có trong [CONTRIBUTING.md](CONTRIBUTING.md#các-phép-kiểm-tra). Cấu trúc đầy đủ có trong [JSON Schema](schema/cases.schema.json).
+</details>
 
-## Dùng cho an toàn
+## Để Claude Code kiểm tra giúp
 
-- **Không gọi hoặc nhắn tin tới số điện thoại nào trong bộ này.** Chúng tôi không tìm thấy dải số Việt Nam nào dành riêng cho thử nghiệm, nên các số này có thể có người dùng thật. Tắt gửi SMS trước khi thử.
-- Số căn cước là số giả. Biển số có thể trùng xe thật.
-- Tên người dân tộc thiểu số được ghép từ họ và từ chỉ giới tính có trong nguồn với tên gọi thường gặp, không nhằm chỉ ai. H'Hen Niê chỉ được dùng làm ví dụ về dấu nháy, không kèm thông tin cá nhân nào.
+Cài một lần trong Claude Code:
+
+```
+/plugin marketplace add CuKhoi/vietnamese-naughty-strings
+/plugin install vietnamese-naughty-strings@vietnamese-naughty-strings
+```
+
+Sau đó mở dự án của bạn và gõ:
+
+```
+kiểm tra dự án này với dữ liệu tiếng Việt
+```
+
+![Trích báo cáo: mỗi dòng có tệp và số dòng, mẫu gây lỗi, kết quả nhận được, kết quả đúng và cách sửa](demo/images/bao-cao.png)
+
+Ảnh trên là trích đoạn, đã rút gọn, từ một lần chạy thật trên bản form có lỗi.
+
+Claude tìm chỗ xử lý tên, địa chỉ, tiền và ngày, chạy thử trên máy bạn, rồi báo tệp, dòng, mẫu gây lỗi và cách sửa. Lỗi đã chạy ra được ghi riêng với chỗ mới nghi ngờ. Skill được dặn chỉ thử trên máy hoặc staging của bạn, không gửi dữ liệu lên web thật.
+
+## Lưu ý an toàn
+
+> [!WARNING]
+> **Không gọi và không nhắn tin tới bất kỳ số điện thoại nào trong bộ này.** Chúng tôi không tìm thấy dải số Việt Nam nào dành riêng cho thử nghiệm, nên các số này có thể đang có người dùng. Hãy tắt gửi SMS trước khi thử.
+
 - Chỉ thử trên máy của bạn hoặc môi trường staging.
-- Địa giới và quy định có thay đổi. Dữ liệu được tra vào tháng 12/2026; mẫu có nguồn đều kèm link để bạn kiểm tra lại.
+- Số căn cước là số giả. Biển số có thể trùng với xe thật.
+- Tên người dân tộc thiểu số được ghép từ họ và từ chỉ giới tính có trong nguồn với tên gọi thường gặp, không nhằm chỉ ai. H'Hen Niê chỉ là ví dụ về dấu nháy, không kèm thông tin cá nhân nào.
+- Địa giới và quy định có thể thay đổi. Dữ liệu được tra vào tháng 12/2026.
 
-## Kiểm tra và đóng góp
+## Góp thêm mẫu
 
-`npm test` kiểm tra schema, `id`, mã escape, rồi tính lại mọi kết quả đúng bằng hai bản code viết riêng, một bằng Node và một bằng Python (cần Python 3.11 trở lên). `npm run demo` chạy lại demo và chụp lại ảnh, cần cài Playwright như trên.
+Bạn từng gặp một chuỗi tiếng Việt làm hỏng phần mềm? [Mở issue "Góp một mẫu mới"](https://github.com/CuKhoi/vietnamese-naughty-strings/issues/new?template=new-case.yml), không cần viết code. Muốn tự thêm thì xem [hướng dẫn 5 phút](CONTRIBUTING.md).
 
-Thêm một mẫu mất khoảng 5 phút: xem [CONTRIBUTING.md](CONTRIBUTING.md), hoặc mở issue "Góp một mẫu mới".
+Thấy một cái tên viết sai, một đáp án chưa đúng hay một nguồn đã cũ, bạn cũng cứ mở issue. Lỗi nằm ở phần mềm, không nằm ở cái tên.
+
+Trước khi gửi thay đổi, chạy `npm test` (cần Python 3.11 trở lên). Lệnh này kiểm tra cấu trúc rồi tính lại từng đáp án bằng hai bản code viết riêng, một bằng Node và một bằng Python.
 
 ## Ghi công
 
 Lấy cảm hứng từ [Big List of Naughty Strings](https://github.com/minimaxir/big-list-of-naughty-strings) của Max Woolf. Dữ liệu ở đây được viết riêng, không chép từ dự án đó.
 
-Giấy phép [MIT](LICENSE).
+Phát hành theo giấy phép [MIT](LICENSE). Phông chữ trong `demo/fonts` là [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro), theo giấy phép [SIL OFL 1.1](demo/fonts/OFL.txt).
