@@ -36,7 +36,7 @@ why = "Trong địa chỉ cũ, \"Thành phố\" có thể là cấp huyện. Cod
 why_en = "In old addresses \"Thành phố\" can be a district-level city. Code that treats it as a province gets this wrong. The province name also contains a hyphen."
 level = "fact"
 check = { op = "split_address", levels = 3, expected = { detail = "15 Hạ Long", commune = "Phường Thắng Tam", district = "Thành phố Vũng Tàu", province = "Tỉnh Bà Rịa - Vũng Tàu" } }
-sources = ["ubtvqh-1685", "na-202"]
+sources = ["ubtvqh-1685"]
 
 [[case]]
 id = "address-005"
@@ -166,7 +166,7 @@ why_en = "Both Hồ Chí Minh City and Đồng Nai have a Phường Tân Phú. T
 level = "choice"
 options = ["Lưu mã đơn vị hành chính cùng với tên.", "Bắt buộc có tỉnh/thành phố đi kèm."]
 options_en = ["Store the administrative code with the name.", "Always require the province."]
-sources = ["ubtvqh-1685", "gso-1123"]
+sources = ["ubtvqh-1685", "dongnai-wards"]
 
 [[case]]
 id = "address-019"
@@ -176,7 +176,7 @@ why_en = "Since 30 April 2026 it is Thành phố Đồng Nai. Hard-coded lists s
 level = "choice"
 options = ["So khớp bằng mã tỉnh, cập nhật tên theo danh mục.", "Bỏ chữ Tỉnh/Thành phố khi so khớp tên."]
 options_en = ["Match by province code and update names from the official list.", "Ignore Tỉnh/Thành phố when matching names."]
-sources = ["gso-1123"]
+sources = ["dongnai-city"]
 
 [[case]]
 id = "address-020"
