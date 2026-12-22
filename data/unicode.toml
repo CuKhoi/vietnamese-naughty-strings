@@ -36,7 +36,7 @@ why = "Tên có 6 chữ nhưng ở dạng NFD là 8 mã. Giới hạn độ dài
 why_en = "Six visible letters, but eight code points in NFD. A length limit counted in code points or bytes rejects valid names."
 level = "fact"
 check = { op = "length", expected = { graphemes = 6, codepoints = 8, utf16 = 8, utf8 = 10 } }
-sources = ["uax15"]
+sources = ["uax15", "uax29"]
 
 [[case]]
 id = "unicode-005"
@@ -45,7 +45,7 @@ why = "Cắt chuỗi theo số mã có thể cắt ngay giữa chữ ế, làm r
 why_en = "Cutting by code point can split the letter ế and drop its marks: \"Hiế\" becomes \"Hiê\" or \"Hie\"."
 level = "fact"
 check = { op = "truncate", max = 3, expected = "Hie\u0302\u0301" }
-sources = ["uax15"]
+sources = ["uax29"]
 
 [[case]]
 id = "unicode-006"
@@ -55,3 +55,318 @@ why_en = "An ASCII-only uppercase function skips accented letters and yields \"N
 level = "fact"
 check = { op = "upper", expected = "NGUYỄN THỊ NGỌC ÁNH" }
 sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-007"
+input = "Tie\u0302\u0301ng Vie\u0323\u0302t"
+why = "Văn bản NFD, thường gặp khi dữ liệu đi qua tên tệp trên macOS hoặc một số bộ gõ. Cần đưa về một dạng trước khi lưu hoặc so sánh."
+why_en = "NFD text, which can arrive through file names or some input methods. Bring it to one form before storing or comparing."
+level = "fact"
+check = { op = "nfc", expected = "Tiếng Việt" }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-008"
+input = "Vie\u0302\u0323t"
+why = "Dấu mũ và dấu nặng được gõ theo thứ tự ngược với NFD chuẩn. Code tự ghép dấu bằng bảng tra theo thứ tự cố định sẽ không nhận ra chữ ệ."
+why_en = "The circumflex and the dot below come in the opposite order from canonical NFD. Hand-written composition tables that expect one fixed order miss the letter ệ."
+level = "fact"
+check = { op = "same_text", other = "Việt", expected = true }
+sources = ["uax15", "unicodedata"]
+
+[[case]]
+id = "unicode-009"
+input = "Viê\u0323t"
+why = "Dạng lai: chữ ê dựng sẵn cộng dấu nặng rời. Không phải NFC, cũng không phải NFD, nên code chỉ thử hai dạng đó vẫn so sánh sai. Unicode ghi nhận có hệ thống lưu nguyên âm và dấu thanh tách nhau."
+why_en = "A mixed form: precomposed ê plus a separate dot below. It is neither NFC nor NFD. The Unicode Standard notes that some implementations store the vowel and the tone mark separately."
+level = "fact"
+check = { op = "same_text", other = "Việt", expected = true }
+sources = ["uax15", "unicode-ch7"]
+
+[[case]]
+id = "unicode-010"
+input = "Ho\u0340a"
+why = "U+0340 là một mã dấu huyền khác, nhìn y hệt U+0300. Unicode khuyên không dùng, nhưng dữ liệu cũ có thể còn. Chuẩn hóa sẽ gộp về \"Hòa\"."
+why_en = "U+0340 is another grave tone mark that looks exactly like U+0300. Unicode advises against it, but old data may contain it. Normalization turns it into \"Hòa\"."
+level = "fact"
+check = { op = "same_text", other = "Hòa", expected = true }
+sources = ["unicodedata", "unicode-ch7"]
+
+[[case]]
+id = "unicode-011"
+input = "Hoà"
+why = "Kiểu mới \"Hoà\" và kiểu cũ \"Hòa\" đặt dấu ở hai chữ cái khác nhau. Chuẩn hóa Unicode không gộp hai cách viết này; ai nghĩ NFC là đủ sẽ bỏ sót kết quả."
+why_en = "The newer spelling \"Hoà\" and the older \"Hòa\" put the tone on different letters. Unicode normalization does not merge them; relying on NFC alone misses matches."
+level = "fact"
+check = { op = "same_text", other = "Hòa", expected = false }
+sources = ["uax15", "moet-1989"]
+
+[[case]]
+id = "unicode-012"
+input = "thuỷ"
+why = "\"thuỷ\" và \"thủy\" là cùng một từ viết theo hai kiểu đặt dấu, cả hai đều gặp nhiều. Tìm kiểu này sẽ không ra kiểu kia."
+why_en = "\"thuỷ\" and \"thủy\" are the same word in two tone-placement styles, both common. Searching for one misses the other."
+level = "choice"
+options = ["Lưu như người dùng gõ, quy về một kiểu ở khóa tìm kiếm.", "Tìm kiếm không phân biệt dấu."]
+options_en = ["Store what was typed; fold to one style in the search key.", "Search without diacritics."]
+sources = ["moet-1989"]
+
+[[case]]
+id = "unicode-013"
+input = "Qúy"
+why = "Dấu sắc nằm trên chữ u thay vì chữ y. Người đọc nhận ra ngay là \"Quý\", còn với máy đây là hai chuỗi khác nhau, kể cả sau chuẩn hóa."
+why_en = "The acute sits on u instead of y. Readers recognise \"Quý\" at once, but to software the two strings differ even after normalization."
+level = "fact"
+check = { op = "same_text", other = "Quý", expected = false }
+sources = ["uax15", "moet-1989"]
+
+[[case]]
+id = "unicode-014"
+input = "lý do"
+why = "Viết \"lý\" hay \"lí\" đều gặp. Quy định của Bộ Giáo dục dùng i trong sách giáo khoa, nhưng tên riêng thì giữ theo đúng tên đó."
+why_en = "Both \"lý\" and \"lí\" are seen. The education ministry's rule uses i in textbooks, while proper names keep their own spelling."
+level = "choice"
+options = ["Gộp i và y ở khóa tìm kiếm, không sửa chữ người dùng gõ.", "Coi là hai từ khác nhau và gợi ý kết quả gần đúng."]
+options_en = ["Fold i and y in the search key only; never rewrite what the user typed.", "Treat them as different words and suggest near matches."]
+sources = ["moet-1989"]
+
+[[case]]
+id = "unicode-015"
+input = "Ðà Nẵng"
+why = "Chữ đầu là Ð (Eth, U+00D0), không phải Đ tiếng Việt (U+0110). Chữ hoa nhìn gần như nhau nên khó phát hiện bằng mắt."
+why_en = "The first letter is Ð (Eth, U+00D0), not the Vietnamese Đ (U+0110). The capitals look almost the same, so the eye does not catch it."
+level = "fact"
+check = { op = "same_text", other = "Đà Nẵng", expected = false }
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-016"
+input = "Ðặng"
+why = "Chữ Ð (Eth) đổi sang chữ thường ra ð chứ không ra đ, nên lỗi chỉ lộ ra sau khi đổi hoa thường."
+why_en = "Eth lowercases to ð, not đ, so the mistake only shows after a case change."
+level = "choice"
+options = ["Đổi Ð/ð thành Đ/đ ở ô nhập tiếng Việt và báo cho người dùng.", "Giữ nguyên nhưng cảnh báo có ký tự lạ."]
+options_en = ["Map Ð/ð to Đ/đ in Vietnamese fields and tell the user.", "Keep it but warn about an unexpected character."]
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-017"
+input = "đường Đê La Thành"
+why = "Có cả đ thường và Đ hoa. Bảng thay thế chỉ có Đ hoa, hoặc chỉ có đ thường, sẽ sót một chữ."
+why_en = "Contains both đ and Đ. A replacement table with only one of them leaves the other behind."
+level = "fact"
+check = { op = "strip_marks", expected = "duong De La Thanh" }
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-018"
+input = "Tru\u031Bo\u031B\u0300ng"
+why = "Chuỗi NFD có dấu móc rời U+031B. Hàm bỏ dấu dùng bảng tra chữ dựng sẵn (ư thành u, ờ thành o) không khớp chữ nào và giữ nguyên dấu."
+why_en = "NFD text with a separate horn U+031B. Diacritic removal based on a table of precomposed letters (ư to u, ờ to o) matches nothing and leaves the marks."
+level = "fact"
+check = { op = "strip_marks", expected = "Truong" }
+sources = ["unicodedata", "uax15"]
+
+[[case]]
+id = "unicode-019"
+input = "ĐƯỜNG NGUYỄN HUỆ"
+why = "Đổi sang chữ thường bằng hàm chỉ biết ASCII ra \"ĐƯỜng nguyỄn huỆ\"."
+why_en = "An ASCII-only lowercase function returns \"ĐƯỜng nguyỄn huỆ\"."
+level = "fact"
+check = { op = "lower", expected = "đường nguyễn huệ" }
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-020"
+input = "đỗ ư ơ ă"
+why = "Đ, Ư, Ơ, Ă nằm ngoài Latin-1, nên bảng hoa thường chỉ phủ Latin-1 bỏ sót đúng các chữ này."
+why_en = "Đ, Ư, Ơ and Ă lie outside Latin-1, so case tables that stop at Latin-1 miss exactly these letters."
+level = "fact"
+check = { op = "upper", expected = "ĐỖ Ư Ơ Ă" }
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-021"
+input = "má"
+why = "Sáu thanh có thứ tự riêng: ngang, huyền, hỏi, ngã, sắc, nặng. Sắp theo mã Unicode ra thứ tự khác."
+why_en = "The six tones have their own order: level, grave, hook, tilde, acute, dot below. Code point order differs."
+level = "fact"
+check = { op = "sort", others = ["mạ", "mã", "ma", "mả", "mà"], expected = ["ma", "mà", "mả", "mã", "má", "mạ"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-022"
+input = "ăn"
+why = "Ă và Â là hai chữ cái riêng đứng sau A, không phải A có dấu. Sắp xếp kiểu bỏ dấu trộn chúng vào nhau."
+why_en = "Ă and Â are separate letters after A, not accented A. Sorting with diacritics removed mixes them together."
+level = "fact"
+check = { op = "sort", others = ["ba", "ân", "at"], expected = ["at", "ăn", "ân", "ba"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-023"
+input = "đá"
+why = "Đ là chữ cái riêng đứng sau mọi chữ D và trước E. Nhiều quy tắc sắp xếp chung coi Đ như D hoặc đẩy xuống cuối."
+why_en = "Đ is its own letter after every D and before E. Generic collations treat it as D or push it to the end."
+level = "fact"
+check = { op = "sort", others = ["em", "dùng", "da"], expected = ["da", "dùng", "đá", "em"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-024"
+input = "ơn"
+why = "O, Ô, Ơ là ba chữ cái theo đúng thứ tự đó, nên \"ong\" đứng trước \"ốc\", và \"ông\" đứng trước \"ơn\"."
+why_en = "O, Ô and Ơ are three letters in that order, so \"ong\" comes before \"ốc\" and \"ông\" before \"ơn\"."
+level = "fact"
+check = { op = "sort", others = ["ông", "ốc", "ong", "oan"], expected = ["oan", "ong", "ốc", "ông", "ơn"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-025"
+input = "ưa"
+why = "Ư là chữ cái riêng đứng sau U và trước V."
+why_en = "Ư is its own letter, after U and before V."
+level = "fact"
+check = { op = "sort", others = ["vai", "uy", "ung"], expected = ["ung", "uy", "ưa", "vai"] }
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-026"
+input = "bán"
+why = "Dấu thanh chỉ được xét khi các chữ cái giống nhau hết. Vì vậy \"bán\" đứng trước \"bang\", dù thanh ngang đứng trước thanh sắc."
+why_en = "Tones only count when all letters are equal. So \"bán\" comes before \"bang\", although the level tone precedes the acute."
+level = "fact"
+check = { op = "sort", others = ["bang", "bàn", "ban"], expected = ["ban", "bàn", "bán", "bang"] }
+sources = ["cldr-collation", "uca"]
+
+[[case]]
+id = "unicode-027"
+input = "A\u0301nh"
+why = "Trộn dữ liệu NFD và NFC: sắp theo mã thì \"Ánh\" dạng NFD đứng ngay sau \"An\", còn dạng NFC đứng sau \"Em\". Cùng một tên mà nằm hai chỗ."
+why_en = "Mixing NFD and NFC: by code point the NFD \"Ánh\" lands right after \"An\" while the NFC one lands after \"Em\". The same name appears in two places."
+level = "fact"
+check = { op = "sort", others = ["Em", "Bình", "An"], expected = ["An", "A\u0301nh", "Bình", "Em"] }
+sources = ["cldr-collation", "uax15"]
+
+[[case]]
+id = "unicode-028"
+input = "chanh"
+why = "Có cách sắp xếp coi ch, gh, ng, nh, th, tr... là một chữ cái riêng. Khi đó \"chanh\" đứng sau \"cuốn\". CLDR có cả hai: kiểu chuẩn và kiểu \"traditional\"."
+why_en = "Some orderings treat ch, gh, ng, nh, th, tr... as single letters, which puts \"chanh\" after \"cuốn\". CLDR has both: the standard order and a \"traditional\" one."
+level = "choice"
+options = ["Dùng kiểu chuẩn của CLDR (locale vi), xét từng chữ cái.", "Dùng kiểu truyền thống nếu sản phẩm là từ điển cần thứ tự này."]
+options_en = ["Use the standard CLDR order (locale vi), letter by letter.", "Use the traditional order if the product is a dictionary that needs it."]
+sources = ["cldr-collation"]
+
+[[case]]
+id = "unicode-029"
+input = "Nguyễn"
+why = "Dạng NFC có 6 chữ nhưng 8 byte UTF-8. Cột giới hạn theo byte bị đầy sớm hơn người dùng nghĩ."
+why_en = "In NFC it is 6 letters but 8 bytes in UTF-8. A column limited in bytes fills up sooner than users expect."
+level = "fact"
+check = { op = "length", expected = { graphemes = 6, codepoints = 6, utf16 = 6, utf8 = 8 } }
+sources = ["uax29", "rfc3629"]
+
+[[case]]
+id = "unicode-030"
+input = "e\u0323\u0302"
+why = "Một chữ ệ người dùng thấy, nhưng là 3 mã và 5 byte. Ô \"tối đa 1 ký tự\" hoặc phím xóa lùi theo mã sẽ xử lý sai."
+why_en = "One visible letter ệ, yet 3 code points and 5 bytes. A one-character field or a backspace that works by code point gets it wrong."
+level = "fact"
+check = { op = "length", expected = { graphemes = 1, codepoints = 3, utf16 = 3, utf8 = 5 } }
+sources = ["uax29", "uax15"]
+
+[[case]]
+id = "unicode-031"
+input = "Đường"
+why = "Cắt theo byte UTF-8 có thể rơi vào giữa chữ, hiện ra ký tự �. Cắt theo chữ thì không."
+why_en = "Cutting by UTF-8 bytes can land inside a letter and show �. Cutting by letter does not."
+level = "fact"
+check = { op = "truncate", max = 3, expected = "Đườ" }
+sources = ["uax29", "rfc3629"]
+
+[[case]]
+id = "unicode-032"
+input = "Tru\u031Bo\u031B\u0300ng"
+why = "Bốn chữ đầu cần 7 mã. Cắt 4 mã đầu chỉ còn \"Trư\", mất chữ ờ."
+why_en = "The first four letters take 7 code points. Taking the first four code points leaves \"Trư\" and loses ờ."
+level = "fact"
+check = { op = "truncate", max = 4, expected = "Tru\u031Bo\u031B\u0300" }
+sources = ["uax29"]
+
+[[case]]
+id = "unicode-033"
+input = "Tiếng Việt có dấu"
+why = "Đọc UTF-8 bằng bảng mã Latin-1 hoặc Windows-1252 ra chuỗi rác bắt đầu bằng \"Tiáº¿ng\". Hay gặp ở tệp CSV, email và cột CSDL cũ."
+why_en = "Reading UTF-8 as Latin-1 or Windows-1252 gives garbage starting with \"Tiáº¿ng\". Common in CSV files, email and old database columns."
+level = "fact"
+check = { op = "round_trip", expected = "Tiếng Việt có dấu" }
+sources = ["rfc3629"]
+
+[[case]]
+id = "unicode-034"
+input = "Qua\u0309ng Nga\u0303i"
+why = "Nếu hệ thống hứa giữ nguyên dữ liệu (tên tệp, chữ ký số, mã băm) thì tự chuyển NFD sang NFC làm sai mã băm."
+why_en = "If a system promises to keep data as is (file names, signatures, hashes), silently converting NFD to NFC changes the hash."
+level = "fact"
+check = { op = "round_trip", expected = "Qua\u0309ng Nga\u0303i" }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-035"
+input = "Nguyễn\u00A0An"
+why = "Khoảng trắng ở giữa là NBSP (U+00A0), thường lẫn vào khi chép từ web hoặc Word. Tách từ bằng dấu cách thường không ra hai từ."
+why_en = "The space is a no-break space (U+00A0), often copied from web pages or Word. Splitting on a normal space does not give two words."
+level = "choice"
+options = ["Đổi mọi loại khoảng trắng thành dấu cách thường khi lưu tên.", "Từ chối và nói rõ có ký tự lạ."]
+options_en = ["Turn every kind of space into a normal space when saving names.", "Reject it and say there is an unexpected character."]
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-036"
+input = "Nguyễn\u200B An"
+why = "Có ký tự rộng bằng không U+200B sau chữ n. Mắt không thấy nhưng so sánh và tìm kiếm đều trượt."
+why_en = "There is a zero-width space U+200B after the n. It is invisible but breaks comparison and search."
+level = "choice"
+options = ["Xóa ký tự vô hình khi lưu tên và địa chỉ.", "Từ chối và chỉ ra vị trí ký tự lạ."]
+options_en = ["Remove invisible characters when saving names and addresses.", "Reject it and point to the character."]
+sources = ["unicodedata"]
+
+[[case]]
+id = "unicode-037"
+input = "  Nguyễn  Văn   An "
+why = "Dư dấu cách ở đầu, giữa và cuối. Hai bản ghi nhìn giống nhau nhưng không trùng khóa."
+why_en = "Extra spaces at the start, middle and end. Two records look the same but do not match."
+level = "choice"
+options = ["Cắt đầu cuối và gộp dấu cách liền nhau khi lưu.", "Giữ nguyên bản gốc, chỉ gộp ở khóa so sánh."]
+options_en = ["Trim and collapse repeated spaces on save.", "Keep the original and collapse only in the comparison key."]
+sources = []
+
+[[case]]
+id = "unicode-038"
+input = "da nang"
+why = "Người dùng hay gõ không dấu khi tìm \"Đà Nẵng\". Tìm theo đúng chuỗi, hoặc bỏ dấu mà quên Đ, không ra kết quả."
+why_en = "People often search for \"Đà Nẵng\" without diacritics. An exact search, or diacritic folding that forgets Đ, finds nothing."
+level = "choice"
+options = ["So trên khóa đã bỏ dấu ở cả hai phía, kể cả Đ thành D.", "Như trên, nhưng xếp kết quả đúng dấu lên trước."]
+options_en = ["Compare keys with diacritics removed on both sides, Đ to D included.", "The same, but rank exact-diacritic matches first."]
+sources = []
+
+[[case]]
+id = "unicode-039"
+input = "Lân"
+why = "\"Lân\" và \"Lan\" là hai tên khác nhau. Khóa duy nhất dùng bộ so sánh bỏ qua dấu sẽ báo trùng nhầm."
+why_en = "\"Lân\" and \"Lan\" are different names. A unique key with an accent-insensitive collation wrongly reports a duplicate."
+level = "fact"
+check = { op = "same_text", other = "Lan", expected = false }
+sources = ["cldr-collation", "uax15"]
+
+[[case]]
+id = "unicode-040"
+input = "TiÕng ViÖt"
+why = "\"Tiếng Việt\" gõ bằng bảng mã TCVN3 cũ, chỉ đọc được khi có phông tương ứng. Còn trong tài liệu và CSDL lâu năm."
+why_en = "\"Tiếng Việt\" in the legacy TCVN3 encoding, readable only with a matching font. Still found in old documents and databases."
+level = "choice"
+options = ["Nhận ra và chuyển sang Unicode khi nhập dữ liệu cũ, có người kiểm tra lại.", "Từ chối và nói rõ cần chuyển mã trước."]
+options_en = ["Detect and convert to Unicode when importing old data, with a human check.", "Reject it and say it must be converted first."]
+sources = ["wiki-viet-computers"]

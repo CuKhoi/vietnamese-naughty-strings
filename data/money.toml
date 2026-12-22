@@ -7,7 +7,7 @@ why = "Tiếng Việt dùng dấu chấm để ngăn hàng nghìn. parseFloat(\"
 why_en = "Vietnamese groups thousands with dots. parseFloat(\"1.500.000\") returns 1.5, turning one and a half million into one and a half."
 level = "fact"
 check = { op = "parse_money", expected = 1500000 }
-sources = ["cldr-vi"]
+sources = ["accounting-11", "cldr-vi"]
 
 [[case]]
 id = "money-002"
@@ -16,4 +16,212 @@ why = "Dấu phẩy là dấu thập phân. Xóa dấu phẩy như kiểu Anh M�
 why_en = "The comma is the decimal separator. Deleting it, as US-style parsers do, yields 15 million."
 level = "fact"
 check = { op = "parse_money", expected = 1500000 }
+sources = ["accounting-11", "cldr-vi"]
+
+[[case]]
+id = "money-003"
+input = "1.500"
+why = "Chỉ có một dấu chấm nên parseFloat, Number và float() đều đọc trơn tru thành 1,5 mà không báo lỗi."
+why_en = "With a single dot, parseFloat, Number and float() all quietly return 1.5 without an error."
+level = "fact"
+check = { op = "parse_money", expected = 1500 }
+sources = ["accounting-11", "cldr-vi"]
+
+[[case]]
+id = "money-004"
+input = "1.500.000 ₫"
+why = "Ký hiệu ₫ (U+20AB) đứng sau số. Code chỉ bỏ ký hiệu ở đầu chuỗi như $ sẽ không đọc được."
+why_en = "The ₫ sign (U+20AB) follows the number. Code that only strips a leading symbol, as with $, cannot read it."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["cldr-vi", "unicodedata"]
+
+[[case]]
+id = "money-005"
+input = "1.500.000\u00A0₫"
+why = "Hàm định dạng tiền theo CLDR, như Intl.NumberFormat, đặt dấu cách không ngắt U+00A0 trước ₫. Chép lại vào ô nhập thì thay thế dấu cách thường không ăn."
+why_en = "CLDR-based formatters such as Intl.NumberFormat put a no-break space U+00A0 before ₫. Pasted back into a form, replacing normal spaces does nothing."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
 sources = ["cldr-vi"]
+
+[[case]]
+id = "money-006"
+input = "1.500.000đ"
+why = "Theo luật, ký hiệu quốc gia của đồng là chữ \"đ\", thường viết dính liền số. Đây là chữ cái, không phải ký hiệu tiền tệ, nên \\p{Sc} không bắt được."
+why_en = "By law the national symbol of the currency is the letter \"đ\", often written right after the number. It is a letter, not a currency sign, so \\p{Sc} does not match it."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["sbv-law-16", "unicodedata"]
+
+[[case]]
+id = "money-007"
+input = "1.500.000 VND"
+why = "VND không có đơn vị lẻ. Thư viện thanh toán nhân mọi số tiền với 100 sẽ thu 150 triệu."
+why_en = "VND has no minor unit. Payment code that multiplies every amount by 100 charges 150 million."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["iso-4217", "sbv-law-16"]
+
+[[case]]
+id = "money-008"
+input = "2.300.000.000"
+why = "2,3 tỷ vượt quá số nguyên 32 bit (2.147.483.647). Số tiền cỡ này là bình thường với nhà đất."
+why_en = "2.3 billion exceeds a 32-bit integer (2,147,483,647). Amounts like this are normal for property."
+level = "fact"
+check = { op = "parse_money", expected = 2300000000 }
+sources = ["accounting-11"]
+
+[[case]]
+id = "money-009"
+input = "2 tỷ 300 triệu"
+why = "Hai đơn vị trong một số tiền. Code chỉ đọc số và đơn vị đầu tiên ra 2 tỷ, mất 300 triệu."
+why_en = "Two units in one amount. Code that reads only the first number and unit returns 2 billion and loses 300 million."
+level = "fact"
+check = { op = "parse_money", expected = 2300000000 }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "money-010"
+input = "1 triệu 500 nghìn"
+why = "Lấy hết chữ số rồi ghép lại ra 1500, vì đơn vị viết bằng chữ bị bỏ qua."
+why_en = "Collecting all digits gives 1500, because the units written as words are ignored."
+level = "fact"
+check = { op = "parse_money", expected = 1500000 }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "money-011"
+input = "0,5 tỷ"
+why = "Số nhỏ hơn 1 kèm đơn vị lớn. Đổi sang số nguyên trước khi nhân sẽ ra 0."
+why_en = "A number below 1 with a large unit. Converting to an integer before multiplying gives 0."
+level = "fact"
+check = { op = "parse_money", expected = 500000000 }
+sources = ["accounting-11", "cldr-vi"]
+
+[[case]]
+id = "money-012"
+input = "1.500 tỷ"
+why = "Dấu chấm ngăn hàng nghìn đi cùng đơn vị tỷ: một nghìn năm trăm tỷ, không phải 1,5 tỷ."
+why_en = "A thousands dot together with the unit tỷ (billion): fifteen hundred billion, not 1.5 billion."
+level = "fact"
+check = { op = "parse_money", expected = 1500000000000 }
+sources = ["accounting-11", "cldr-vi"]
+
+[[case]]
+id = "money-013"
+input = "-1.500.000 ₫"
+why = "Số âm cho hoàn tiền hoặc điều chỉnh. Bỏ mọi ký tự không phải số làm mất dấu trừ, tiền hoàn thành tiền thu."
+why_en = "A negative amount for refunds or corrections. Stripping every non-digit loses the minus and turns a refund into a charge."
+level = "fact"
+check = { op = "parse_money", expected = -1500000 }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "money-014"
+input = "1.50.000"
+why = "Nhóm số sai: sau dấu chấm phải có ba chữ số. Tự bỏ dấu chấm ra 150.000, có thể người dùng định gõ 1.500.000."
+why_en = "Bad grouping: three digits must follow a dot. Dropping the dots gives 150,000, while the user may have meant 1,500,000."
+level = "fact"
+check = { op = "parse_money", reject = true }
+sources = ["accounting-11"]
+
+[[case]]
+id = "money-015"
+input = "1tr5"
+why = "Cách viết đời thường, thường hiểu là 1.500.000 đồng. Code tìm số rồi đơn vị ra 1 triệu, bỏ mất phần 5 ở sau."
+why_en = "Everyday shorthand, usually read as 1,500,000 dong. Code that looks for a number and a unit returns 1 million and drops the trailing 5."
+level = "choice"
+options = ["Hiểu là 1.500.000 và hiện lại số đầy đủ để người dùng xác nhận.", "Từ chối và yêu cầu nhập đủ chữ số."]
+options_en = ["Read it as 1,500,000 and show the full number for confirmation.", "Reject it and ask for the full number."]
+sources = ["currency-slang"]
+
+[[case]]
+id = "money-016"
+input = "1tr250"
+why = "Có thể hiểu là 1.250.000. Code coi phần sau \"tr\" là một chữ số thập phân ra số khác hẳn."
+why_en = "Likely 1,250,000. Code that treats what follows \"tr\" as a single decimal digit gets a very different number."
+level = "choice"
+options = ["Hiểu là 1.250.000 và hiện lại số đầy đủ để xác nhận.", "Từ chối và yêu cầu nhập đủ chữ số."]
+options_en = ["Read it as 1,250,000 and show the full number for confirmation.", "Reject it and ask for the full number."]
+sources = []
+
+[[case]]
+id = "money-017"
+input = "500k"
+why = "k là nghìn trong tin nhắn và quảng cáo. parseInt(\"500k\") ra 500 mà không báo lỗi."
+why_en = "k means thousand in chats and ads. parseInt(\"500k\") returns 500 without an error."
+level = "choice"
+options = ["Hiểu là 500.000 ở ô chat hoặc tìm kiếm.", "Từ chối ở ô chuyển tiền, yêu cầu nhập đủ chữ số."]
+options_en = ["Read it as 500,000 in chat or search.", "Reject it in a transfer form and ask for the full number."]
+sources = ["k-thousand"]
+
+[[case]]
+id = "money-018"
+input = "1 triệu rưỡi"
+why = "\"Rưỡi\" là thêm một nửa đơn vị đứng trước. Bỏ qua chữ này thì mất 500.000 đồng."
+why_en = "\"Rưỡi\" adds half of the preceding unit. Ignoring the word loses 500,000 dong."
+level = "choice"
+options = ["Hiểu là 1.500.000 và hiện lại để xác nhận.", "Không nhận chữ ở ô số tiền."]
+options_en = ["Read it as 1,500,000 and show it for confirmation.", "Do not accept words in an amount field."]
+sources = ["currency-slang"]
+
+[[case]]
+id = "money-019"
+input = "2 củ"
+why = "\"Củ\" là tiếng lóng chỉ một triệu đồng, gặp trong chat và tin rao vặt."
+why_en = "\"Củ\" is slang for one million dong, seen in chats and classified ads."
+level = "choice"
+options = ["Trợ lý chat hiểu là 2.000.000 và hỏi lại.", "Ô nhập số tiền từ chối."]
+options_en = ["A chat assistant reads it as 2,000,000 and confirms.", "An amount field rejects it."]
+sources = ["currency-slang"]
+
+[[case]]
+id = "money-020"
+input = "1,500,000"
+why = "Kiểu Anh Mỹ, hay gặp khi chép từ phần mềm nước ngoài. Theo quy ước Việt Nam dấu phẩy là dấu thập phân, nên chuỗi này không hợp lệ."
+why_en = "US style, common when copied from foreign software. In Vietnamese usage the comma is a decimal mark, so the string is malformed."
+level = "choice"
+options = ["Có từ hai dấu phẩy trở lên và nhóm đủ ba số thì hiểu là hàng nghìn.", "Từ chối và gợi ý 1.500.000."]
+options_en = ["With two or more commas and groups of three, read them as thousands.", "Reject it and suggest 1.500.000."]
+sources = ["accounting-11"]
+
+[[case]]
+id = "money-021"
+input = "1,500"
+why = "Có thể là 1,5 theo kiểu Việt Nam hoặc 1500 theo kiểu Anh Mỹ. Đoán sai lệch một nghìn lần."
+why_en = "Either 1.5 in Vietnamese style or 1500 in US style. A wrong guess is off by a factor of one thousand."
+level = "choice"
+options = ["Theo quy ước của ngôn ngữ đang chọn và hiện lại số đã hiểu.", "Hỏi lại người dùng."]
+options_en = ["Follow the selected language and show the number as understood.", "Ask the user."]
+sources = ["accounting-11"]
+
+[[case]]
+id = "money-022"
+input = "1.500.000,50"
+why = "Đồng không có phần lẻ khi thanh toán, nhưng kết quả tính lãi hoặc quy đổi vẫn sinh ra số lẻ."
+why_en = "The dong has no minor unit in payments, but interest and conversion still produce fractions."
+level = "choice"
+options = ["Làm tròn theo quy tắc đã công bố, chỉ ở bước cuối.", "Từ chối số lẻ ở ô người dùng nhập."]
+options_en = ["Round by a published rule, only at the last step.", "Reject fractions in user input."]
+sources = ["iso-4217"]
+
+[[case]]
+id = "money-023"
+input = "(1.500.000)"
+why = "Bảng kế toán có thể ghi số âm trong ngoặc đơn. Bỏ ngoặc mà quên đổi dấu thì chi thành thu."
+why_en = "Accounting tables may write negatives in brackets. Dropping them without changing the sign turns a cost into income."
+level = "choice"
+options = ["Hiểu là số âm khi nhập tệp kế toán.", "Từ chối ở ô nhập thường."]
+options_en = ["Read it as negative when importing accounting files.", "Reject it in ordinary input fields."]
+sources = []
+
+[[case]]
+id = "money-024"
+input = "1.500.000 VNĐ"
+why = "VNĐ được dùng nhiều, nhưng luật chỉ nêu \"đ\" và \"VND\". So mã tiền tệ bằng chuỗi \"VND\" sẽ trượt vì chữ Đ."
+why_en = "VNĐ is widely used, but the law only names \"đ\" and \"VND\". Comparing the currency code with \"VND\" fails because of the Đ."
+level = "choice"
+options = ["Nhận khi nhập, lưu và hiển thị là VND hoặc đ.", "Từ chối ở API, chỉ nhận mã ISO."]
+options_en = ["Accept it as input; store and show VND or đ.", "Reject it in APIs and accept only the ISO code."]
+sources = ["sbv-law-16", "iso-4217"]

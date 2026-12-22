@@ -1,4 +1,8 @@
 # Phone numbers, citizen IDs and vehicle plates.
+# No range reserved for testing was found for Vietnamese phone numbers, so every
+# number here may belong to someone. Never call or text them.
+# Citizen IDs are made up. Plates may match a real vehicle.
+
 [[case]]
 id = "identity-001"
 input = "001300000001"
@@ -6,13 +10,191 @@ why = "Số căn cước có 12 chữ số và có thể bắt đầu bằng s�
 why_en = "A citizen ID has 12 digits and may start with 0. Storing it as a number drops the leading zeros. This number is made up."
 level = "fact"
 check = { op = "parse_citizen_id", expected = { province = "001", gender = "female", birth_year = 2000 } }
-sources = ["uax15"]
+sources = ["id-law", "id-structure"]
 
 [[case]]
 id = "identity-002"
 input = "+84 912 345 678"
-why = "Mã nước +84 thay cho số 0 đầu. Regex chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why = "Mã nước +84 thay cho số 0 đầu. Biểu thức chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
 why_en = "+84 replaces the leading 0. A pattern that only accepts numbers starting with 0 rejects it. The number may belong to a real person: never call or text it."
 level = "fact"
 check = { op = "phone_e164", expected = "+84912345678" }
-sources = ["uax15"]
+sources = ["libphonenumber"]
+
+[[case]]
+id = "identity-003"
+input = "079099000001"
+why = "Chữ số thứ tư là 0: nam, sinh thế kỷ 20. Code chỉ biết số 2 và 3 của người sinh từ năm 2000, hoặc đoán thế kỷ từ hai số năm, sẽ hiểu sai. Số này là số giả."
+why_en = "The fourth digit is 0: male, born in the 1900s. Code that only knows 2 and 3 for people born since 2000, or guesses the century from two digits, gets it wrong. This number is made up."
+level = "fact"
+check = { op = "parse_citizen_id", expected = { province = "079", gender = "male", birth_year = 1999 } }
+sources = ["id-law", "id-structure", "id-codes"]
+
+[[case]]
+id = "identity-004"
+input = "01300000001"
+why = "Chỉ có 11 chữ số, thường do số 0 đầu bị mất khi qua bảng tính. Phải từ chối, không tự thêm số 0 rồi lưu. Số này là số giả."
+why_en = "Only 11 digits, usually because a spreadsheet dropped a leading zero. Reject it; do not silently pad and save. This number is made up."
+level = "fact"
+check = { op = "parse_citizen_id", reject = true }
+sources = ["id-law", "ms-numbers"]
+
+[[case]]
+id = "identity-005"
+input = "012345678"
+why = "Dạng chứng minh nhân dân 9 số, chỉ có giá trị đến hết ngày 31/12/2024. Không dùng được làm số căn cước 12 số. Số này là số giả."
+why_en = "The old 9-digit identity card format, valid only until 31 December 2024. It cannot stand in for the 12-digit number. This number is made up."
+level = "fact"
+check = { op = "parse_citizen_id", reject = true }
+sources = ["id-law"]
+
+[[case]]
+id = "identity-006"
+input = "001 300 000 001"
+why = "Người dùng gõ cách nhóm cho dễ đọc. Ô nhập giới hạn 12 ký tự cắt mất ba số cuối. Số này là số giả."
+why_en = "Users add spaces for readability. A 12-character field cuts off the last three digits. This number is made up."
+level = "choice"
+options = ["Bỏ dấu cách rồi mới kiểm tra.", "Không cho gõ dấu cách và tự nhóm khi hiển thị."]
+options_en = ["Remove spaces before validating.", "Block spaces while typing and group digits for display."]
+sources = []
+
+[[case]]
+id = "identity-007"
+input = "001300000001-001"
+why = "Từ 1/7/2025 cá nhân dùng số định danh thay cho mã số thuế, nhưng dữ liệu cũ còn mã 10 số và mã có đuôi ba số. Một biểu thức chung cho mọi loại dễ sai. Số này là số giả."
+why_en = "Since 1 July 2025 individuals use their ID number as tax code, but old data still has 10-digit codes and codes with a three-digit suffix. One pattern for all of them goes wrong. This number is made up."
+level = "choice"
+options = ["Tách ô mã số thuế cá nhân và mã số thuế tổ chức.", "Nhận nhiều dạng, lưu kèm loại mã."]
+options_en = ["Use separate fields for personal and business tax codes.", "Accept several forms and store the type."]
+sources = ["tax-id"]
+
+[[case]]
+id = "identity-008"
+input = "0912.345.678"
+why = "Nhóm số bằng dấu chấm rất thường gặp. parseFloat hoặc kiểu số đọc thành 912.345. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Grouping digits with dots is very common. parseFloat reads it as 912.345. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", expected = "+84912345678" }
+sources = ["libphonenumber"]
+
+[[case]]
+id = "identity-009"
+input = "+84 (0)912 345 678"
+why = "Cách ghi trên danh thiếp: vừa có mã nước vừa có số 0. Chỉ bỏ dấu ngoặc sẽ ra +840912345678, gọi không được. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Business-card style with both the country code and the 0. Dropping only the brackets gives +840912345678, which does not work. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", expected = "+84912345678" }
+sources = ["libphonenumber"]
+
+[[case]]
+id = "identity-010"
+input = "0210 123 4567"
+why = "Số máy bàn có 11 chữ số kể cả số 0. Quy tắc \"đúng 10 số\" chỉ đúng với di động. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Landlines have 11 digits including the 0. The \"exactly 10 digits\" rule only fits mobile numbers. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", expected = "+842101234567" }
+sources = ["libphonenumber"]
+
+[[case]]
+id = "identity-011"
+input = "01681234567"
+why = "Số di động 11 số kiểu cũ. Đầu 0168 đã đổi thành 038 từ năm 2018, nên số này không còn đúng dạng. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "An old 11-digit mobile number. Prefix 0168 became 038 in 2018, so this form is no longer valid. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", reject = true }
+sources = ["phone-2018", "libphonenumber"]
+
+[[case]]
+id = "identity-012"
+input = "0168 123 4567"
+why = "Danh bạ cũ còn số 11 chữ số. Có thể đổi 0168 thành 038 theo bảng chuyển đầu số, nhưng số đó nay có thể thuộc người khác. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Old contact lists still hold 11-digit numbers. 0168 can be mapped to 038, but the number may now belong to someone else. The number may belong to a real person: never call or text it."
+level = "choice"
+options = ["Từ chối và mời người dùng nhập số mới.", "Đổi theo bảng rồi yêu cầu xác minh."]
+options_en = ["Reject it and ask for the current number.", "Convert by the table, then require verification."]
+sources = ["phone-2018"]
+
+[[case]]
+id = "identity-013"
+input = "113"
+why = "Số khẩn cấp có ba chữ số, không phải số thuê bao, không đổi sang dạng +84 được. Không gọi thử tới số này."
+why_en = "A three-digit emergency number. It is not a subscriber number and has no +84 form. Never call it as a test."
+level = "fact"
+check = { op = "phone_e164", reject = true }
+sources = ["numbering-plan"]
+
+[[case]]
+id = "identity-014"
+input = "1900 123456"
+why = "Tổng đài 1900 không bắt đầu bằng 0. Form liên hệ của doanh nghiệp có thể cần nhận, form đăng ký cá nhân thì không. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "1900 service numbers do not start with 0. A business contact form may need them; a personal sign-up form does not. The number may belong to a real person: never call or text it."
+level = "choice"
+options = ["Nhận ở ô số tổng đài của doanh nghiệp.", "Từ chối ở ô số di động, nói rõ lý do."]
+options_en = ["Accept it in a business hotline field.", "Reject it in a mobile field and say why."]
+sources = ["libphonenumber", "numbering-plan"]
+
+[[case]]
+id = "identity-015"
+input = "0912345678 - 0912345679"
+why = "Hai số trong một ô. Bỏ hết ký tự không phải số sẽ ra một số dài 20 chữ số. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Two numbers in one field. Removing every non-digit gives one 20-digit number. The number may belong to a real person: never call or text it."
+level = "choice"
+options = ["Tách thành hai số và lưu riêng.", "Từ chối và cho thêm ô số thứ hai."]
+options_en = ["Split and store two numbers.", "Reject it and offer a second field."]
+sources = []
+
+[[case]]
+id = "identity-016"
+input = "30A-123.45"
+why = "Biển số có gạch ngang và dấu chấm. Biển này có thể trùng xe thật, chỉ dùng làm dữ liệu thử."
+why_en = "A plate with a hyphen and a dot. It may match a real vehicle; use it only as test data."
+level = "fact"
+check = { op = "parse_plate", expected = { local = "30", series = "A", number = "12345" } }
+sources = ["plate-rule", "plate-codes", "wiki-plates"]
+
+[[case]]
+id = "identity-017"
+input = "30a 12345"
+why = "Người dùng gõ chữ thường, bỏ dấu chấm và gạch ngang. Phải nhận ra cùng một xe với 30A-123.45."
+why_en = "Typed in lowercase without the dot and hyphen. It must match the same vehicle as 30A-123.45."
+level = "fact"
+check = { op = "parse_plate", expected = { local = "30", series = "A", number = "12345" } }
+sources = ["plate-rule", "wiki-plates"]
+
+[[case]]
+id = "identity-018"
+input = "29AA-123.45"
+why = "Sê-ri có hai chữ cái, dùng cho biển mô tô, xe máy. Biểu thức chỉ cho một chữ cái sẽ từ chối."
+why_en = "The series has two letters, as on motorbike plates. A pattern allowing only one letter rejects it."
+level = "fact"
+check = { op = "parse_plate", expected = { local = "29", series = "AA", number = "12345" } }
+sources = ["plate-rule"]
+
+[[case]]
+id = "identity-019"
+input = "30O-123.45"
+why = "Sê-ri chỉ dùng 20 chữ cái, không có chữ O. Đây thường là lỗi nhận dạng ảnh, nhầm số 0 với chữ O."
+why_en = "Series use 20 letters and O is not one of them. This is usually an image recognition error mixing up 0 and O."
+level = "fact"
+check = { op = "parse_plate", reject = true }
+sources = ["plate-rule"]
+
+[[case]]
+id = "identity-020"
+input = "72A-123.45"
+why = "Đầu số 72 trước đây của Bà Rịa - Vũng Tàu, nay thuộc Thành phố Hồ Chí Minh. Một tỉnh có nhiều đầu số, nên bảng một đổi một sẽ sai."
+why_en = "Code 72 used to be Bà Rịa - Vũng Tàu and now belongs to Hồ Chí Minh City. One province has several codes, so one-to-one tables fail."
+level = "choice"
+options = ["Dùng bảng nhiều đầu số cho một tỉnh, cập nhật theo thông tư.", "Không suy ra tỉnh từ biển số."]
+options_en = ["Use a many-to-one table updated from the circular.", "Do not infer the province from the plate."]
+sources = ["plate-codes"]
+
+[[case]]
+id = "identity-021"
+input = "29-H1 123.45"
+why = "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Xe đang chạy có thể vẫn mang biển này."
+why_en = "An older motorbike plate whose series is a letter and a digit. Vehicles on the road may still carry it."
+level = "choice"
+options = ["Nhận cả dạng cũ lẫn dạng mới.", "Nhận dạng cũ nhưng đưa cho người kiểm tra."]
+options_en = ["Accept both old and new forms.", "Accept the old form but send it for review."]
+sources = ["wiki-plates"]

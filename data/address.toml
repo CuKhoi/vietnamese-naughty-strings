@@ -1,9 +1,199 @@
-# Addresses.
+# Addresses. Street names are ordinary Vietnamese street names; the combinations
+# are made up and are not meant to point to a real house.
+
 [[case]]
 id = "address-001"
 input = "12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh"
-why = "Từ 1/7/2025 địa chỉ chỉ còn hai cấp dưới tên đường: xã/phường rồi tỉnh/thành phố. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng."
-why_en = "Since 1 July 2025 only two levels follow the street: commune, then province. A form that requires a district blocks a correct address."
+why = "Từ 1/7/2025 chính quyền địa phương chỉ còn hai cấp: tỉnh/thành phố và xã/phường/đặc khu. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng."
+why_en = "Since 1 July 2025 local government has only two levels: province and commune. A form that requires a district blocks a correct address."
 level = "fact"
 check = { op = "split_address", levels = 2, expected = { detail = "12/3/4A Lê Lợi", commune = "Phường Sài Gòn", province = "Thành phố Hồ Chí Minh" } }
-sources = ["uax15"]
+sources = ["address-guide", "ubtvqh-1685"]
+
+[[case]]
+id = "address-002"
+input = "12 Lê Lợi, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh"
+why = "Địa chỉ ba cấp cũ vẫn nằm trên giấy tờ còn hạn và trong dữ liệu đã lưu. Bỏ hẳn cấp quận/huyện khỏi hệ thống thì không đọc được các hồ sơ này."
+why_en = "Old three-level addresses remain on papers that are still valid and in stored data. Dropping the district level entirely makes those records unreadable."
+level = "fact"
+check = { op = "split_address", levels = 3, expected = { detail = "12 Lê Lợi", commune = "Phường Bến Nghé", district = "Quận 1", province = "Thành phố Hồ Chí Minh" } }
+sources = ["na-190", "ubtvqh-1685"]
+
+[[case]]
+id = "address-003"
+input = "Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh"
+why = "Phường cũ này nay thuộc Phường Sài Gòn. Có phường cũ được gộp trọn, có phường bị chia, nên đổi địa chỉ chỉ bằng tên có thể sai."
+why_en = "This former ward is now in Phường Sài Gòn. Some old wards were merged whole and some were split, so converting by name alone can go wrong."
+level = "choice"
+options = ["Giữ địa chỉ gốc, thêm địa chỉ mới bên cạnh.", "Tự đổi khi phường cũ được gộp trọn, hỏi người dùng khi bị chia."]
+options_en = ["Keep the original and store the new address next to it.", "Convert automatically when the old ward was merged whole; ask when it was split."]
+sources = ["ubtvqh-1685"]
+
+[[case]]
+id = "address-004"
+input = "15 Hạ Long, Phường Thắng Tam, Thành phố Vũng Tàu, Tỉnh Bà Rịa - Vũng Tàu"
+why = "Trong địa chỉ cũ, \"Thành phố\" có thể là cấp huyện. Code thấy \"Thành phố\" là coi như cấp tỉnh sẽ nhầm. Tên tỉnh lại có dấu gạch ngang."
+why_en = "In old addresses \"Thành phố\" can be a district-level city. Code that treats it as a province gets this wrong. The province name also contains a hyphen."
+level = "fact"
+check = { op = "split_address", levels = 3, expected = { detail = "15 Hạ Long", commune = "Phường Thắng Tam", district = "Thành phố Vũng Tàu", province = "Tỉnh Bà Rịa - Vũng Tàu" } }
+sources = ["ubtvqh-1685", "na-202"]
+
+[[case]]
+id = "address-005"
+input = "Bến Đầm, Đặc khu Côn Đảo, Thành phố Hồ Chí Minh"
+why = "Cấp xã có ba loại: xã, phường và đặc khu. Danh sách chỉ có xã và phường sẽ thiếu đặc khu."
+why_en = "The commune level has three types: xã, phường and đặc khu. Lists with only the first two miss special zones."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "Bến Đầm", commune = "Đặc khu Côn Đảo", province = "Thành phố Hồ Chí Minh" } }
+sources = ["address-guide", "ubtvqh-1685"]
+
+[[case]]
+id = "address-006"
+input = "20A Trần Phú, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng"
+why = "Tên phường bắt đầu bằng số và có thêm tên riêng. Biểu thức kiểu /Phường \\d+$/ hoặc code bỏ chữ số đều đọc sai."
+why_en = "The ward name has a number followed by a proper name. Patterns like /Phường \\d+$/, or code that strips digits, misread it."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "20A Trần Phú", commune = "Phường 1 Bảo Lộc", province = "Tỉnh Lâm Đồng" } }
+sources = ["ubtvqh-1671", "housing-08"]
+
+[[case]]
+id = "address-007"
+input = "8 Trần Phú, Phường B’Lao, Tỉnh Lâm Đồng"
+why = "Tên phường có dấu nháy. Bộ lọc địa chỉ chỉ cho chữ, số, dấu phẩy và dấu gạch chéo sẽ từ chối."
+why_en = "The ward name contains an apostrophe. Address filters that allow only letters, digits, commas and slashes reject it."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "8 Trần Phú", commune = "Phường B’Lao", province = "Tỉnh Lâm Đồng" } }
+sources = ["ubtvqh-1671"]
+
+[[case]]
+id = "address-008"
+input = "Xã D’Ran"
+why = "Văn bản dùng nháy cong ’ (U+2019), người dùng thường gõ nháy thẳng ' (U+0027). Tra danh mục bằng so sánh tuyệt đối sẽ không thấy."
+why_en = "The official text uses the curly ’ (U+2019) while users usually type the straight ' (U+0027). An exact lookup finds nothing."
+level = "choice"
+options = ["Tra bằng khóa đã gộp hai loại nháy, hiển thị theo văn bản.", "Tra bằng mã đơn vị hành chính, chỉ cho chọn từ danh sách."]
+options_en = ["Look up with both apostrophes folded; display the official form.", "Look up by administrative code and let users pick from a list."]
+sources = ["ubtvqh-1671", "unicodedata"]
+
+[[case]]
+id = "address-009"
+input = "Xã Cư M’gar"
+why = "Chữ g sau dấu nháy viết thường. Hàm tự viết hoa đầu từ có thể đổi thành \"Cư M’Gar\", khác tên trong văn bản."
+why_en = "The g after the apostrophe is lowercase. Automatic title-casing may turn it into \"Cư M’Gar\", which is not the official name."
+level = "fact"
+check = { op = "round_trip", expected = "Xã Cư M’gar" }
+sources = ["ubtvqh-1660"]
+
+[[case]]
+id = "address-010"
+input = "Thôn 3, Xã Ea H’Leo, Tỉnh Đắk Lắk"
+why = "Không có số nhà và tên đường. Form bắt buộc hai ô này sẽ chặn người ở nông thôn."
+why_en = "There is no house number or street. A form that requires both blocks people in rural areas."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "Thôn 3", commune = "Xã Ea H’Leo", province = "Tỉnh Đắk Lắk" } }
+sources = ["ubtvqh-1660"]
+
+[[case]]
+id = "address-011"
+input = "Thôn 1, Xã Ia O, Tỉnh Gia Lai"
+why = "Tên xã có một từ chỉ một chữ cái, lại là chữ O dễ bị đọc hoặc sửa thành số 0."
+why_en = "The commune name has a one-letter word, and that letter O is easily read or corrected to the digit 0."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "Thôn 1", commune = "Xã Ia O", province = "Tỉnh Gia Lai" } }
+sources = ["ubtvqh-1664"]
+
+[[case]]
+id = "address-012"
+input = "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng"
+why = "Dấu gạch ngang là một phần của tên phường. Code tách địa chỉ bằng cả dấu phẩy lẫn dấu gạch ngang sẽ cắt đôi tên."
+why_en = "The hyphen is part of the ward name. Code that splits on commas and hyphens cuts the name in two."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "", commune = "Phường Xuân Hương - Đà Lạt", province = "Tỉnh Lâm Đồng" } }
+sources = ["ubtvqh-1671"]
+
+[[case]]
+id = "address-013"
+input = "01"
+why = "Mã tỉnh có đúng hai chữ số, Hà Nội là 01. Lưu thành số hoặc mở bằng Excel thì còn 1, không khớp danh mục nữa."
+why_en = "Province codes have exactly two digits; Hà Nội is 01. Stored as a number or opened in Excel it becomes 1 and no longer matches."
+level = "fact"
+check = { op = "round_trip", expected = "01" }
+sources = ["qd-19-2025", "ms-numbers"]
+
+[[case]]
+id = "address-014"
+input = "20-1 Trần Phú, Phường Vũng Tàu, Thành phố Hồ Chí Minh"
+why = "Quy tắc đánh số nhà cho phép thêm gạch ngang và số, như 20-1. Riêng phần \"20-1\" khi vào bảng tính dễ bị đổi thành ngày 20 tháng 1."
+why_en = "The house numbering rule allows a hyphen and a number, as in 20-1. On its own, \"20-1\" in a spreadsheet may turn into 20 January."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "20-1 Trần Phú", commune = "Phường Vũng Tàu", province = "Thành phố Hồ Chí Minh" } }
+sources = ["housing-08", "ms-dates", "ubtvqh-1685"]
+
+[[case]]
+id = "address-015"
+input = "12/2"
+why = "Số nhà nằm riêng một ô: Excel đổi 12/2 thành ngày 2 tháng 12 hoặc 12 tháng 2, và không khôi phục được."
+why_en = "A house number alone in a cell: Excel turns 12/2 into 2 December or 12 February, and the original is lost."
+level = "fact"
+check = { op = "round_trip", expected = "12/2" }
+sources = ["ms-dates"]
+
+[[case]]
+id = "address-016"
+input = "123/45/67/8B Nguyễn Trãi, Phường Tân Phú, Thành phố Hồ Chí Minh"
+why = "Số nhà nhiều dấu gạch chéo gặp nhiều ở hẻm. Biểu thức chỉ cho một dấu gạch chéo, hoặc đường dẫn URL không mã hóa, sẽ hỏng."
+why_en = "House numbers with several slashes are common in alleys. Patterns allowing one slash, or URL paths without encoding, break."
+level = "choice"
+options = ["Coi cả cụm là một chuỗi, không giới hạn số dấu gạch chéo.", "Tách từng cấp hẻm để giao hàng, vẫn giữ chuỗi gốc."]
+options_en = ["Treat the whole thing as one string with no limit on slashes.", "Split alley levels for delivery, but keep the original string."]
+sources = ["ubtvqh-1685"]
+
+[[case]]
+id = "address-017"
+input = "15Bis Nguyễn Đình Chiểu"
+why = "Có số nhà mang đuôi Bis. Quy tắc hiện nay chỉ nói tới chữ cái A, B, C và số sau gạch ngang, nhưng biển số nhà cũ có thể vẫn ghi vậy."
+why_en = "Some house numbers carry the suffix Bis. The current rule only mentions letters A, B, C and a number after a hyphen, but older signs may still say this."
+level = "choice"
+options = ["Cho nhập tự do ô số nhà.", "Cho nhập nhưng hỏi lại khi lạ."]
+options_en = ["Allow free text for the house number.", "Allow it, and ask for confirmation when unusual."]
+sources = ["housing-08"]
+
+[[case]]
+id = "address-018"
+input = "Phường Tân Phú"
+why = "Thành phố Hồ Chí Minh và Thành phố Đồng Nai đều có Phường Tân Phú. Chỉ lưu tên phường thì không biết là nơi nào."
+why_en = "Both Hồ Chí Minh City and Đồng Nai have a Phường Tân Phú. The ward name alone does not say which."
+level = "choice"
+options = ["Lưu mã đơn vị hành chính cùng với tên.", "Bắt buộc có tỉnh/thành phố đi kèm."]
+options_en = ["Store the administrative code with the name.", "Always require the province."]
+sources = ["ubtvqh-1685", "gso-1123"]
+
+[[case]]
+id = "address-019"
+input = "Tỉnh Đồng Nai"
+why = "Từ 30/4/2026 là Thành phố Đồng Nai. Danh sách viết cứng \"Tỉnh Đồng Nai\" đã cũ, còn giấy tờ trước đó vẫn ghi tên này."
+why_en = "Since 30 April 2026 it is Thành phố Đồng Nai. Hard-coded lists saying \"Tỉnh Đồng Nai\" are out of date, while older papers still carry the name."
+level = "choice"
+options = ["So khớp bằng mã tỉnh, cập nhật tên theo danh mục.", "Bỏ chữ Tỉnh/Thành phố khi so khớp tên."]
+options_en = ["Match by province code and update names from the official list.", "Ignore Tỉnh/Thành phố when matching names."]
+sources = ["gso-1123"]
+
+[[case]]
+id = "address-020"
+input = "12 Lê Lợi, P. Sài Gòn, TP.HCM"
+why = "Người dùng hay viết tắt P., Q., TP. và HCM. Tra danh mục theo tên đầy đủ sẽ không thấy."
+why_en = "People abbreviate P., Q., TP. and HCM. A lookup by full name finds nothing."
+level = "choice"
+options = ["Mở rộng các chữ viết tắt quen thuộc trước khi tra.", "Gợi ý địa chỉ đầy đủ để người dùng chọn."]
+options_en = ["Expand well-known abbreviations before the lookup.", "Suggest full addresses for the user to pick."]
+sources = []
+
+[[case]]
+id = "address-021"
+input = "12 Lê Lợi Phường Sài Gòn Thành phố Hồ Chí Minh"
+why = "Không có dấu phẩy. Code tách theo dấu phẩy chỉ nhận được một phần."
+why_en = "There are no commas. Code that splits on commas gets a single part."
+level = "choice"
+options = ["Tìm tên tỉnh rồi tên xã/phường từ cuối chuỗi.", "Yêu cầu chọn tỉnh và xã/phường từ danh sách."]
+options_en = ["Find the province, then the commune, from the end of the string.", "Ask the user to pick the province and commune from a list."]
+sources = []

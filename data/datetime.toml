@@ -17,3 +17,162 @@ why_en = "Vietnam is UTC+7. In UTC this moment falls on the previous day, and th
 level = "fact"
 check = { op = "to_utc", expected = "2024-12-31T23:30:00Z" }
 sources = ["tzdb"]
+
+[[case]]
+id = "datetime-003"
+input = "31/12/2025"
+why = "Ngày lớn hơn 12 nên kiểu tháng trước không đọc được: new Date() trả về Invalid Date. Lỗi chỉ hiện sau ngày 12 mỗi tháng."
+why_en = "The day is above 12, so month-first parsing fails and new Date() gives Invalid Date. The bug only shows after the 12th of each month."
+level = "fact"
+check = { op = "parse_date", expected = "2025-12-31" }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "datetime-004"
+input = "3/4/2025"
+why = "Không có số 0 ở đầu. Biểu thức bắt buộc đủ hai chữ số sẽ từ chối, trong khi mẫu ngày ngắn của CLDR cho tiếng Việt là d/M/yy."
+why_en = "No leading zeros. A pattern that demands two digits rejects it, although CLDR's short Vietnamese pattern is d/M/yy."
+level = "fact"
+check = { op = "parse_date", expected = "2025-04-03" }
+sources = ["cldr-vi"]
+
+[[case]]
+id = "datetime-005"
+input = "ngày 03 tháng 4 năm 2025"
+why = "Cách ghi ngày trong văn bản hành chính: ngày nhỏ hơn 10 có số 0, còn tháng 3 trở đi thì không. Code đọc hóa đơn hoặc công văn hay bỏ sót dạng này."
+why_en = "The form used in official documents: days below 10 get a leading 0, months from 3 on do not. Code that reads invoices or letters often misses it."
+level = "fact"
+check = { op = "parse_date", expected = "2025-04-03" }
+sources = ["decree-30"]
+
+[[case]]
+id = "datetime-006"
+input = "29/02/2024"
+why = "Năm nhuận nên ngày này có thật. Bảng số ngày viết cứng 28 cho tháng 2 sẽ từ chối."
+why_en = "A leap year, so the date exists. A table with 28 hard-coded for February rejects it."
+level = "fact"
+check = { op = "parse_date", expected = "2024-02-29" }
+sources = ["rfc3339"]
+
+[[case]]
+id = "datetime-007"
+input = "29/02/2025"
+why = "Năm 2025 không nhuận. new Date(2025, 1, 29) trong JavaScript tự nhảy sang ngày 1 tháng 3 mà không báo lỗi."
+why_en = "2025 is not a leap year. JavaScript's new Date(2025, 1, 29) silently rolls over to 1 March."
+level = "fact"
+check = { op = "parse_date", reject = true }
+sources = ["rfc3339"]
+
+[[case]]
+id = "datetime-008"
+input = "31/04/2025"
+why = "Tháng 4 có 30 ngày. Kiểm tra \"ngày từ 1 đến 31, tháng từ 1 đến 12\" vẫn cho qua."
+why_en = "April has 30 days. A check for day 1-31 and month 1-12 still lets it through."
+level = "fact"
+check = { op = "parse_date", reject = true }
+sources = ["rfc3339"]
+
+[[case]]
+id = "datetime-009"
+input = "03/04/2025 00:00"
+why = "Nửa đêm ở Việt Nam là 17:00 UTC hôm trước. toISOString().slice(0, 10) cho ra ngày 2 thay vì ngày 3."
+why_en = "Midnight in Vietnam is 17:00 UTC the day before. toISOString().slice(0, 10) gives the 2nd instead of the 3rd."
+level = "fact"
+check = { op = "to_utc", expected = "2025-04-02T17:00:00Z" }
+sources = ["tzdb"]
+
+[[case]]
+id = "datetime-010"
+input = "01/07/2025 00:00"
+why = "Giây đầu của tháng 7 vẫn là tháng 6 theo UTC. Doanh thu gom theo tháng UTC bị tính nhầm tháng."
+why_en = "The first second of July is still June in UTC. Revenue grouped by UTC month lands in the wrong month."
+level = "fact"
+check = { op = "to_utc", expected = "2025-06-30T17:00:00Z" }
+sources = ["tzdb"]
+
+[[case]]
+id = "datetime-011"
+input = "31/12/2025 23:59:59"
+why = "Giây cuối năm ở Việt Nam. Lọc \"đến hết 31/12\" theo UTC sẽ lấy thêm 7 giờ của năm sau."
+why_en = "The last second of the year in Vietnam. Filtering up to 31 December in UTC also takes 7 hours of the next year."
+level = "fact"
+check = { op = "to_utc", expected = "2025-12-31T16:59:59Z" }
+sources = ["tzdb"]
+
+[[case]]
+id = "datetime-012"
+input = "01/03/2024 06:59"
+why = "Theo UTC giờ này còn là ngày 29/02. Cộng trừ ngày trên giờ UTC rồi mới đổi lại dễ lệch quanh ngày nhuận."
+why_en = "In UTC this is still 29 February. Date arithmetic done in UTC and converted later goes wrong around the leap day."
+level = "fact"
+check = { op = "to_utc", expected = "2024-02-29T23:59:00Z" }
+sources = ["tzdb"]
+
+[[case]]
+id = "datetime-013"
+input = "01/06/1975 08:00"
+why = "Trước ngày 13/6/1975, múi giờ Asia/Ho_Chi_Minh trong tzdb là UTC+8. Trừ cứng 7 giờ sẽ sai với giờ sinh cũ."
+why_en = "Before 13 June 1975 tzdb has Asia/Ho_Chi_Minh at UTC+8. Subtracting a fixed 7 hours is wrong for old birth times."
+level = "fact"
+check = { op = "to_utc", expected = "1975-06-01T00:00:00Z" }
+sources = ["tzdb"]
+
+[[case]]
+id = "datetime-014"
+input = "03/04/25"
+why = "Năm hai chữ số. Có thể là 2025 hoặc 1925, và người nước ngoài còn có thể đọc thành ngày 4 tháng 3 hoặc năm 2003."
+why_en = "A two-digit year: 2025 or 1925, and foreign readers may also see 4 March or the year 2003."
+level = "choice"
+options = ["Bắt buộc năm bốn chữ số.", "Đoán theo ngữ cảnh (ngày sinh, ngày hẹn) và hiện lại ngày đầy đủ."]
+options_en = ["Require a four-digit year.", "Guess from context (birth date, appointment) and show the full date."]
+sources = ["cldr-vi"]
+
+[[case]]
+id = "datetime-015"
+input = "03/04"
+why = "Thiếu năm. Nhiều thư viện tự điền năm hiện tại, hoặc năm 2001."
+why_en = "No year. Libraries may fill in the current year, or 2001."
+level = "choice"
+options = ["Hỏi năm.", "Lấy lần gần nhất sắp tới với lịch hẹn, và hiện lại đầy đủ."]
+options_en = ["Ask for the year.", "For appointments take the next occurrence and show it in full."]
+sources = []
+
+[[case]]
+id = "datetime-016"
+input = "1950"
+why = "Giấy tờ của một số người lớn tuổi có thể chỉ ghi năm sinh. Form bắt buộc đủ ngày tháng khiến họ phải khai 01/01."
+why_en = "Papers of some older people may show only a birth year. A form that requires a full date makes them enter 1 January."
+level = "choice"
+options = ["Cho nhập riêng năm sinh và lưu là chưa rõ ngày tháng.", "Tạm lưu 01/01 kèm cờ báo là không chính xác."]
+options_en = ["Allow a year alone and store day and month as unknown.", "Store 1 January with a flag saying it is not exact."]
+sources = []
+
+[[case]]
+id = "datetime-017"
+input = "14h30"
+why = "Tiếng Việt hay viết giờ bằng chữ h thay dấu hai chấm. Bộ đọc giờ chỉ nhận 14:30 sẽ từ chối."
+why_en = "Vietnamese often writes h instead of a colon. Time parsers that only accept 14:30 reject it."
+level = "choice"
+options = ["Nhận cả 14h30, 14h và 14:30.", "Dùng ô chọn giờ, không cho gõ tự do."]
+options_en = ["Accept 14h30, 14h and 14:30.", "Use a time picker instead of free text."]
+sources = []
+
+[[case]]
+id = "datetime-018"
+input = "Thứ 2"
+why = "CLDR viết tắt Monday là \"Thứ 2\", còn getDay() của JavaScript cho Monday là 1. Lấy số trong tên thứ làm chỉ số sẽ lệch một ngày."
+why_en = "CLDR abbreviates Monday as \"Thứ 2\" (day 2), while JavaScript's getDay() returns 1 for Monday. Using the number in the name as an index is off by one."
+level = "choice"
+options = ["Tra tên thứ bằng bảng, không tính từ con số.", "Hiển thị bằng Intl.DateTimeFormat với locale vi."]
+options_en = ["Map weekday names with a table, not arithmetic.", "Display with Intl.DateTimeFormat and locale vi."]
+sources = ["cldr-vi"]
+
+[[case]]
+id = "datetime-019"
+input = "Asia/Saigon"
+why = "Tên cũ của Asia/Ho_Chi_Minh. Một số máy trả về tên này, nên so chuỗi múi giờ sẽ báo khác nhau."
+why_en = "The old name of Asia/Ho_Chi_Minh. Some systems still return it, so comparing zone names as strings reports a difference."
+level = "choice"
+options = ["Đổi về một tên trước khi lưu và so sánh.", "So độ lệch giờ tại thời điểm cần dùng, không so tên."]
+options_en = ["Map both to one name before storing or comparing.", "Compare the offset at the moment in question, not the name."]
+sources = ["tzdb-backward"]

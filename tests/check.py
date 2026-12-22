@@ -10,6 +10,7 @@ import re
 import runpy
 import subprocess
 import sys
+import tomllib
 import unicodedata as ud
 from urllib.parse import quote, unquote
 from zoneinfo import ZoneInfo
@@ -185,6 +186,7 @@ def recompute(text, check):
     if op == "parse_money":
         return parse_money(text)
     if op == "parse_date":
+        text = re.sub(r"^ngày ([0-9]{1,2}) tháng ([0-9]{1,2}) năm ([0-9]{4})$", r"\1/\2/\3", ud.normalize("NFC", text))
         match = re.fullmatch(r"([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})", text)
         try:
             return date(int(match[4]), int(match[3]), int(match[1])).isoformat() if match else None
@@ -208,6 +210,9 @@ def recompute(text, check):
         else:
             return None
         return "+84" + phone if re.fullmatch(r"(?:[35789][0-9]{8}|2[0-9]{9})", phone) else None
+    if op == "parse_plate":
+        match = re.fullmatch(r"([0-9]{2})([ABCDEFGHKLMNPSTUVXYZ]{1,2})([0-9]{5})", re.sub(r"[ .-]", "", text).upper())
+        return dict(zip(("local", "series", "number"), match.groups())) if match else None
     if op == "parse_citizen_id":
         if not re.fullmatch(r"[0-9]{12}", text):
             return None
@@ -322,16 +327,24 @@ def main():
         text_bytes = (ROOT / "dist/vietnamese-naughty-strings.txt").read_bytes()
         if text_bytes != "".join(c["input"] + "\n" for c in cases).encode("utf-8"):
             failures.append("txt: lines differ from inputs in order")
+        # Compare with the sources directly: build.py --check alone would miss a
+        # normalization bug inside build.py itself.
+        source = {}
+        for category in CATEGORIES:
+            for case in tomllib.loads((ROOT / f"data/{category}.toml").read_text(encoding="utf-8"))["case"]:
+                source[case["id"]] = case["input"]
+        failures += [f"{c['id']}: input differs from data/" for c in cases if source.get(c["id"]) != c["input"]]
         decomposed = 0
         for case in cases:
             units = re.findall(r"\\u([0-9A-Fa-f]{4})", case["escaped"])
             if any(ud.category(chr(int(unit, 16))).startswith("M") for unit in units):
-                decomposed += 1
                 text = case["input"]
-                if text == ud.normalize("NFC", text) or text.encode("utf-8") not in raw or text.encode("utf-8") not in text_bytes:
+                # Some letters (ơ + breve) keep a combining mark even in NFC.
+                decomposed += text != ud.normalize("NFC", text)
+                if text.encode("utf-8") not in raw or text.encode("utf-8") not in text_bytes:
                     failures.append(f"{case['id']}: decomposed UTF-8 did not survive")
-        if not decomposed:
-            failures.append("NFD: no decomposed cases found")
+        if not decomposed or not any(c["id"] == "unicode-001" and c["input"] == "Ho\u0300a" for c in cases):
+            failures.append("NFD: decomposed cases are missing")
         result = subprocess.run([sys.executable, str(ROOT / "scripts/build.py"), "--check"], capture_output=True, text=True)
         print((result.stdout + result.stderr).strip())
         if result.returncode:

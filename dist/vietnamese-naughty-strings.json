@@ -13,8 +13,12 @@
     },
     "sources": [
       {
-        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
-        "url": "https://www.unicode.org/reports/tr15/"
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
       }
     ]
   },
@@ -23,8 +27,8 @@
     "category": "name",
     "input": "H’Hen Niê",
     "escaped": "H\\u2019Hen Ni\\u00EA",
-    "why": "Bàn phím điện thoại hay tự đổi dấu nháy thẳng ' (U+0027) thành nháy cong ’ (U+2019). Unicode coi đây là hai ký tự khác nhau, chuẩn hóa NFC không gộp lại.",
-    "why_en": "Phone keyboards often turn the straight ' (U+0027) into a curly ’ (U+2019). Unicode treats them as different characters and NFC does not merge them.",
+    "why": "Cùng một tên có thể được gõ với nháy thẳng ' (U+0027) hoặc nháy cong ’ (U+2019). Unicode coi là hai ký tự khác nhau, chuẩn hóa NFC không gộp lại, nên tìm bằng nháy này sẽ không ra hồ sơ lưu bằng nháy kia.",
+    "why_en": "The same name may be typed with a straight ' (U+0027) or a curly ’ (U+2019). Unicode treats them as different characters and NFC does not merge them, so a search with one misses a record saved with the other.",
     "level": "choice",
     "options": [
       "Giữ nguyên khi hiển thị, quy về một loại nháy khi tìm kiếm và chống trùng.",
@@ -34,7 +38,690 @@
       "Keep it for display; fold both apostrophes to one form for search and duplicate checks.",
       "Fold to one form on save, consistently for every input channel."
     ],
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      },
+      {
+        "title": "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào",
+        "url": "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+      }
+    ]
+  },
+  {
+    "id": "name-003",
+    "category": "name",
+    "input": "H’Linh Niê",
+    "escaped": "H\\u2019Linh Ni\\u00EA",
+    "why": "Nháy cong ’ (U+2019) xuất hiện trong chính văn bản của tỉnh Đắk Lắk. Form chỉ cho phép nháy thẳng ' (U+0027) vẫn từ chối tên này.",
+    "why_en": "The curly ’ (U+2019) appears in Đắk Lắk province's own documents. A form that only allows the straight ' (U+0027) still rejects this name.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào",
+        "url": "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+      }
+    ]
+  },
+  {
+    "id": "name-004",
+    "category": "name",
+    "input": "K'Minh",
+    "escaped": "K'Minh",
+    "why": "Họ tên đầy đủ chỉ có một từ và có dấu nháy. Form đòi ít nhất hai từ, hoặc bắt nhập riêng họ và tên, sẽ chặn. K' là từ chỉ giới tính trong tên người Cơ Ho, không phải họ.",
+    "why_en": "A complete name that is one word with an apostrophe. Forms that demand two words, or separate surname and given name, block it. In Cơ Ho names K' marks gender; it is not a surname.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Báo Công an Nhân dân: Chuyện Ka và K'",
+        "url": "https://cand.vn/doi-song-van-hoa/Chuyen-Ka-va-Ko-i400781/"
+      }
+    ]
+  },
+  {
+    "id": "name-005",
+    "category": "name",
+    "input": "H'Linh Mlô",
+    "escaped": "H'Linh Ml\\u00F4",
+    "why": "Dấu nháy làm hỏng câu SQL ghép chuỗi, và dễ bị hiện thành H&#39;Linh khi mã hóa HTML hai lần. Lưu rồi đọc lại phải ra đúng chuỗi ban đầu.",
+    "why_en": "The apostrophe breaks SQL built by string concatenation and shows up as H&#39;Linh when HTML is escaped twice. Saving and reading back must return the same string.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "H'Linh Mlô"
+    },
+    "sources": [
+      {
+        "title": "OWASP: SQL Injection Prevention Cheat Sheet",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      }
+    ]
+  },
+  {
+    "id": "name-006",
+    "category": "name",
+    "input": "Y Thanh Niê Kdăm",
+    "escaped": "Y Thanh Ni\\u00EA Kd\\u0103m",
+    "why": "Từ đầu chỉ có một chữ cái và tên có bốn từ. Quy tắc \"mỗi từ ít nhất hai chữ\" từ chối. Y là từ chỉ nam giới, họ là Niê Kdăm và đứng cuối.",
+    "why_en": "The first word is a single letter. A rule of at least two letters per word rejects it. Y marks a male name; the clan name is Niê Kdăm and comes last.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      }
+    ]
+  },
+  {
+    "id": "name-007",
+    "category": "name",
+    "input": "Y Sơn Mlô Dun Du",
+    "escaped": "Y S\\u01A1n Ml\\u00F4 Dun Du",
+    "why": "Họ gồm ba từ và đứng cuối. Code lấy từ đầu làm họ, từ cuối làm tên sẽ ra họ Y, tên Du: sai cả hai.",
+    "why_en": "The clan name has three words and comes last. Code that takes the first word as surname and the last as given name gets surname Y and given name Du, both wrong.",
+    "level": "choice",
+    "options": [
+      "Dùng một ô họ và tên duy nhất, không tự tách.",
+      "Nếu buộc phải có hai ô thì để người dùng tự điền, không suy ra từ vị trí của từ."
+    ],
+    "options_en": [
+      "Use a single full-name field and never split it.",
+      "If two fields are required, let people fill them in; do not infer them from word order."
+    ],
+    "sources": [
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      }
+    ]
+  },
+  {
+    "id": "name-008",
+    "category": "name",
+    "input": "Y Nam Êčăm",
+    "escaped": "Y Nam \\u00CA\\u010D\\u0103m",
+    "why": "Chữ č không thuộc bảng chữ cái tiếng Việt 29 chữ. Danh sách ký tự cho phép chỉ gồm chữ tiếng Việt sẽ từ chối, dù luật cho đặt tên bằng tiếng dân tộc khác của Việt Nam.",
+    "why_en": "č is not in the 29-letter Vietnamese alphabet. An allow-list of Vietnamese letters rejects it, although the law allows names in other ethnic languages of Vietnam.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Wikipedia: Tên người dân tộc thiểu số tại Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_d%C3%A2n_t%E1%BB%99c_thi%E1%BB%83u_s%E1%BB%91_t%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+      }
+    ]
+  },
+  {
+    "id": "name-009",
+    "category": "name",
+    "input": "H'Mai Adrơ̆ng",
+    "escaped": "H'Mai Adr\\u01A1\\u0306ng",
+    "why": "Chữ ơ̆ không có mã dựng sẵn: ngay cả sau khi chuẩn hóa NFC vẫn là hai mã. Code cho rằng \"NFC rồi thì mỗi chữ là một mã\" sẽ đếm và cắt sai.",
+    "why_en": "ơ̆ has no precomposed code point: it is still two code points after NFC. Code that assumes one letter equals one code point once text is NFC miscounts and cuts wrongly.",
+    "level": "fact",
+    "check": {
+      "op": "length",
+      "expected": {
+        "graphemes": 12,
+        "codepoints": 13,
+        "utf16": 13,
+        "utf8": 15
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "Wikipedia: Tên người dân tộc thiểu số tại Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_d%C3%A2n_t%E1%BB%99c_thi%E1%BB%83u_s%E1%BB%91_t%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+      },
+      {
+        "title": "Từ điển Ê Đê: bảng chữ cái",
+        "url": "https://ededic.thaiphong.net/bai-hoc/bai-02.php"
+      }
+    ]
+  },
+  {
+    "id": "name-010",
+    "category": "name",
+    "input": "Y Hải Adrơ̆ng",
+    "escaped": "Y H\\u1EA3i Adr\\u01A1\\u0306ng",
+    "why": "Bộ lọc tên chỉ nhận chữ dựng sẵn (ví dụ \\p{L} mà thiếu \\p{M}) từ chối dấu trăng rời U+0306 trong chữ ơ̆.",
+    "why_en": "A name filter that only allows precomposed letters (for example \\p{L} without \\p{M}) rejects the combining breve U+0306 in ơ̆.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Wikipedia: Tên người dân tộc thiểu số tại Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_d%C3%A2n_t%E1%BB%99c_thi%E1%BB%83u_s%E1%BB%91_t%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+      },
+      {
+        "title": "Từ điển Ê Đê: bảng chữ cái",
+        "url": "https://ededic.thaiphong.net/bai-hoc/bai-02.php"
+      }
+    ]
+  },
+  {
+    "id": "name-011",
+    "category": "name",
+    "input": "Adrơ̆ng",
+    "escaped": "Adr\\u01A1\\u0306ng",
+    "why": "Bảng thay thế kiểu ơ thành o có thể bỏ sót dấu trăng rời U+0306, để lại một dấu lơ lửng sau chữ o.",
+    "why_en": "A replacement table that maps ơ to o can miss the combining breve U+0306 and leave a stray mark after the o.",
+    "level": "fact",
+    "check": {
+      "op": "strip_marks",
+      "expected": "Adrong"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      },
+      {
+        "title": "Từ điển Ê Đê: bảng chữ cái",
+        "url": "https://ededic.thaiphong.net/bai-hoc/bai-02.php"
+      }
+    ]
+  },
+  {
+    "id": "name-012",
+    "category": "name",
+    "input": "Ksor H'Lan",
+    "escaped": "Ksor H'Lan",
+    "why": "Dấu nháy nằm ở từ thứ hai. Biểu thức chỉ cho phép dấu nháy ở từ đầu sẽ từ chối. Ở tên người Gia Rai này họ Ksor đứng trước.",
+    "why_en": "The apostrophe is in the second word. A pattern that only allows it in the first word rejects this. In this Jrai name the clan name Ksor comes first.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      }
+    ]
+  },
+  {
+    "id": "name-013",
+    "category": "name",
+    "input": "Rơ Châm Nam",
+    "escaped": "R\\u01A1 Ch\\u00E2m Nam",
+    "why": "Rơ Châm là họ gồm hai từ. Tách họ theo dấu cách đầu tiên ra họ \"Rơ\".",
+    "why_en": "Rơ Châm is a two-word clan name. Splitting at the first space yields the surname \"Rơ\".",
+    "level": "choice",
+    "options": [
+      "Lưu nguyên họ tên, không tự tách.",
+      "Để người dùng tự điền họ và cho phép họ có dấu cách."
+    ],
+    "options_en": [
+      "Store the full name and do not split it.",
+      "Let people enter the surname themselves and allow spaces in it."
+    ],
+    "sources": [
+      {
+        "title": "Tạp chí Dân chủ và Pháp luật: đăng ký khai sinh cho đồng bào dân tộc thiểu số tại Gia Lai",
+        "url": "https://danchuphapluat.vn/kho-khan-vuong-mac-trong-viec-dang-ky-khai-sinh-cho-dong-bao-dan-toc-thieu-so-tren-dia-ban-tinh-gia-lai-2202.html"
+      }
+    ]
+  },
+  {
+    "id": "name-014",
+    "category": "name",
+    "input": "A Thanh",
+    "escaped": "A Thanh",
+    "why": "Theo tài liệu về tên của người Xơ Đăng, A là từ chỉ nam giới và không có họ. Form bắt buộc điền ô \"Họ\" sẽ khiến người dùng phải khai sai.",
+    "why_en": "In the cited description of Xơ Đăng names, A marks a male name and there is no surname. A mandatory \"Surname\" field forces people to enter something false.",
+    "level": "choice",
+    "options": [
+      "Dùng một ô họ và tên.",
+      "Giữ hai ô nhưng cho phép bỏ trống ô họ."
+    ],
+    "options_en": [
+      "Use a single full-name field.",
+      "Keep two fields but allow an empty surname."
+    ],
+    "sources": [
+      {
+        "title": "Nguyễn Khôi: Họ và tên của 54 dân tộc Việt Nam",
+        "url": "http://chimviet.free.fr/dantochoc/nguyenkhoi/ngkhoin066_TenHoCacDanToc2.htm"
+      }
+    ]
+  },
+  {
+    "id": "name-015",
+    "category": "name",
+    "input": "Y Lan",
+    "escaped": "Y Lan",
+    "why": "Y đứng trước tên nam ở người Ê Đê nhưng đứng trước tên nữ ở người Xơ Đăng. Đoán giới tính từ chữ này sẽ sai.",
+    "why_en": "Y precedes male names among the Ê Đê but female names among the Xơ Đăng. Guessing gender from it goes wrong.",
+    "level": "choice",
+    "options": [
+      "Không suy ra giới tính từ tên.",
+      "Hỏi giới tính ở ô riêng, chỉ khi thật sự cần."
+    ],
+    "options_en": [
+      "Never infer gender from a name.",
+      "Ask for gender in its own field, only when really needed."
+    ],
+    "sources": [
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      },
+      {
+        "title": "Nguyễn Khôi: Họ và tên của 54 dân tộc Việt Nam",
+        "url": "http://chimviet.free.fr/dantochoc/nguyenkhoi/ngkhoin066_TenHoCacDanToc2.htm"
+      }
+    ]
+  },
+  {
+    "id": "name-016",
+    "category": "name",
+    "input": "Giàng A Sơn",
+    "escaped": "Gi\\u00E0ng A S\\u01A1n",
+    "why": "Tên đệm chỉ có một chữ cái. Bộ lọc coi từ một chữ là gõ nhầm, hoặc là chữ viết tắt cần thêm dấu chấm, sẽ làm hỏng tên.",
+    "why_en": "The middle name is a single letter. Filters that treat one-letter words as typos, or as initials needing a period, damage the name.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Thế giới Di sản: Tục đặt tên và đặt lại tên đệm của người Mông",
+        "url": "https://thegioidisan.vn/vi/tuc-dat-ten-va-dat-lai-ten-dem-cua-nguoi-mong.html"
+      }
+    ]
+  },
+  {
+    "id": "name-017",
+    "category": "name",
+    "input": "Zơrâm Nam",
+    "escaped": "Z\\u01A1r\\u00E2m Nam",
+    "why": "Tiếng Việt không dùng chữ Z trong bảng 29 chữ cái, nên danh sách chỉ gồm chữ tiếng Việt từ chối họ Zơrâm của người Cơ Tu.",
+    "why_en": "Z is not among the 29 letters of the Vietnamese alphabet, so an allow-list of those letters rejects the Cơ Tu clan name Zơrâm.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Báo Đà Nẵng: Gốc gác dòng họ Cơ Tu",
+        "url": "https://baodanang.vn/goc-gac-dong-ho-co-tu-3029121.html"
+      }
+    ]
+  },
+  {
+    "id": "name-018",
+    "category": "name",
+    "input": "Kpă Thanh",
+    "escaped": "Kp\\u0103 Thanh",
+    "why": "Cụm phụ âm Kp không có trong âm tiết tiếng Việt. Bộ kiểm tra chính tả hoặc bộ gõ tự sửa có thể đổi tên mà người dùng không biết.",
+    "why_en": "The cluster Kp does not occur in Vietnamese syllables. A spelling check or auto-correct may change the name without the user noticing.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "Kpă Thanh"
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên",
+        "url": "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+      }
+    ]
+  },
+  {
+    "id": "name-019",
+    "category": "name",
+    "input": "H – Linh – Niê",
+    "escaped": "H \\u2013 Linh \\u2013 Ni\\u00EA",
+    "why": "Giấy tờ của cùng một người có thể ghi H'Linh Niê, H Linh Niê, H.Linh Niê hoặc H – Linh – Niê. So khớp tuyệt đối giữa hai giấy tờ sẽ báo là hai người.",
+    "why_en": "One person's papers may say H'Linh Niê, H Linh Niê, H.Linh Niê or H – Linh – Niê. An exact match between two papers reports two different people.",
+    "level": "choice",
+    "options": [
+      "Lưu đúng như giấy tờ, chỉ bỏ dấu câu ở khóa so khớp.",
+      "Khi chỉ khác dấu câu thì đưa cho người kiểm tra, không tự từ chối."
+    ],
+    "options_en": [
+      "Store exactly what the paper says; drop punctuation only in the matching key.",
+      "When only punctuation differs, send it to a human instead of rejecting."
+    ],
+    "sources": [
+      {
+        "title": "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào",
+        "url": "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+      }
+    ]
+  },
+  {
+    "id": "name-020",
+    "category": "name",
+    "input": "H.Linh Niê",
+    "escaped": "H.Linh Ni\\u00EA",
+    "why": "Dấu chấm trong tên hay bị hiểu là chữ viết tắt, hoặc là đuôi tên miền nên bị biến thành liên kết.",
+    "why_en": "The period is easily read as an abbreviation, or as a domain name and turned into a link.",
+    "level": "choice",
+    "options": [
+      "Chấp nhận dấu chấm và giữ nguyên như giấy tờ.",
+      "Hỏi lại người dùng có đúng như giấy tờ không, vẫn cho lưu."
+    ],
+    "options_en": [
+      "Accept the period and keep it as on the paper.",
+      "Ask the user to confirm it matches the paper, but still allow saving."
+    ],
+    "sources": [
+      {
+        "title": "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào",
+        "url": "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+      }
+    ]
+  },
+  {
+    "id": "name-021",
+    "category": "name",
+    "input": "h'linh niê",
+    "escaped": "h'linh ni\\u00EA",
+    "why": "Hàm viết hoa đầu từ cho ra H'linh Niê hoặc H'Linh Niê tùy ngôn ngữ lập trình, vì mỗi nơi hiểu ranh giới từ ở dấu nháy một kiểu.",
+    "why_en": "Title-casing gives H'linh Niê or H'Linh Niê depending on the language, because each treats the apostrophe differently as a word boundary.",
+    "level": "choice",
+    "options": [
+      "Không tự đổi hoa thường, giữ như người dùng gõ.",
+      "Gợi ý cách viết hoa và để người dùng xác nhận."
+    ],
+    "options_en": [
+      "Do not change case; keep what the user typed.",
+      "Suggest a capitalisation and let the user confirm."
+    ],
+    "sources": [
+      {
+        "title": "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào",
+        "url": "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+      }
+    ]
+  },
+  {
+    "id": "name-022",
+    "category": "name",
+    "input": "H'Linh",
+    "escaped": "H'Linh",
+    "why": "Khi tạo đường dẫn hoặc tên đăng nhập, dấu nháy có thể bị xóa, đổi thành gạch nối hoặc mã hóa thành %27.",
+    "why_en": "When building a URL slug or username, the apostrophe may be removed, replaced by a hyphen or encoded as %27.",
+    "level": "choice",
+    "options": [
+      "Xóa dấu nháy: hlinh.",
+      "Đổi thành gạch nối: h-linh."
+    ],
+    "options_en": [
+      "Drop the apostrophe: hlinh.",
+      "Replace it with a hyphen: h-linh."
+    ],
     "sources": []
+  },
+  {
+    "id": "name-023",
+    "category": "name",
+    "input": "Lê A",
+    "escaped": "L\\u00EA A",
+    "why": "Tên chỉ có một chữ cái. Luật cấm đặt tên bằng một ký tự không phải là chữ, còn một chữ cái thì không bị cấm. Quy tắc \"tên ít nhất hai ký tự\" chặn nhầm.",
+    "why_en": "The given name is one letter. The law bans a name made of a single character that is not a letter; a single letter is not banned. A two-character minimum wrongly blocks it.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "name-024",
+    "category": "name",
+    "input": "Lê An",
+    "escaped": "L\\u00EA An",
+    "why": "Không có tên đệm. Form bắt buộc điền tên đệm, hoặc đòi ít nhất ba từ, sẽ chặn.",
+    "why_en": "There is no middle name. A form with a mandatory middle name, or a three-word minimum, blocks it.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Wikipedia: Tên người Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_Vi%E1%BB%87t_Nam"
+      }
+    ]
+  },
+  {
+    "id": "name-025",
+    "category": "name",
+    "input": "Hoàng Phủ Nguyễn Ngọc Thiên Thanh Bảo Trân Châu",
+    "escaped": "Ho\\u00E0ng Ph\\u1EE7 Nguy\\u1EC5n Ng\\u1ECDc Thi\\u00EAn Thanh B\\u1EA3o Tr\\u00E2n Ch\\u00E2u",
+    "why": "Tên dài chín từ. Bộ luật Dân sự không đặt giới hạn bằng con số, nên ô nhập 30 hoặc 40 ký tự sẽ cắt mất phần cuối.",
+    "why_en": "A nine-word name. The Civil Code sets no numeric limit, so a 30- or 40-character column cuts off the end.",
+    "level": "fact",
+    "check": {
+      "op": "length",
+      "expected": {
+        "graphemes": 47,
+        "codepoints": 47,
+        "utf16": 47,
+        "utf8": 59
+      }
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Báo Pháp luật TP.HCM: Không cấm việc đặt tên quá dài",
+        "url": "https://plo.vn/khong-cam-viec-dat-ten-qua-dai-post342703.html"
+      }
+    ]
+  },
+  {
+    "id": "name-026",
+    "category": "name",
+    "input": "Hoàng Phủ Nguyễn Ngọc Thiên Thanh Bảo Trân Châu",
+    "escaped": "Hoa\\u0300ng Phu\\u0309 Nguye\\u0302\\u0303n Ngo\\u0323c Thie\\u0302n Thanh Ba\\u0309o Tra\\u0302n Cha\\u0302u",
+    "why": "Tên này dài 47 ký tự kể cả dấu cách, nhưng ở dạng NFD vượt quá 50 mã, nên giới hạn 50 tính bằng .length từ chối dù người dùng thấy còn chỗ.",
+    "why_en": "The name is 47 characters long including spaces, but in NFD it exceeds 50 code points, so a limit of 50 on .length rejects it although the user sees room left.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "name-027",
+    "category": "name",
+    "input": "Âu Dương Minh",
+    "escaped": "\\u00C2u D\\u01B0\\u01A1ng Minh",
+    "why": "Âu Dương là họ kép. Lấy từ đầu làm họ ra họ \"Âu\", và tên đệm thành \"Dương\".",
+    "why_en": "Âu Dương is a two-word surname. Taking the first word yields the surname \"Âu\" and the middle name \"Dương\".",
+    "level": "choice",
+    "options": [
+      "Lưu nguyên họ tên, không tự tách.",
+      "Để người dùng tự điền họ và cho phép họ có dấu cách."
+    ],
+    "options_en": [
+      "Store the full name and do not split it.",
+      "Let people enter the surname themselves and allow spaces in it."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Tên người Việt Nam",
+        "url": "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_Vi%E1%BB%87t_Nam"
+      }
+    ]
+  },
+  {
+    "id": "name-028",
+    "category": "name",
+    "input": "Nguyễn Văn An",
+    "escaped": "Nguy\\u1EC5n V\\u0103n An",
+    "why": "Người Việt gọi nhau bằng tên, tức từ cuối. Sắp danh sách theo từ đầu thì phần lớn dồn vào họ Nguyễn; chào \"Xin chào Nguyễn\" cũng lạ tai.",
+    "why_en": "Vietnamese people are addressed by given name, the last word. Sorting by the first word piles most people under Nguyễn, and \"Hello Nguyễn\" sounds odd.",
+    "level": "choice",
+    "options": [
+      "Sắp theo tên trước, rồi tới họ và tên đệm. Cách này không đúng với tên có họ đứng cuối.",
+      "Sắp theo cả chuỗi họ tên.",
+      "Khi chào thì dùng cả họ tên, hoặc hỏi người dùng muốn được gọi là gì."
+    ],
+    "options_en": [
+      "Sort by given name, then surname and middle name. This is wrong for names whose clan name comes last.",
+      "Sort by the whole name.",
+      "Greet with the full name, or ask what the person wants to be called."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Vietnamese name",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_name"
+      }
+    ]
+  },
+  {
+    "id": "name-029",
+    "category": "name",
+    "input": "Nguyễn Văn 5",
+    "escaped": "Nguy\\u1EC5n V\\u0103n 5",
+    "why": "Luật không cho đặt tên bằng số. Bộ lọc dùng \\w hoặc isalnum() lại cho qua.",
+    "why_en": "The law does not allow digits as a name. Filters built on \\w or isalnum() let this through.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "name-030",
+    "category": "name",
+    "input": "*",
+    "escaped": "*",
+    "why": "Luật không cho đặt tên bằng một ký tự không phải là chữ. Form chỉ kiểm tra ô không trống sẽ cho qua.",
+    "why_en": "The law does not allow a name made of one character that is not a letter. A form that only checks for an empty field lets it through.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "name-031",
+    "category": "name",
+    "input": "Nguyễn × An",
+    "escaped": "Nguy\\u1EC5n \\u00D7 An",
+    "why": "Khoảng À-ỹ trong biểu thức chính quy chứa cả dấu nhân × (U+00D7) và dấu chia ÷ (U+00F7), là ký hiệu toán chứ không phải chữ.",
+    "why_en": "The regex range À-ỹ also contains the signs × (U+00D7) and ÷ (U+00F7), which are math symbols, not letters.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      },
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      }
+    ]
   },
   {
     "id": "unicode-001",
@@ -127,6 +814,10 @@
       {
         "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
         "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
       }
     ]
   },
@@ -145,8 +836,8 @@
     },
     "sources": [
       {
-        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
-        "url": "https://www.unicode.org/reports/tr15/"
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
       }
     ]
   },
@@ -170,12 +861,827 @@
     ]
   },
   {
+    "id": "unicode-007",
+    "category": "unicode",
+    "input": "Tiếng Việt",
+    "escaped": "Tie\\u0302\\u0301ng Vie\\u0323\\u0302t",
+    "why": "Văn bản NFD, thường gặp khi dữ liệu đi qua tên tệp trên macOS hoặc một số bộ gõ. Cần đưa về một dạng trước khi lưu hoặc so sánh.",
+    "why_en": "NFD text, which can arrive through file names or some input methods. Bring it to one form before storing or comparing.",
+    "level": "fact",
+    "check": {
+      "op": "nfc",
+      "expected": "Tiếng Việt"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-008",
+    "category": "unicode",
+    "input": "Việt",
+    "escaped": "Vie\\u0302\\u0323t",
+    "why": "Dấu mũ và dấu nặng được gõ theo thứ tự ngược với NFD chuẩn. Code tự ghép dấu bằng bảng tra theo thứ tự cố định sẽ không nhận ra chữ ệ.",
+    "why_en": "The circumflex and the dot below come in the opposite order from canonical NFD. Hand-written composition tables that expect one fixed order miss the letter ệ.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Việt",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-009",
+    "category": "unicode",
+    "input": "Việt",
+    "escaped": "Vi\\u00EA\\u0323t",
+    "why": "Dạng lai: chữ ê dựng sẵn cộng dấu nặng rời. Không phải NFC, cũng không phải NFD, nên code chỉ thử hai dạng đó vẫn so sánh sai. Unicode ghi nhận có hệ thống lưu nguyên âm và dấu thanh tách nhau.",
+    "why_en": "A mixed form: precomposed ê plus a separate dot below. It is neither NFC nor NFD. The Unicode Standard notes that some implementations store the vowel and the tone mark separately.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Việt",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "The Unicode Standard, chapter 7 (Vietnamese)",
+        "url": "https://www.unicode.org/versions/latest/core-spec/chapter-7"
+      }
+    ]
+  },
+  {
+    "id": "unicode-010",
+    "category": "unicode",
+    "input": "Hòa",
+    "escaped": "Ho\\u0340a",
+    "why": "U+0340 là một mã dấu huyền khác, nhìn y hệt U+0300. Unicode khuyên không dùng, nhưng dữ liệu cũ có thể còn. Chuẩn hóa sẽ gộp về \"Hòa\".",
+    "why_en": "U+0340 is another grave tone mark that looks exactly like U+0300. Unicode advises against it, but old data may contain it. Normalization turns it into \"Hòa\".",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Hòa",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      },
+      {
+        "title": "The Unicode Standard, chapter 7 (Vietnamese)",
+        "url": "https://www.unicode.org/versions/latest/core-spec/chapter-7"
+      }
+    ]
+  },
+  {
+    "id": "unicode-011",
+    "category": "unicode",
+    "input": "Hoà",
+    "escaped": "Ho\\u00E0",
+    "why": "Kiểu mới \"Hoà\" và kiểu cũ \"Hòa\" đặt dấu ở hai chữ cái khác nhau. Chuẩn hóa Unicode không gộp hai cách viết này; ai nghĩ NFC là đủ sẽ bỏ sót kết quả.",
+    "why_en": "The newer spelling \"Hoà\" and the older \"Hòa\" put the tone on different letters. Unicode normalization does not merge them; relying on NFC alone misses matches.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Hòa",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "Quyết định 1989/QĐ-BGDĐT (2018): chính tả trong sách giáo khoa",
+        "url": "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530"
+      }
+    ]
+  },
+  {
+    "id": "unicode-012",
+    "category": "unicode",
+    "input": "thuỷ",
+    "escaped": "thu\\u1EF7",
+    "why": "\"thuỷ\" và \"thủy\" là cùng một từ viết theo hai kiểu đặt dấu, cả hai đều gặp nhiều. Tìm kiểu này sẽ không ra kiểu kia.",
+    "why_en": "\"thuỷ\" and \"thủy\" are the same word in two tone-placement styles, both common. Searching for one misses the other.",
+    "level": "choice",
+    "options": [
+      "Lưu như người dùng gõ, quy về một kiểu ở khóa tìm kiếm.",
+      "Tìm kiếm không phân biệt dấu."
+    ],
+    "options_en": [
+      "Store what was typed; fold to one style in the search key.",
+      "Search without diacritics."
+    ],
+    "sources": [
+      {
+        "title": "Quyết định 1989/QĐ-BGDĐT (2018): chính tả trong sách giáo khoa",
+        "url": "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530"
+      }
+    ]
+  },
+  {
+    "id": "unicode-013",
+    "category": "unicode",
+    "input": "Qúy",
+    "escaped": "Q\\u00FAy",
+    "why": "Dấu sắc nằm trên chữ u thay vì chữ y. Người đọc nhận ra ngay là \"Quý\", còn với máy đây là hai chuỗi khác nhau, kể cả sau chuẩn hóa.",
+    "why_en": "The acute sits on u instead of y. Readers recognise \"Quý\" at once, but to software the two strings differ even after normalization.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Quý",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      },
+      {
+        "title": "Quyết định 1989/QĐ-BGDĐT (2018): chính tả trong sách giáo khoa",
+        "url": "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530"
+      }
+    ]
+  },
+  {
+    "id": "unicode-014",
+    "category": "unicode",
+    "input": "lý do",
+    "escaped": "l\\u00FD do",
+    "why": "Viết \"lý\" hay \"lí\" đều gặp. Quy định của Bộ Giáo dục dùng i trong sách giáo khoa, nhưng tên riêng thì giữ theo đúng tên đó.",
+    "why_en": "Both \"lý\" and \"lí\" are seen. The education ministry's rule uses i in textbooks, while proper names keep their own spelling.",
+    "level": "choice",
+    "options": [
+      "Gộp i và y ở khóa tìm kiếm, không sửa chữ người dùng gõ.",
+      "Coi là hai từ khác nhau và gợi ý kết quả gần đúng."
+    ],
+    "options_en": [
+      "Fold i and y in the search key only; never rewrite what the user typed.",
+      "Treat them as different words and suggest near matches."
+    ],
+    "sources": [
+      {
+        "title": "Quyết định 1989/QĐ-BGDĐT (2018): chính tả trong sách giáo khoa",
+        "url": "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530"
+      }
+    ]
+  },
+  {
+    "id": "unicode-015",
+    "category": "unicode",
+    "input": "Ðà Nẵng",
+    "escaped": "\\u00D0\\u00E0 N\\u1EB5ng",
+    "why": "Chữ đầu là Ð (Eth, U+00D0), không phải Đ tiếng Việt (U+0110). Chữ hoa nhìn gần như nhau nên khó phát hiện bằng mắt.",
+    "why_en": "The first letter is Ð (Eth, U+00D0), not the Vietnamese Đ (U+0110). The capitals look almost the same, so the eye does not catch it.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Đà Nẵng",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-016",
+    "category": "unicode",
+    "input": "Ðặng",
+    "escaped": "\\u00D0\\u1EB7ng",
+    "why": "Chữ Ð (Eth) đổi sang chữ thường ra ð chứ không ra đ, nên lỗi chỉ lộ ra sau khi đổi hoa thường.",
+    "why_en": "Eth lowercases to ð, not đ, so the mistake only shows after a case change.",
+    "level": "choice",
+    "options": [
+      "Đổi Ð/ð thành Đ/đ ở ô nhập tiếng Việt và báo cho người dùng.",
+      "Giữ nguyên nhưng cảnh báo có ký tự lạ."
+    ],
+    "options_en": [
+      "Map Ð/ð to Đ/đ in Vietnamese fields and tell the user.",
+      "Keep it but warn about an unexpected character."
+    ],
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-017",
+    "category": "unicode",
+    "input": "đường Đê La Thành",
+    "escaped": "\\u0111\\u01B0\\u1EDDng \\u0110\\u00EA La Th\\u00E0nh",
+    "why": "Có cả đ thường và Đ hoa. Bảng thay thế chỉ có Đ hoa, hoặc chỉ có đ thường, sẽ sót một chữ.",
+    "why_en": "Contains both đ and Đ. A replacement table with only one of them leaves the other behind.",
+    "level": "fact",
+    "check": {
+      "op": "strip_marks",
+      "expected": "duong De La Thanh"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-018",
+    "category": "unicode",
+    "input": "Trường",
+    "escaped": "Tru\\u031Bo\\u031B\\u0300ng",
+    "why": "Chuỗi NFD có dấu móc rời U+031B. Hàm bỏ dấu dùng bảng tra chữ dựng sẵn (ư thành u, ờ thành o) không khớp chữ nào và giữ nguyên dấu.",
+    "why_en": "NFD text with a separate horn U+031B. Diacritic removal based on a table of precomposed letters (ư to u, ờ to o) matches nothing and leaves the marks.",
+    "level": "fact",
+    "check": {
+      "op": "strip_marks",
+      "expected": "Truong"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-019",
+    "category": "unicode",
+    "input": "ĐƯỜNG NGUYỄN HUỆ",
+    "escaped": "\\u0110\\u01AF\\u1EDCNG NGUY\\u1EC4N HU\\u1EC6",
+    "why": "Đổi sang chữ thường bằng hàm chỉ biết ASCII ra \"ĐƯỜng nguyỄn huỆ\".",
+    "why_en": "An ASCII-only lowercase function returns \"ĐƯỜng nguyỄn huỆ\".",
+    "level": "fact",
+    "check": {
+      "op": "lower",
+      "expected": "đường nguyễn huệ"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-020",
+    "category": "unicode",
+    "input": "đỗ ư ơ ă",
+    "escaped": "\\u0111\\u1ED7 \\u01B0 \\u01A1 \\u0103",
+    "why": "Đ, Ư, Ơ, Ă nằm ngoài Latin-1, nên bảng hoa thường chỉ phủ Latin-1 bỏ sót đúng các chữ này.",
+    "why_en": "Đ, Ư, Ơ and Ă lie outside Latin-1, so case tables that stop at Latin-1 miss exactly these letters.",
+    "level": "fact",
+    "check": {
+      "op": "upper",
+      "expected": "ĐỖ Ư Ơ Ă"
+    },
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-021",
+    "category": "unicode",
+    "input": "má",
+    "escaped": "m\\u00E1",
+    "why": "Sáu thanh có thứ tự riêng: ngang, huyền, hỏi, ngã, sắc, nặng. Sắp theo mã Unicode ra thứ tự khác.",
+    "why_en": "The six tones have their own order: level, grave, hook, tilde, acute, dot below. Code point order differs.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "mạ",
+        "mã",
+        "ma",
+        "mả",
+        "mà"
+      ],
+      "expected": [
+        "ma",
+        "mà",
+        "mả",
+        "mã",
+        "má",
+        "mạ"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-022",
+    "category": "unicode",
+    "input": "ăn",
+    "escaped": "\\u0103n",
+    "why": "Ă và Â là hai chữ cái riêng đứng sau A, không phải A có dấu. Sắp xếp kiểu bỏ dấu trộn chúng vào nhau.",
+    "why_en": "Ă and Â are separate letters after A, not accented A. Sorting with diacritics removed mixes them together.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "ba",
+        "ân",
+        "at"
+      ],
+      "expected": [
+        "at",
+        "ăn",
+        "ân",
+        "ba"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-023",
+    "category": "unicode",
+    "input": "đá",
+    "escaped": "\\u0111\\u00E1",
+    "why": "Đ là chữ cái riêng đứng sau mọi chữ D và trước E. Nhiều quy tắc sắp xếp chung coi Đ như D hoặc đẩy xuống cuối.",
+    "why_en": "Đ is its own letter after every D and before E. Generic collations treat it as D or push it to the end.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "em",
+        "dùng",
+        "da"
+      ],
+      "expected": [
+        "da",
+        "dùng",
+        "đá",
+        "em"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-024",
+    "category": "unicode",
+    "input": "ơn",
+    "escaped": "\\u01A1n",
+    "why": "O, Ô, Ơ là ba chữ cái theo đúng thứ tự đó, nên \"ong\" đứng trước \"ốc\", và \"ông\" đứng trước \"ơn\".",
+    "why_en": "O, Ô and Ơ are three letters in that order, so \"ong\" comes before \"ốc\" and \"ông\" before \"ơn\".",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "ông",
+        "ốc",
+        "ong",
+        "oan"
+      ],
+      "expected": [
+        "oan",
+        "ong",
+        "ốc",
+        "ông",
+        "ơn"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-025",
+    "category": "unicode",
+    "input": "ưa",
+    "escaped": "\\u01B0a",
+    "why": "Ư là chữ cái riêng đứng sau U và trước V.",
+    "why_en": "Ư is its own letter, after U and before V.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "vai",
+        "uy",
+        "ung"
+      ],
+      "expected": [
+        "ung",
+        "uy",
+        "ưa",
+        "vai"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-026",
+    "category": "unicode",
+    "input": "bán",
+    "escaped": "b\\u00E1n",
+    "why": "Dấu thanh chỉ được xét khi các chữ cái giống nhau hết. Vì vậy \"bán\" đứng trước \"bang\", dù thanh ngang đứng trước thanh sắc.",
+    "why_en": "Tones only count when all letters are equal. So \"bán\" comes before \"bang\", although the level tone precedes the acute.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "bang",
+        "bàn",
+        "ban"
+      ],
+      "expected": [
+        "ban",
+        "bàn",
+        "bán",
+        "bang"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      },
+      {
+        "title": "Unicode Technical Standard #10: Unicode Collation Algorithm",
+        "url": "https://www.unicode.org/reports/tr10/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-027",
+    "category": "unicode",
+    "input": "Ánh",
+    "escaped": "A\\u0301nh",
+    "why": "Trộn dữ liệu NFD và NFC: sắp theo mã thì \"Ánh\" dạng NFD đứng ngay sau \"An\", còn dạng NFC đứng sau \"Em\". Cùng một tên mà nằm hai chỗ.",
+    "why_en": "Mixing NFD and NFC: by code point the NFD \"Ánh\" lands right after \"An\" while the NFC one lands after \"Em\". The same name appears in two places.",
+    "level": "fact",
+    "check": {
+      "op": "sort",
+      "others": [
+        "Em",
+        "Bình",
+        "An"
+      ],
+      "expected": [
+        "An",
+        "Ánh",
+        "Bình",
+        "Em"
+      ]
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-028",
+    "category": "unicode",
+    "input": "chanh",
+    "escaped": "chanh",
+    "why": "Có cách sắp xếp coi ch, gh, ng, nh, th, tr... là một chữ cái riêng. Khi đó \"chanh\" đứng sau \"cuốn\". CLDR có cả hai: kiểu chuẩn và kiểu \"traditional\".",
+    "why_en": "Some orderings treat ch, gh, ng, nh, th, tr... as single letters, which puts \"chanh\" after \"cuốn\". CLDR has both: the standard order and a \"traditional\" one.",
+    "level": "choice",
+    "options": [
+      "Dùng kiểu chuẩn của CLDR (locale vi), xét từng chữ cái.",
+      "Dùng kiểu truyền thống nếu sản phẩm là từ điển cần thứ tự này."
+    ],
+    "options_en": [
+      "Use the standard CLDR order (locale vi), letter by letter.",
+      "Use the traditional order if the product is a dictionary that needs it."
+    ],
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "unicode-029",
+    "category": "unicode",
+    "input": "Nguyễn",
+    "escaped": "Nguy\\u1EC5n",
+    "why": "Dạng NFC có 6 chữ nhưng 8 byte UTF-8. Cột giới hạn theo byte bị đầy sớm hơn người dùng nghĩ.",
+    "why_en": "In NFC it is 6 letters but 8 bytes in UTF-8. A column limited in bytes fills up sooner than users expect.",
+    "level": "fact",
+    "check": {
+      "op": "length",
+      "expected": {
+        "graphemes": 6,
+        "codepoints": 6,
+        "utf16": 6,
+        "utf8": 8
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
+      },
+      {
+        "title": "RFC 3629: UTF-8",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-030",
+    "category": "unicode",
+    "input": "ệ",
+    "escaped": "e\\u0323\\u0302",
+    "why": "Một chữ ệ người dùng thấy, nhưng là 3 mã và 5 byte. Ô \"tối đa 1 ký tự\" hoặc phím xóa lùi theo mã sẽ xử lý sai.",
+    "why_en": "One visible letter ệ, yet 3 code points and 5 bytes. A one-character field or a backspace that works by code point gets it wrong.",
+    "level": "fact",
+    "check": {
+      "op": "length",
+      "expected": {
+        "graphemes": 1,
+        "codepoints": 3,
+        "utf16": 3,
+        "utf8": 5
+      }
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-031",
+    "category": "unicode",
+    "input": "Đường",
+    "escaped": "\\u0110\\u01B0\\u1EDDng",
+    "why": "Cắt theo byte UTF-8 có thể rơi vào giữa chữ, hiện ra ký tự �. Cắt theo chữ thì không.",
+    "why_en": "Cutting by UTF-8 bytes can land inside a letter and show �. Cutting by letter does not.",
+    "level": "fact",
+    "check": {
+      "op": "truncate",
+      "max": 3,
+      "expected": "Đườ"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
+      },
+      {
+        "title": "RFC 3629: UTF-8",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-032",
+    "category": "unicode",
+    "input": "Trường",
+    "escaped": "Tru\\u031Bo\\u031B\\u0300ng",
+    "why": "Bốn chữ đầu cần 7 mã. Cắt 4 mã đầu chỉ còn \"Trư\", mất chữ ờ.",
+    "why_en": "The first four letters take 7 code points. Taking the first four code points leaves \"Trư\" and loses ờ.",
+    "level": "fact",
+    "check": {
+      "op": "truncate",
+      "max": 4,
+      "expected": "Trườ"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #29: Unicode Text Segmentation",
+        "url": "https://www.unicode.org/reports/tr29/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-033",
+    "category": "unicode",
+    "input": "Tiếng Việt có dấu",
+    "escaped": "Ti\\u1EBFng Vi\\u1EC7t c\\u00F3 d\\u1EA5u",
+    "why": "Đọc UTF-8 bằng bảng mã Latin-1 hoặc Windows-1252 ra chuỗi rác bắt đầu bằng \"Tiáº¿ng\". Hay gặp ở tệp CSV, email và cột CSDL cũ.",
+    "why_en": "Reading UTF-8 as Latin-1 or Windows-1252 gives garbage starting with \"Tiáº¿ng\". Common in CSV files, email and old database columns.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "Tiếng Việt có dấu"
+    },
+    "sources": [
+      {
+        "title": "RFC 3629: UTF-8",
+        "url": "https://www.rfc-editor.org/rfc/rfc3629.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-034",
+    "category": "unicode",
+    "input": "Quảng Ngãi",
+    "escaped": "Qua\\u0309ng Nga\\u0303i",
+    "why": "Nếu hệ thống hứa giữ nguyên dữ liệu (tên tệp, chữ ký số, mã băm) thì tự chuyển NFD sang NFC làm sai mã băm.",
+    "why_en": "If a system promises to keep data as is (file names, signatures, hashes), silently converting NFD to NFC changes the hash.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "Quảng Ngãi"
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-035",
+    "category": "unicode",
+    "input": "Nguyễn An",
+    "escaped": "Nguy\\u1EC5n\\u00A0An",
+    "why": "Khoảng trắng ở giữa là NBSP (U+00A0), thường lẫn vào khi chép từ web hoặc Word. Tách từ bằng dấu cách thường không ra hai từ.",
+    "why_en": "The space is a no-break space (U+00A0), often copied from web pages or Word. Splitting on a normal space does not give two words.",
+    "level": "choice",
+    "options": [
+      "Đổi mọi loại khoảng trắng thành dấu cách thường khi lưu tên.",
+      "Từ chối và nói rõ có ký tự lạ."
+    ],
+    "options_en": [
+      "Turn every kind of space into a normal space when saving names.",
+      "Reject it and say there is an unexpected character."
+    ],
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-036",
+    "category": "unicode",
+    "input": "Nguyễn​ An",
+    "escaped": "Nguy\\u1EC5n\\u200B An",
+    "why": "Có ký tự rộng bằng không U+200B sau chữ n. Mắt không thấy nhưng so sánh và tìm kiếm đều trượt.",
+    "why_en": "There is a zero-width space U+200B after the n. It is invisible but breaks comparison and search.",
+    "level": "choice",
+    "options": [
+      "Xóa ký tự vô hình khi lưu tên và địa chỉ.",
+      "Từ chối và chỉ ra vị trí ký tự lạ."
+    ],
+    "options_en": [
+      "Remove invisible characters when saving names and addresses.",
+      "Reject it and point to the character."
+    ],
+    "sources": [
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "unicode-037",
+    "category": "unicode",
+    "input": "  Nguyễn  Văn   An ",
+    "escaped": "  Nguy\\u1EC5n  V\\u0103n   An ",
+    "why": "Dư dấu cách ở đầu, giữa và cuối. Hai bản ghi nhìn giống nhau nhưng không trùng khóa.",
+    "why_en": "Extra spaces at the start, middle and end. Two records look the same but do not match.",
+    "level": "choice",
+    "options": [
+      "Cắt đầu cuối và gộp dấu cách liền nhau khi lưu.",
+      "Giữ nguyên bản gốc, chỉ gộp ở khóa so sánh."
+    ],
+    "options_en": [
+      "Trim and collapse repeated spaces on save.",
+      "Keep the original and collapse only in the comparison key."
+    ],
+    "sources": []
+  },
+  {
+    "id": "unicode-038",
+    "category": "unicode",
+    "input": "da nang",
+    "escaped": "da nang",
+    "why": "Người dùng hay gõ không dấu khi tìm \"Đà Nẵng\". Tìm theo đúng chuỗi, hoặc bỏ dấu mà quên Đ, không ra kết quả.",
+    "why_en": "People often search for \"Đà Nẵng\" without diacritics. An exact search, or diacritic folding that forgets Đ, finds nothing.",
+    "level": "choice",
+    "options": [
+      "So trên khóa đã bỏ dấu ở cả hai phía, kể cả Đ thành D.",
+      "Như trên, nhưng xếp kết quả đúng dấu lên trước."
+    ],
+    "options_en": [
+      "Compare keys with diacritics removed on both sides, Đ to D included.",
+      "The same, but rank exact-diacritic matches first."
+    ],
+    "sources": []
+  },
+  {
+    "id": "unicode-039",
+    "category": "unicode",
+    "input": "Lân",
+    "escaped": "L\\u00E2n",
+    "why": "\"Lân\" và \"Lan\" là hai tên khác nhau. Khóa duy nhất dùng bộ so sánh bỏ qua dấu sẽ báo trùng nhầm.",
+    "why_en": "\"Lân\" and \"Lan\" are different names. A unique key with an accent-insensitive collation wrongly reports a duplicate.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Lan",
+      "expected": false
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese collation (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/vi.xml"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-040",
+    "category": "unicode",
+    "input": "TiÕng ViÖt",
+    "escaped": "Ti\\u00D5ng Vi\\u00D6t",
+    "why": "\"Tiếng Việt\" gõ bằng bảng mã TCVN3 cũ, chỉ đọc được khi có phông tương ứng. Còn trong tài liệu và CSDL lâu năm.",
+    "why_en": "\"Tiếng Việt\" in the legacy TCVN3 encoding, readable only with a matching font. Still found in old documents and databases.",
+    "level": "choice",
+    "options": [
+      "Nhận ra và chuyển sang Unicode khi nhập dữ liệu cũ, có người kiểm tra lại.",
+      "Từ chối và nói rõ cần chuyển mã trước."
+    ],
+    "options_en": [
+      "Detect and convert to Unicode when importing old data, with a human check.",
+      "Reject it and say it must be converted first."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Vietnamese language and computers",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_language_and_computers"
+      }
+    ]
+  },
+  {
     "id": "address-001",
     "category": "address",
     "input": "12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh",
     "escaped": "12/3/4A L\\u00EA L\\u1EE3i, Ph\\u01B0\\u1EDDng S\\u00E0i G\\u00F2n, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
-    "why": "Từ 1/7/2025 địa chỉ chỉ còn hai cấp dưới tên đường: xã/phường rồi tỉnh/thành phố. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng.",
-    "why_en": "Since 1 July 2025 only two levels follow the street: commune, then province. A form that requires a district blocks a correct address.",
+    "why": "Từ 1/7/2025 chính quyền địa phương chỉ còn hai cấp: tỉnh/thành phố và xã/phường/đặc khu. Form bắt buộc chọn quận/huyện sẽ chặn địa chỉ đúng.",
+    "why_en": "Since 1 July 2025 local government has only two levels: province and commune. A form that requires a district blocks a correct address.",
     "level": "fact",
     "check": {
       "op": "split_address",
@@ -188,10 +1694,499 @@
     },
     "sources": [
       {
-        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
-        "url": "https://www.unicode.org/reports/tr15/"
+        "title": "Báo Điện tử Chính phủ: Cẩm nang về đơn vị hành chính sau sắp xếp và chính quyền địa phương hai cấp",
+        "url": "https://baochinhphu.vn/cam-nang-huu-ich-ve-don-vi-hanh-chinh-sau-sap-xep-va-van-hanh-chinh-quyen-dia-phuong-hai-cap-102260127094905678.htm"
+      },
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
       }
     ]
+  },
+  {
+    "id": "address-002",
+    "category": "address",
+    "input": "12 Lê Lợi, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh",
+    "escaped": "12 L\\u00EA L\\u1EE3i, Ph\\u01B0\\u1EDDng B\\u1EBFn Ngh\\u00E9, Qu\\u1EADn 1, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Địa chỉ ba cấp cũ vẫn nằm trên giấy tờ còn hạn và trong dữ liệu đã lưu. Bỏ hẳn cấp quận/huyện khỏi hệ thống thì không đọc được các hồ sơ này.",
+    "why_en": "Old three-level addresses remain on papers that are still valid and in stored data. Dropping the district level entirely makes those records unreadable.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 3,
+      "expected": {
+        "detail": "12 Lê Lợi",
+        "commune": "Phường Bến Nghé",
+        "district": "Quận 1",
+        "province": "Thành phố Hồ Chí Minh"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 190/2025/QH15 (giấy tờ đã cấp trước khi sắp xếp bộ máy)",
+        "url": "https://luatvietnam.vn/co-cau-to-chuc/nghi-quyet-190-2025-qh15-cua-quoc-hoi-quy-dinh-ve-xu-ly-mot-so-van-de-lien-quan-den-sap-xep-to-chuc-bo-may-nha-nuoc-389938-d1.html"
+      },
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-003",
+    "category": "address",
+    "input": "Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh",
+    "escaped": "Ph\\u01B0\\u1EDDng B\\u1EBFn Ngh\\u00E9, Qu\\u1EADn 1, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Phường cũ này nay thuộc Phường Sài Gòn. Có phường cũ được gộp trọn, có phường bị chia, nên đổi địa chỉ chỉ bằng tên có thể sai.",
+    "why_en": "This former ward is now in Phường Sài Gòn. Some old wards were merged whole and some were split, so converting by name alone can go wrong.",
+    "level": "choice",
+    "options": [
+      "Giữ địa chỉ gốc, thêm địa chỉ mới bên cạnh.",
+      "Tự đổi khi phường cũ được gộp trọn, hỏi người dùng khi bị chia."
+    ],
+    "options_en": [
+      "Keep the original and store the new address next to it.",
+      "Convert automatically when the old ward was merged whole; ask when it was split."
+    ],
+    "sources": [
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-004",
+    "category": "address",
+    "input": "15 Hạ Long, Phường Thắng Tam, Thành phố Vũng Tàu, Tỉnh Bà Rịa - Vũng Tàu",
+    "escaped": "15 H\\u1EA1 Long, Ph\\u01B0\\u1EDDng Th\\u1EAFng Tam, Th\\u00E0nh ph\\u1ED1 V\\u0169ng T\\u00E0u, T\\u1EC9nh B\\u00E0 R\\u1ECBa - V\\u0169ng T\\u00E0u",
+    "why": "Trong địa chỉ cũ, \"Thành phố\" có thể là cấp huyện. Code thấy \"Thành phố\" là coi như cấp tỉnh sẽ nhầm. Tên tỉnh lại có dấu gạch ngang.",
+    "why_en": "In old addresses \"Thành phố\" can be a district-level city. Code that treats it as a province gets this wrong. The province name also contains a hyphen.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 3,
+      "expected": {
+        "detail": "15 Hạ Long",
+        "commune": "Phường Thắng Tam",
+        "district": "Thành phố Vũng Tàu",
+        "province": "Tỉnh Bà Rịa - Vũng Tàu"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      },
+      {
+        "title": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-005",
+    "category": "address",
+    "input": "Bến Đầm, Đặc khu Côn Đảo, Thành phố Hồ Chí Minh",
+    "escaped": "B\\u1EBFn \\u0110\\u1EA7m, \\u0110\\u1EB7c khu C\\u00F4n \\u0110\\u1EA3o, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Cấp xã có ba loại: xã, phường và đặc khu. Danh sách chỉ có xã và phường sẽ thiếu đặc khu.",
+    "why_en": "The commune level has three types: xã, phường and đặc khu. Lists with only the first two miss special zones.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "Bến Đầm",
+        "commune": "Đặc khu Côn Đảo",
+        "province": "Thành phố Hồ Chí Minh"
+      }
+    },
+    "sources": [
+      {
+        "title": "Báo Điện tử Chính phủ: Cẩm nang về đơn vị hành chính sau sắp xếp và chính quyền địa phương hai cấp",
+        "url": "https://baochinhphu.vn/cam-nang-huu-ich-ve-don-vi-hanh-chinh-sau-sap-xep-va-van-hanh-chinh-quyen-dia-phuong-hai-cap-102260127094905678.htm"
+      },
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-006",
+    "category": "address",
+    "input": "20A Trần Phú, Phường 1 Bảo Lộc, Tỉnh Lâm Đồng",
+    "escaped": "20A Tr\\u1EA7n Ph\\u00FA, Ph\\u01B0\\u1EDDng 1 B\\u1EA3o L\\u1ED9c, T\\u1EC9nh L\\u00E2m \\u0110\\u1ED3ng",
+    "why": "Tên phường bắt đầu bằng số và có thêm tên riêng. Biểu thức kiểu /Phường \\d+$/ hoặc code bỏ chữ số đều đọc sai.",
+    "why_en": "The ward name has a number followed by a proper name. Patterns like /Phường \\d+$/, or code that strips digits, misread it.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "20A Trần Phú",
+        "commune": "Phường 1 Bảo Lộc",
+        "province": "Tỉnh Lâm Đồng"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1671/NQ-UBTVQH15 (tỉnh Lâm Đồng)",
+        "url": "https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+      },
+      {
+        "title": "Thông tư 08/2024/TT-BXD về đánh số và gắn biển số nhà",
+        "url": "https://phapluat.gov.vn/legal-documents/169705"
+      }
+    ]
+  },
+  {
+    "id": "address-007",
+    "category": "address",
+    "input": "8 Trần Phú, Phường B’Lao, Tỉnh Lâm Đồng",
+    "escaped": "8 Tr\\u1EA7n Ph\\u00FA, Ph\\u01B0\\u1EDDng B\\u2019Lao, T\\u1EC9nh L\\u00E2m \\u0110\\u1ED3ng",
+    "why": "Tên phường có dấu nháy. Bộ lọc địa chỉ chỉ cho chữ, số, dấu phẩy và dấu gạch chéo sẽ từ chối.",
+    "why_en": "The ward name contains an apostrophe. Address filters that allow only letters, digits, commas and slashes reject it.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "8 Trần Phú",
+        "commune": "Phường B’Lao",
+        "province": "Tỉnh Lâm Đồng"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1671/NQ-UBTVQH15 (tỉnh Lâm Đồng)",
+        "url": "https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+      }
+    ]
+  },
+  {
+    "id": "address-008",
+    "category": "address",
+    "input": "Xã D’Ran",
+    "escaped": "X\\u00E3 D\\u2019Ran",
+    "why": "Văn bản dùng nháy cong ’ (U+2019), người dùng thường gõ nháy thẳng ' (U+0027). Tra danh mục bằng so sánh tuyệt đối sẽ không thấy.",
+    "why_en": "The official text uses the curly ’ (U+2019) while users usually type the straight ' (U+0027). An exact lookup finds nothing.",
+    "level": "choice",
+    "options": [
+      "Tra bằng khóa đã gộp hai loại nháy, hiển thị theo văn bản.",
+      "Tra bằng mã đơn vị hành chính, chỉ cho chọn từ danh sách."
+    ],
+    "options_en": [
+      "Look up with both apostrophes folded; display the official form.",
+      "Look up by administrative code and let users pick from a list."
+    ],
+    "sources": [
+      {
+        "title": "Nghị quyết 1671/NQ-UBTVQH15 (tỉnh Lâm Đồng)",
+        "url": "https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+      },
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "address-009",
+    "category": "address",
+    "input": "Xã Cư M’gar",
+    "escaped": "X\\u00E3 C\\u01B0 M\\u2019gar",
+    "why": "Chữ g sau dấu nháy viết thường. Hàm tự viết hoa đầu từ có thể đổi thành \"Cư M’Gar\", khác tên trong văn bản.",
+    "why_en": "The g after the apostrophe is lowercase. Automatic title-casing may turn it into \"Cư M’Gar\", which is not the official name.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "Xã Cư M’gar"
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1660/NQ-UBTVQH15 (tỉnh Đắk Lắk)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1660-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tinh-dak-lak-403018-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-010",
+    "category": "address",
+    "input": "Thôn 3, Xã Ea H’Leo, Tỉnh Đắk Lắk",
+    "escaped": "Th\\u00F4n 3, X\\u00E3 Ea H\\u2019Leo, T\\u1EC9nh \\u0110\\u1EAFk L\\u1EAFk",
+    "why": "Không có số nhà và tên đường. Form bắt buộc hai ô này sẽ chặn người ở nông thôn.",
+    "why_en": "There is no house number or street. A form that requires both blocks people in rural areas.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "Thôn 3",
+        "commune": "Xã Ea H’Leo",
+        "province": "Tỉnh Đắk Lắk"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1660/NQ-UBTVQH15 (tỉnh Đắk Lắk)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1660-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tinh-dak-lak-403018-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-011",
+    "category": "address",
+    "input": "Thôn 1, Xã Ia O, Tỉnh Gia Lai",
+    "escaped": "Th\\u00F4n 1, X\\u00E3 Ia O, T\\u1EC9nh Gia Lai",
+    "why": "Tên xã có một từ chỉ một chữ cái, lại là chữ O dễ bị đọc hoặc sửa thành số 0.",
+    "why_en": "The commune name has a one-letter word, and that letter O is easily read or corrected to the digit 0.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "Thôn 1",
+        "commune": "Xã Ia O",
+        "province": "Tỉnh Gia Lai"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1664/NQ-UBTVQH15 (tỉnh Gia Lai)",
+        "url": "https://hoatieu.vn/phap-luat/nghi-quyet-1664-nq-ubtvqh15-2025-233513"
+      }
+    ]
+  },
+  {
+    "id": "address-012",
+    "category": "address",
+    "input": "Phường Xuân Hương - Đà Lạt, Tỉnh Lâm Đồng",
+    "escaped": "Ph\\u01B0\\u1EDDng Xu\\u00E2n H\\u01B0\\u01A1ng - \\u0110\\u00E0 L\\u1EA1t, T\\u1EC9nh L\\u00E2m \\u0110\\u1ED3ng",
+    "why": "Dấu gạch ngang là một phần của tên phường. Code tách địa chỉ bằng cả dấu phẩy lẫn dấu gạch ngang sẽ cắt đôi tên.",
+    "why_en": "The hyphen is part of the ward name. Code that splits on commas and hyphens cuts the name in two.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "",
+        "commune": "Phường Xuân Hương - Đà Lạt",
+        "province": "Tỉnh Lâm Đồng"
+      }
+    },
+    "sources": [
+      {
+        "title": "Nghị quyết 1671/NQ-UBTVQH15 (tỉnh Lâm Đồng)",
+        "url": "https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+      }
+    ]
+  },
+  {
+    "id": "address-013",
+    "category": "address",
+    "input": "01",
+    "escaped": "01",
+    "why": "Mã tỉnh có đúng hai chữ số, Hà Nội là 01. Lưu thành số hoặc mở bằng Excel thì còn 1, không khớp danh mục nữa.",
+    "why_en": "Province codes have exactly two digits; Hà Nội is 01. Stored as a number or opened in Excel it becomes 1 and no longer matches.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "01"
+    },
+    "sources": [
+      {
+        "title": "Quyết định 19/2025/QĐ-TTg: danh mục và mã số đơn vị hành chính",
+        "url": "https://xaydungchinhsach.chinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-cac-don-vi-hanh-chinh-cap-xa-moi-11925070418263625.htm"
+      },
+      {
+        "title": "Microsoft Support: Format numbers as text",
+        "url": "https://support.microsoft.com/en-us/excel/format-numbers-as-text"
+      }
+    ]
+  },
+  {
+    "id": "address-014",
+    "category": "address",
+    "input": "20-1 Trần Phú, Phường Vũng Tàu, Thành phố Hồ Chí Minh",
+    "escaped": "20-1 Tr\\u1EA7n Ph\\u00FA, Ph\\u01B0\\u1EDDng V\\u0169ng T\\u00E0u, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Quy tắc đánh số nhà cho phép thêm gạch ngang và số, như 20-1. Riêng phần \"20-1\" khi vào bảng tính dễ bị đổi thành ngày 20 tháng 1.",
+    "why_en": "The house numbering rule allows a hyphen and a number, as in 20-1. On its own, \"20-1\" in a spreadsheet may turn into 20 January.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "20-1 Trần Phú",
+        "commune": "Phường Vũng Tàu",
+        "province": "Thành phố Hồ Chí Minh"
+      }
+    },
+    "sources": [
+      {
+        "title": "Thông tư 08/2024/TT-BXD về đánh số và gắn biển số nhà",
+        "url": "https://phapluat.gov.vn/legal-documents/169705"
+      },
+      {
+        "title": "Microsoft Support: Stop automatically changing numbers to dates",
+        "url": "https://support.microsoft.com/en-us/excel/stop-automatically-changing-numbers-to-dates"
+      },
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-015",
+    "category": "address",
+    "input": "12/2",
+    "escaped": "12/2",
+    "why": "Số nhà nằm riêng một ô: Excel đổi 12/2 thành ngày 2 tháng 12 hoặc 12 tháng 2, và không khôi phục được.",
+    "why_en": "A house number alone in a cell: Excel turns 12/2 into 2 December or 12 February, and the original is lost.",
+    "level": "fact",
+    "check": {
+      "op": "round_trip",
+      "expected": "12/2"
+    },
+    "sources": [
+      {
+        "title": "Microsoft Support: Stop automatically changing numbers to dates",
+        "url": "https://support.microsoft.com/en-us/excel/stop-automatically-changing-numbers-to-dates"
+      }
+    ]
+  },
+  {
+    "id": "address-016",
+    "category": "address",
+    "input": "123/45/67/8B Nguyễn Trãi, Phường Tân Phú, Thành phố Hồ Chí Minh",
+    "escaped": "123/45/67/8B Nguy\\u1EC5n Tr\\u00E3i, Ph\\u01B0\\u1EDDng T\\u00E2n Ph\\u00FA, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Số nhà nhiều dấu gạch chéo gặp nhiều ở hẻm. Biểu thức chỉ cho một dấu gạch chéo, hoặc đường dẫn URL không mã hóa, sẽ hỏng.",
+    "why_en": "House numbers with several slashes are common in alleys. Patterns allowing one slash, or URL paths without encoding, break.",
+    "level": "choice",
+    "options": [
+      "Coi cả cụm là một chuỗi, không giới hạn số dấu gạch chéo.",
+      "Tách từng cấp hẻm để giao hàng, vẫn giữ chuỗi gốc."
+    ],
+    "options_en": [
+      "Treat the whole thing as one string with no limit on slashes.",
+      "Split alley levels for delivery, but keep the original string."
+    ],
+    "sources": [
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "address-017",
+    "category": "address",
+    "input": "15Bis Nguyễn Đình Chiểu",
+    "escaped": "15Bis Nguy\\u1EC5n \\u0110\\u00ECnh Chi\\u1EC3u",
+    "why": "Có số nhà mang đuôi Bis. Quy tắc hiện nay chỉ nói tới chữ cái A, B, C và số sau gạch ngang, nhưng biển số nhà cũ có thể vẫn ghi vậy.",
+    "why_en": "Some house numbers carry the suffix Bis. The current rule only mentions letters A, B, C and a number after a hyphen, but older signs may still say this.",
+    "level": "choice",
+    "options": [
+      "Cho nhập tự do ô số nhà.",
+      "Cho nhập nhưng hỏi lại khi lạ."
+    ],
+    "options_en": [
+      "Allow free text for the house number.",
+      "Allow it, and ask for confirmation when unusual."
+    ],
+    "sources": [
+      {
+        "title": "Thông tư 08/2024/TT-BXD về đánh số và gắn biển số nhà",
+        "url": "https://phapluat.gov.vn/legal-documents/169705"
+      }
+    ]
+  },
+  {
+    "id": "address-018",
+    "category": "address",
+    "input": "Phường Tân Phú",
+    "escaped": "Ph\\u01B0\\u1EDDng T\\u00E2n Ph\\u00FA",
+    "why": "Thành phố Hồ Chí Minh và Thành phố Đồng Nai đều có Phường Tân Phú. Chỉ lưu tên phường thì không biết là nơi nào.",
+    "why_en": "Both Hồ Chí Minh City and Đồng Nai have a Phường Tân Phú. The ward name alone does not say which.",
+    "level": "choice",
+    "options": [
+      "Lưu mã đơn vị hành chính cùng với tên.",
+      "Bắt buộc có tỉnh/thành phố đi kèm."
+    ],
+    "options_en": [
+      "Store the administrative code with the name.",
+      "Always require the province."
+    ],
+    "sources": [
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+      },
+      {
+        "title": "Cục Thống kê, Công văn 1123/CTL-CSCL (2026): mã số và tên đơn vị hành chính mới",
+        "url": "https://luatvietnam.vn/hanh-chinh/cong-van-1123-ctl-cscl-2026-cua-cuc-thong-ke-thong-bao-ma-so-va-ten-don-vi-hanh-chinh-moi-434442-d6.html"
+      }
+    ]
+  },
+  {
+    "id": "address-019",
+    "category": "address",
+    "input": "Tỉnh Đồng Nai",
+    "escaped": "T\\u1EC9nh \\u0110\\u1ED3ng Nai",
+    "why": "Từ 30/4/2026 là Thành phố Đồng Nai. Danh sách viết cứng \"Tỉnh Đồng Nai\" đã cũ, còn giấy tờ trước đó vẫn ghi tên này.",
+    "why_en": "Since 30 April 2026 it is Thành phố Đồng Nai. Hard-coded lists saying \"Tỉnh Đồng Nai\" are out of date, while older papers still carry the name.",
+    "level": "choice",
+    "options": [
+      "So khớp bằng mã tỉnh, cập nhật tên theo danh mục.",
+      "Bỏ chữ Tỉnh/Thành phố khi so khớp tên."
+    ],
+    "options_en": [
+      "Match by province code and update names from the official list.",
+      "Ignore Tỉnh/Thành phố when matching names."
+    ],
+    "sources": [
+      {
+        "title": "Cục Thống kê, Công văn 1123/CTL-CSCL (2026): mã số và tên đơn vị hành chính mới",
+        "url": "https://luatvietnam.vn/hanh-chinh/cong-van-1123-ctl-cscl-2026-cua-cuc-thong-ke-thong-bao-ma-so-va-ten-don-vi-hanh-chinh-moi-434442-d6.html"
+      }
+    ]
+  },
+  {
+    "id": "address-020",
+    "category": "address",
+    "input": "12 Lê Lợi, P. Sài Gòn, TP.HCM",
+    "escaped": "12 L\\u00EA L\\u1EE3i, P. S\\u00E0i G\\u00F2n, TP.HCM",
+    "why": "Người dùng hay viết tắt P., Q., TP. và HCM. Tra danh mục theo tên đầy đủ sẽ không thấy.",
+    "why_en": "People abbreviate P., Q., TP. and HCM. A lookup by full name finds nothing.",
+    "level": "choice",
+    "options": [
+      "Mở rộng các chữ viết tắt quen thuộc trước khi tra.",
+      "Gợi ý địa chỉ đầy đủ để người dùng chọn."
+    ],
+    "options_en": [
+      "Expand well-known abbreviations before the lookup.",
+      "Suggest full addresses for the user to pick."
+    ],
+    "sources": []
+  },
+  {
+    "id": "address-021",
+    "category": "address",
+    "input": "12 Lê Lợi Phường Sài Gòn Thành phố Hồ Chí Minh",
+    "escaped": "12 L\\u00EA L\\u1EE3i Ph\\u01B0\\u1EDDng S\\u00E0i G\\u00F2n Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Không có dấu phẩy. Code tách theo dấu phẩy chỉ nhận được một phần.",
+    "why_en": "There are no commas. Code that splits on commas gets a single part.",
+    "level": "choice",
+    "options": [
+      "Tìm tên tỉnh rồi tên xã/phường từ cuối chuỗi.",
+      "Yêu cầu chọn tỉnh và xã/phường từ danh sách."
+    ],
+    "options_en": [
+      "Find the province, then the commune, from the end of the string.",
+      "Ask the user to pick the province and commune from a list."
+    ],
+    "sources": []
   },
   {
     "id": "identity-001",
@@ -211,8 +2206,12 @@
     },
     "sources": [
       {
-        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
-        "url": "https://www.unicode.org/reports/tr15/"
+        "title": "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      },
+      {
+        "title": "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)",
+        "url": "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
       }
     ]
   },
@@ -221,7 +2220,7 @@
     "category": "identity",
     "input": "+84 912 345 678",
     "escaped": "+84 912 345 678",
-    "why": "Mã nước +84 thay cho số 0 đầu. Regex chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why": "Mã nước +84 thay cho số 0 đầu. Biểu thức chỉ nhận số bắt đầu bằng 0 sẽ từ chối. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
     "why_en": "+84 replaces the leading 0. A pattern that only accepts numbers starting with 0 rejects it. The number may belong to a real person: never call or text it.",
     "level": "fact",
     "check": {
@@ -230,8 +2229,435 @@
     },
     "sources": [
       {
-        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
-        "url": "https://www.unicode.org/reports/tr15/"
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      }
+    ]
+  },
+  {
+    "id": "identity-003",
+    "category": "identity",
+    "input": "079099000001",
+    "escaped": "079099000001",
+    "why": "Chữ số thứ tư là 0: nam, sinh thế kỷ 20. Code chỉ biết số 2 và 3 của người sinh từ năm 2000, hoặc đoán thế kỷ từ hai số năm, sẽ hiểu sai. Số này là số giả.",
+    "why_en": "The fourth digit is 0: male, born in the 1900s. Code that only knows 2 and 3 for people born since 2000, or guesses the century from two digits, gets it wrong. This number is made up.",
+    "level": "fact",
+    "check": {
+      "op": "parse_citizen_id",
+      "expected": {
+        "province": "079",
+        "gender": "male",
+        "birth_year": 1999
+      }
+    },
+    "sources": [
+      {
+        "title": "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      },
+      {
+        "title": "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)",
+        "url": "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
+      },
+      {
+        "title": "Mã tỉnh trong 3 số đầu căn cước",
+        "url": "https://diachiviet.com/3-so-dau-can-cuoc-ma-tinh-sau-sap-nhap/"
+      }
+    ]
+  },
+  {
+    "id": "identity-004",
+    "category": "identity",
+    "input": "01300000001",
+    "escaped": "01300000001",
+    "why": "Chỉ có 11 chữ số, thường do số 0 đầu bị mất khi qua bảng tính. Phải từ chối, không tự thêm số 0 rồi lưu. Số này là số giả.",
+    "why_en": "Only 11 digits, usually because a spreadsheet dropped a leading zero. Reject it; do not silently pad and save. This number is made up.",
+    "level": "fact",
+    "check": {
+      "op": "parse_citizen_id",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      },
+      {
+        "title": "Microsoft Support: Format numbers as text",
+        "url": "https://support.microsoft.com/en-us/excel/format-numbers-as-text"
+      }
+    ]
+  },
+  {
+    "id": "identity-005",
+    "category": "identity",
+    "input": "012345678",
+    "escaped": "012345678",
+    "why": "Dạng chứng minh nhân dân 9 số, chỉ có giá trị đến hết ngày 31/12/2024. Không dùng được làm số căn cước 12 số. Số này là số giả.",
+    "why_en": "The old 9-digit identity card format, valid only until 31 December 2024. It cannot stand in for the 12-digit number. This number is made up.",
+    "level": "fact",
+    "check": {
+      "op": "parse_citizen_id",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+      }
+    ]
+  },
+  {
+    "id": "identity-006",
+    "category": "identity",
+    "input": "001 300 000 001",
+    "escaped": "001 300 000 001",
+    "why": "Người dùng gõ cách nhóm cho dễ đọc. Ô nhập giới hạn 12 ký tự cắt mất ba số cuối. Số này là số giả.",
+    "why_en": "Users add spaces for readability. A 12-character field cuts off the last three digits. This number is made up.",
+    "level": "choice",
+    "options": [
+      "Bỏ dấu cách rồi mới kiểm tra.",
+      "Không cho gõ dấu cách và tự nhóm khi hiển thị."
+    ],
+    "options_en": [
+      "Remove spaces before validating.",
+      "Block spaces while typing and group digits for display."
+    ],
+    "sources": []
+  },
+  {
+    "id": "identity-007",
+    "category": "identity",
+    "input": "001300000001-001",
+    "escaped": "001300000001-001",
+    "why": "Từ 1/7/2025 cá nhân dùng số định danh thay cho mã số thuế, nhưng dữ liệu cũ còn mã 10 số và mã có đuôi ba số. Một biểu thức chung cho mọi loại dễ sai. Số này là số giả.",
+    "why_en": "Since 1 July 2025 individuals use their ID number as tax code, but old data still has 10-digit codes and codes with a three-digit suffix. One pattern for all of them goes wrong. This number is made up.",
+    "level": "choice",
+    "options": [
+      "Tách ô mã số thuế cá nhân và mã số thuế tổ chức.",
+      "Nhận nhiều dạng, lưu kèm loại mã."
+    ],
+    "options_en": [
+      "Use separate fields for personal and business tax codes.",
+      "Accept several forms and store the type."
+    ],
+    "sources": [
+      {
+        "title": "Báo Điện tử Chính phủ: số định danh cá nhân thay cho mã số thuế từ 1/7/2025",
+        "url": "https://xaydungchinhsach.chinhphu.vn/so-dinh-danh-ca-nhan-thay-cho-ma-so-thue-tu-01-7-2025-luu-y-voi-nguoi-nop-thue-11925053109240203.htm"
+      }
+    ]
+  },
+  {
+    "id": "identity-008",
+    "category": "identity",
+    "input": "0912.345.678",
+    "escaped": "0912.345.678",
+    "why": "Nhóm số bằng dấu chấm rất thường gặp. parseFloat hoặc kiểu số đọc thành 912.345. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Grouping digits with dots is very common. parseFloat reads it as 912.345. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": "+84912345678"
+    },
+    "sources": [
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      }
+    ]
+  },
+  {
+    "id": "identity-009",
+    "category": "identity",
+    "input": "+84 (0)912 345 678",
+    "escaped": "+84 (0)912 345 678",
+    "why": "Cách ghi trên danh thiếp: vừa có mã nước vừa có số 0. Chỉ bỏ dấu ngoặc sẽ ra +840912345678, gọi không được. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Business-card style with both the country code and the 0. Dropping only the brackets gives +840912345678, which does not work. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": "+84912345678"
+    },
+    "sources": [
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      }
+    ]
+  },
+  {
+    "id": "identity-010",
+    "category": "identity",
+    "input": "0210 123 4567",
+    "escaped": "0210 123 4567",
+    "why": "Số máy bàn có 11 chữ số kể cả số 0. Quy tắc \"đúng 10 số\" chỉ đúng với di động. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Landlines have 11 digits including the 0. The \"exactly 10 digits\" rule only fits mobile numbers. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": "+842101234567"
+    },
+    "sources": [
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      }
+    ]
+  },
+  {
+    "id": "identity-011",
+    "category": "identity",
+    "input": "01681234567",
+    "escaped": "01681234567",
+    "why": "Số di động 11 số kiểu cũ. Đầu 0168 đã đổi thành 038 từ năm 2018, nên số này không còn đúng dạng. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "An old 11-digit mobile number. Prefix 0168 became 038 in 2018, so this form is no longer valid. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "VietNamNet: bảng đổi số di động 11 số thành 10 số",
+        "url": "https://vietnamnet.vn/bang-tong-hop-doi-11-so-thanh-10-so-cac-nha-mang-i375066.html"
+      },
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      }
+    ]
+  },
+  {
+    "id": "identity-012",
+    "category": "identity",
+    "input": "0168 123 4567",
+    "escaped": "0168 123 4567",
+    "why": "Danh bạ cũ còn số 11 chữ số. Có thể đổi 0168 thành 038 theo bảng chuyển đầu số, nhưng số đó nay có thể thuộc người khác. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Old contact lists still hold 11-digit numbers. 0168 can be mapped to 038, but the number may now belong to someone else. The number may belong to a real person: never call or text it.",
+    "level": "choice",
+    "options": [
+      "Từ chối và mời người dùng nhập số mới.",
+      "Đổi theo bảng rồi yêu cầu xác minh."
+    ],
+    "options_en": [
+      "Reject it and ask for the current number.",
+      "Convert by the table, then require verification."
+    ],
+    "sources": [
+      {
+        "title": "VietNamNet: bảng đổi số di động 11 số thành 10 số",
+        "url": "https://vietnamnet.vn/bang-tong-hop-doi-11-so-thanh-10-so-cac-nha-mang-i375066.html"
+      }
+    ]
+  },
+  {
+    "id": "identity-013",
+    "category": "identity",
+    "input": "113",
+    "escaped": "113",
+    "why": "Số khẩn cấp có ba chữ số, không phải số thuê bao, không đổi sang dạng +84 được. Không gọi thử tới số này.",
+    "why_en": "A three-digit emergency number. It is not a subscriber number and has no +84 form. Never call it as a test.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "Quy hoạch kho số viễn thông, văn bản hợp nhất 04/VBHN-BTTTT (2022)",
+        "url": "https://caselaw.vn/van-ban-phap-luat/401953-van-ban-hop-nhat-so-04-vbhn-btttt-ngay-31-03-2022-cua-bo-truong-bo-thong-tin-va-truyen-thong-hop-nhat-thong-tu-ve-quy-hoach-kho-so-vien-thong"
+      }
+    ]
+  },
+  {
+    "id": "identity-014",
+    "category": "identity",
+    "input": "1900 123456",
+    "escaped": "1900 123456",
+    "why": "Tổng đài 1900 không bắt đầu bằng 0. Form liên hệ của doanh nghiệp có thể cần nhận, form đăng ký cá nhân thì không. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "1900 service numbers do not start with 0. A business contact form may need them; a personal sign-up form does not. The number may belong to a real person: never call or text it.",
+    "level": "choice",
+    "options": [
+      "Nhận ở ô số tổng đài của doanh nghiệp.",
+      "Từ chối ở ô số di động, nói rõ lý do."
+    ],
+    "options_en": [
+      "Accept it in a business hotline field.",
+      "Reject it in a mobile field and say why."
+    ],
+    "sources": [
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+      },
+      {
+        "title": "Quy hoạch kho số viễn thông, văn bản hợp nhất 04/VBHN-BTTTT (2022)",
+        "url": "https://caselaw.vn/van-ban-phap-luat/401953-van-ban-hop-nhat-so-04-vbhn-btttt-ngay-31-03-2022-cua-bo-truong-bo-thong-tin-va-truyen-thong-hop-nhat-thong-tu-ve-quy-hoach-kho-so-vien-thong"
+      }
+    ]
+  },
+  {
+    "id": "identity-015",
+    "category": "identity",
+    "input": "0912345678 - 0912345679",
+    "escaped": "0912345678 - 0912345679",
+    "why": "Hai số trong một ô. Bỏ hết ký tự không phải số sẽ ra một số dài 20 chữ số. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Two numbers in one field. Removing every non-digit gives one 20-digit number. The number may belong to a real person: never call or text it.",
+    "level": "choice",
+    "options": [
+      "Tách thành hai số và lưu riêng.",
+      "Từ chối và cho thêm ô số thứ hai."
+    ],
+    "options_en": [
+      "Split and store two numbers.",
+      "Reject it and offer a second field."
+    ],
+    "sources": []
+  },
+  {
+    "id": "identity-016",
+    "category": "identity",
+    "input": "30A-123.45",
+    "escaped": "30A-123.45",
+    "why": "Biển số có gạch ngang và dấu chấm. Biển này có thể trùng xe thật, chỉ dùng làm dữ liệu thử.",
+    "why_en": "A plate with a hyphen and a dot. It may match a real vehicle; use it only as test data.",
+    "level": "fact",
+    "check": {
+      "op": "parse_plate",
+      "expected": {
+        "local": "30",
+        "series": "A",
+        "number": "12345"
+      }
+    },
+    "sources": [
+      {
+        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+      },
+      {
+        "title": "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+      },
+      {
+        "title": "Wikipedia: Vehicle registration plates of Vietnam",
+        "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+      }
+    ]
+  },
+  {
+    "id": "identity-017",
+    "category": "identity",
+    "input": "30a 12345",
+    "escaped": "30a 12345",
+    "why": "Người dùng gõ chữ thường, bỏ dấu chấm và gạch ngang. Phải nhận ra cùng một xe với 30A-123.45.",
+    "why_en": "Typed in lowercase without the dot and hyphen. It must match the same vehicle as 30A-123.45.",
+    "level": "fact",
+    "check": {
+      "op": "parse_plate",
+      "expected": {
+        "local": "30",
+        "series": "A",
+        "number": "12345"
+      }
+    },
+    "sources": [
+      {
+        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+      },
+      {
+        "title": "Wikipedia: Vehicle registration plates of Vietnam",
+        "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+      }
+    ]
+  },
+  {
+    "id": "identity-018",
+    "category": "identity",
+    "input": "29AA-123.45",
+    "escaped": "29AA-123.45",
+    "why": "Sê-ri có hai chữ cái, dùng cho biển mô tô, xe máy. Biểu thức chỉ cho một chữ cái sẽ từ chối.",
+    "why_en": "The series has two letters, as on motorbike plates. A pattern allowing only one letter rejects it.",
+    "level": "fact",
+    "check": {
+      "op": "parse_plate",
+      "expected": {
+        "local": "29",
+        "series": "AA",
+        "number": "12345"
+      }
+    },
+    "sources": [
+      {
+        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "identity-019",
+    "category": "identity",
+    "input": "30O-123.45",
+    "escaped": "30O-123.45",
+    "why": "Sê-ri chỉ dùng 20 chữ cái, không có chữ O. Đây thường là lỗi nhận dạng ảnh, nhầm số 0 với chữ O.",
+    "why_en": "Series use 20 letters and O is not one of them. This is usually an image recognition error mixing up 0 and O.",
+    "level": "fact",
+    "check": {
+      "op": "parse_plate",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "identity-020",
+    "category": "identity",
+    "input": "72A-123.45",
+    "escaped": "72A-123.45",
+    "why": "Đầu số 72 trước đây của Bà Rịa - Vũng Tàu, nay thuộc Thành phố Hồ Chí Minh. Một tỉnh có nhiều đầu số, nên bảng một đổi một sẽ sai.",
+    "why_en": "Code 72 used to be Bà Rịa - Vũng Tàu and now belongs to Hồ Chí Minh City. One province has several codes, so one-to-one tables fail.",
+    "level": "choice",
+    "options": [
+      "Dùng bảng nhiều đầu số cho một tỉnh, cập nhật theo thông tư.",
+      "Không suy ra tỉnh từ biển số."
+    ],
+    "options_en": [
+      "Use a many-to-one table updated from the circular.",
+      "Do not infer the province from the plate."
+    ],
+    "sources": [
+      {
+        "title": "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố",
+        "url": "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "identity-021",
+    "category": "identity",
+    "input": "29-H1 123.45",
+    "escaped": "29-H1 123.45",
+    "why": "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Xe đang chạy có thể vẫn mang biển này.",
+    "why_en": "An older motorbike plate whose series is a letter and a digit. Vehicles on the road may still carry it.",
+    "level": "choice",
+    "options": [
+      "Nhận cả dạng cũ lẫn dạng mới.",
+      "Nhận dạng cũ nhưng đưa cho người kiểm tra."
+    ],
+    "options_en": [
+      "Accept both old and new forms.",
+      "Accept the old form but send it for review."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Vehicle registration plates of Vietnam",
+        "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
       }
     ]
   },
@@ -248,6 +2674,10 @@
       "expected": 1500000
     },
     "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      },
       {
         "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
         "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
@@ -268,8 +2698,488 @@
     },
     "sources": [
       {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      },
+      {
         "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
         "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-003",
+    "category": "money",
+    "input": "1.500",
+    "escaped": "1.500",
+    "why": "Chỉ có một dấu chấm nên parseFloat, Number và float() đều đọc trơn tru thành 1,5 mà không báo lỗi.",
+    "why_en": "With a single dot, parseFloat, Number and float() all quietly return 1.5 without an error.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500
+    },
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      },
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-004",
+    "category": "money",
+    "input": "1.500.000 ₫",
+    "escaped": "1.500.000 \\u20AB",
+    "why": "Ký hiệu ₫ (U+20AB) đứng sau số. Code chỉ bỏ ký hiệu ở đầu chuỗi như $ sẽ không đọc được.",
+    "why_en": "The ₫ sign (U+20AB) follows the number. Code that only strips a leading symbol, as with $, cannot read it.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      },
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "money-005",
+    "category": "money",
+    "input": "1.500.000 ₫",
+    "escaped": "1.500.000\\u00A0\\u20AB",
+    "why": "Hàm định dạng tiền theo CLDR, như Intl.NumberFormat, đặt dấu cách không ngắt U+00A0 trước ₫. Chép lại vào ô nhập thì thay thế dấu cách thường không ăn.",
+    "why_en": "CLDR-based formatters such as Intl.NumberFormat put a no-break space U+00A0 before ₫. Pasted back into a form, replacing normal spaces does nothing.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-006",
+    "category": "money",
+    "input": "1.500.000đ",
+    "escaped": "1.500.000\\u0111",
+    "why": "Theo luật, ký hiệu quốc gia của đồng là chữ \"đ\", thường viết dính liền số. Đây là chữ cái, không phải ký hiệu tiền tệ, nên \\p{Sc} không bắt được.",
+    "why_en": "By law the national symbol of the currency is the letter \"đ\", often written right after the number. It is a letter, not a currency sign, so \\p{Sc} does not match it.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Luật Ngân hàng Nhà nước Việt Nam 2010 (46/2010/QH12), Điều 16",
+        "url": "https://vi.wikisource.org/wiki/Lu%E1%BA%ADt_Ng%C3%A2n_h%C3%A0ng_Nh%C3%A0_n%C6%B0%E1%BB%9Bc_Vi%E1%BB%87t_Nam_2010"
+      },
+      {
+        "title": "Unicode Character Database: UnicodeData.txt",
+        "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
+      }
+    ]
+  },
+  {
+    "id": "money-007",
+    "category": "money",
+    "input": "1.500.000 VND",
+    "escaped": "1.500.000 VND",
+    "why": "VND không có đơn vị lẻ. Thư viện thanh toán nhân mọi số tiền với 100 sẽ thu 150 triệu.",
+    "why_en": "VND has no minor unit. Payment code that multiplies every amount by 100 charges 150 million.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "ISO 4217 currency list (SIX)",
+        "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+      },
+      {
+        "title": "Luật Ngân hàng Nhà nước Việt Nam 2010 (46/2010/QH12), Điều 16",
+        "url": "https://vi.wikisource.org/wiki/Lu%E1%BA%ADt_Ng%C3%A2n_h%C3%A0ng_Nh%C3%A0_n%C6%B0%E1%BB%9Bc_Vi%E1%BB%87t_Nam_2010"
+      }
+    ]
+  },
+  {
+    "id": "money-008",
+    "category": "money",
+    "input": "2.300.000.000",
+    "escaped": "2.300.000.000",
+    "why": "2,3 tỷ vượt quá số nguyên 32 bit (2.147.483.647). Số tiền cỡ này là bình thường với nhà đất.",
+    "why_en": "2.3 billion exceeds a 32-bit integer (2,147,483,647). Amounts like this are normal for property.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 2300000000
+    },
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "money-009",
+    "category": "money",
+    "input": "2 tỷ 300 triệu",
+    "escaped": "2 t\\u1EF7 300 tri\\u1EC7u",
+    "why": "Hai đơn vị trong một số tiền. Code chỉ đọc số và đơn vị đầu tiên ra 2 tỷ, mất 300 triệu.",
+    "why_en": "Two units in one amount. Code that reads only the first number and unit returns 2 billion and loses 300 million.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 2300000000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-010",
+    "category": "money",
+    "input": "1 triệu 500 nghìn",
+    "escaped": "1 tri\\u1EC7u 500 ngh\\u00ECn",
+    "why": "Lấy hết chữ số rồi ghép lại ra 1500, vì đơn vị viết bằng chữ bị bỏ qua.",
+    "why_en": "Collecting all digits gives 1500, because the units written as words are ignored.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-011",
+    "category": "money",
+    "input": "0,5 tỷ",
+    "escaped": "0,5 t\\u1EF7",
+    "why": "Số nhỏ hơn 1 kèm đơn vị lớn. Đổi sang số nguyên trước khi nhân sẽ ra 0.",
+    "why_en": "A number below 1 with a large unit. Converting to an integer before multiplying gives 0.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 500000000
+    },
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      },
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-012",
+    "category": "money",
+    "input": "1.500 tỷ",
+    "escaped": "1.500 t\\u1EF7",
+    "why": "Dấu chấm ngăn hàng nghìn đi cùng đơn vị tỷ: một nghìn năm trăm tỷ, không phải 1,5 tỷ.",
+    "why_en": "A thousands dot together with the unit tỷ (billion): fifteen hundred billion, not 1.5 billion.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": 1500000000000
+    },
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      },
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-013",
+    "category": "money",
+    "input": "-1.500.000 ₫",
+    "escaped": "-1.500.000 \\u20AB",
+    "why": "Số âm cho hoàn tiền hoặc điều chỉnh. Bỏ mọi ký tự không phải số làm mất dấu trừ, tiền hoàn thành tiền thu.",
+    "why_en": "A negative amount for refunds or corrections. Stripping every non-digit loses the minus and turns a refund into a charge.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": -1500000
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-014",
+    "category": "money",
+    "input": "1.50.000",
+    "escaped": "1.50.000",
+    "why": "Nhóm số sai: sau dấu chấm phải có ba chữ số. Tự bỏ dấu chấm ra 150.000, có thể người dùng định gõ 1.500.000.",
+    "why_en": "Bad grouping: three digits must follow a dot. Dropping the dots gives 150,000, while the user may have meant 1,500,000.",
+    "level": "fact",
+    "check": {
+      "op": "parse_money",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "money-015",
+    "category": "money",
+    "input": "1tr5",
+    "escaped": "1tr5",
+    "why": "Cách viết đời thường, thường hiểu là 1.500.000 đồng. Code tìm số rồi đơn vị ra 1 triệu, bỏ mất phần 5 ở sau.",
+    "why_en": "Everyday shorthand, usually read as 1,500,000 dong. Code that looks for a number and a unit returns 1 million and drops the trailing 5.",
+    "level": "choice",
+    "options": [
+      "Hiểu là 1.500.000 và hiện lại số đầy đủ để người dùng xác nhận.",
+      "Từ chối và yêu cầu nhập đủ chữ số."
+    ],
+    "options_en": [
+      "Read it as 1,500,000 and show the full number for confirmation.",
+      "Reject it and ask for the full number."
+    ],
+    "sources": [
+      {
+        "title": "Hoàng Hà Mobile: 1 củ là bao nhiêu tiền",
+        "url": "https://hoanghamobile.com/tin-tuc/1-cu-la-bao-nhieu-tien/"
+      }
+    ]
+  },
+  {
+    "id": "money-016",
+    "category": "money",
+    "input": "1tr250",
+    "escaped": "1tr250",
+    "why": "Có thể hiểu là 1.250.000. Code coi phần sau \"tr\" là một chữ số thập phân ra số khác hẳn.",
+    "why_en": "Likely 1,250,000. Code that treats what follows \"tr\" as a single decimal digit gets a very different number.",
+    "level": "choice",
+    "options": [
+      "Hiểu là 1.250.000 và hiện lại số đầy đủ để xác nhận.",
+      "Từ chối và yêu cầu nhập đủ chữ số."
+    ],
+    "options_en": [
+      "Read it as 1,250,000 and show the full number for confirmation.",
+      "Reject it and ask for the full number."
+    ],
+    "sources": []
+  },
+  {
+    "id": "money-017",
+    "category": "money",
+    "input": "500k",
+    "escaped": "500k",
+    "why": "k là nghìn trong tin nhắn và quảng cáo. parseInt(\"500k\") ra 500 mà không báo lỗi.",
+    "why_en": "k means thousand in chats and ads. parseInt(\"500k\") returns 500 without an error.",
+    "level": "choice",
+    "options": [
+      "Hiểu là 500.000 ở ô chat hoặc tìm kiếm.",
+      "Từ chối ở ô chuyển tiền, yêu cầu nhập đủ chữ số."
+    ],
+    "options_en": [
+      "Read it as 500,000 in chat or search.",
+      "Reject it in a transfer form and ask for the full number."
+    ],
+    "sources": [
+      {
+        "title": "HoaTieu: 1k là gì",
+        "url": "https://hoatieu.vn/tai-lieu/1k-la-gi-tai-sao-1k-bang-1-000-203518"
+      }
+    ]
+  },
+  {
+    "id": "money-018",
+    "category": "money",
+    "input": "1 triệu rưỡi",
+    "escaped": "1 tri\\u1EC7u r\\u01B0\\u1EE1i",
+    "why": "\"Rưỡi\" là thêm một nửa đơn vị đứng trước. Bỏ qua chữ này thì mất 500.000 đồng.",
+    "why_en": "\"Rưỡi\" adds half of the preceding unit. Ignoring the word loses 500,000 dong.",
+    "level": "choice",
+    "options": [
+      "Hiểu là 1.500.000 và hiện lại để xác nhận.",
+      "Không nhận chữ ở ô số tiền."
+    ],
+    "options_en": [
+      "Read it as 1,500,000 and show it for confirmation.",
+      "Do not accept words in an amount field."
+    ],
+    "sources": [
+      {
+        "title": "Hoàng Hà Mobile: 1 củ là bao nhiêu tiền",
+        "url": "https://hoanghamobile.com/tin-tuc/1-cu-la-bao-nhieu-tien/"
+      }
+    ]
+  },
+  {
+    "id": "money-019",
+    "category": "money",
+    "input": "2 củ",
+    "escaped": "2 c\\u1EE7",
+    "why": "\"Củ\" là tiếng lóng chỉ một triệu đồng, gặp trong chat và tin rao vặt.",
+    "why_en": "\"Củ\" is slang for one million dong, seen in chats and classified ads.",
+    "level": "choice",
+    "options": [
+      "Trợ lý chat hiểu là 2.000.000 và hỏi lại.",
+      "Ô nhập số tiền từ chối."
+    ],
+    "options_en": [
+      "A chat assistant reads it as 2,000,000 and confirms.",
+      "An amount field rejects it."
+    ],
+    "sources": [
+      {
+        "title": "Hoàng Hà Mobile: 1 củ là bao nhiêu tiền",
+        "url": "https://hoanghamobile.com/tin-tuc/1-cu-la-bao-nhieu-tien/"
+      }
+    ]
+  },
+  {
+    "id": "money-020",
+    "category": "money",
+    "input": "1,500,000",
+    "escaped": "1,500,000",
+    "why": "Kiểu Anh Mỹ, hay gặp khi chép từ phần mềm nước ngoài. Theo quy ước Việt Nam dấu phẩy là dấu thập phân, nên chuỗi này không hợp lệ.",
+    "why_en": "US style, common when copied from foreign software. In Vietnamese usage the comma is a decimal mark, so the string is malformed.",
+    "level": "choice",
+    "options": [
+      "Có từ hai dấu phẩy trở lên và nhóm đủ ba số thì hiểu là hàng nghìn.",
+      "Từ chối và gợi ý 1.500.000."
+    ],
+    "options_en": [
+      "With two or more commas and groups of three, read them as thousands.",
+      "Reject it and suggest 1.500.000."
+    ],
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "money-021",
+    "category": "money",
+    "input": "1,500",
+    "escaped": "1,500",
+    "why": "Có thể là 1,5 theo kiểu Việt Nam hoặc 1500 theo kiểu Anh Mỹ. Đoán sai lệch một nghìn lần.",
+    "why_en": "Either 1.5 in Vietnamese style or 1500 in US style. A wrong guess is off by a factor of one thousand.",
+    "level": "choice",
+    "options": [
+      "Theo quy ước của ngôn ngữ đang chọn và hiện lại số đã hiểu.",
+      "Hỏi lại người dùng."
+    ],
+    "options_en": [
+      "Follow the selected language and show the number as understood.",
+      "Ask the user."
+    ],
+    "sources": [
+      {
+        "title": "Luật Kế toán 2015 (88/2015/QH13), Điều 11",
+        "url": "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+      }
+    ]
+  },
+  {
+    "id": "money-022",
+    "category": "money",
+    "input": "1.500.000,50",
+    "escaped": "1.500.000,50",
+    "why": "Đồng không có phần lẻ khi thanh toán, nhưng kết quả tính lãi hoặc quy đổi vẫn sinh ra số lẻ.",
+    "why_en": "The dong has no minor unit in payments, but interest and conversion still produce fractions.",
+    "level": "choice",
+    "options": [
+      "Làm tròn theo quy tắc đã công bố, chỉ ở bước cuối.",
+      "Từ chối số lẻ ở ô người dùng nhập."
+    ],
+    "options_en": [
+      "Round by a published rule, only at the last step.",
+      "Reject fractions in user input."
+    ],
+    "sources": [
+      {
+        "title": "ISO 4217 currency list (SIX)",
+        "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+      }
+    ]
+  },
+  {
+    "id": "money-023",
+    "category": "money",
+    "input": "(1.500.000)",
+    "escaped": "(1.500.000)",
+    "why": "Bảng kế toán có thể ghi số âm trong ngoặc đơn. Bỏ ngoặc mà quên đổi dấu thì chi thành thu.",
+    "why_en": "Accounting tables may write negatives in brackets. Dropping them without changing the sign turns a cost into income.",
+    "level": "choice",
+    "options": [
+      "Hiểu là số âm khi nhập tệp kế toán.",
+      "Từ chối ở ô nhập thường."
+    ],
+    "options_en": [
+      "Read it as negative when importing accounting files.",
+      "Reject it in ordinary input fields."
+    ],
+    "sources": []
+  },
+  {
+    "id": "money-024",
+    "category": "money",
+    "input": "1.500.000 VNĐ",
+    "escaped": "1.500.000 VN\\u0110",
+    "why": "VNĐ được dùng nhiều, nhưng luật chỉ nêu \"đ\" và \"VND\". So mã tiền tệ bằng chuỗi \"VND\" sẽ trượt vì chữ Đ.",
+    "why_en": "VNĐ is widely used, but the law only names \"đ\" and \"VND\". Comparing the currency code with \"VND\" fails because of the Đ.",
+    "level": "choice",
+    "options": [
+      "Nhận khi nhập, lưu và hiển thị là VND hoặc đ.",
+      "Từ chối ở API, chỉ nhận mã ISO."
+    ],
+    "options_en": [
+      "Accept it as input; store and show VND or đ.",
+      "Reject it in APIs and accept only the ISO code."
+    ],
+    "sources": [
+      {
+        "title": "Luật Ngân hàng Nhà nước Việt Nam 2010 (46/2010/QH12), Điều 16",
+        "url": "https://vi.wikisource.org/wiki/Lu%E1%BA%ADt_Ng%C3%A2n_h%C3%A0ng_Nh%C3%A0_n%C6%B0%E1%BB%9Bc_Vi%E1%BB%87t_Nam_2010"
+      },
+      {
+        "title": "ISO 4217 currency list (SIX)",
+        "url": "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
       }
     ]
   },
@@ -308,6 +3218,338 @@
       {
         "title": "IANA Time Zone Database: asia",
         "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-003",
+    "category": "datetime",
+    "input": "31/12/2025",
+    "escaped": "31/12/2025",
+    "why": "Ngày lớn hơn 12 nên kiểu tháng trước không đọc được: new Date() trả về Invalid Date. Lỗi chỉ hiện sau ngày 12 mỗi tháng.",
+    "why_en": "The day is above 12, so month-first parsing fails and new Date() gives Invalid Date. The bug only shows after the 12th of each month.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2025-12-31"
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-004",
+    "category": "datetime",
+    "input": "3/4/2025",
+    "escaped": "3/4/2025",
+    "why": "Không có số 0 ở đầu. Biểu thức bắt buộc đủ hai chữ số sẽ từ chối, trong khi mẫu ngày ngắn của CLDR cho tiếng Việt là d/M/yy.",
+    "why_en": "No leading zeros. A pattern that demands two digits rejects it, although CLDR's short Vietnamese pattern is d/M/yy.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2025-04-03"
+    },
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-005",
+    "category": "datetime",
+    "input": "ngày 03 tháng 4 năm 2025",
+    "escaped": "ng\\u00E0y 03 th\\u00E1ng 4 n\\u0103m 2025",
+    "why": "Cách ghi ngày trong văn bản hành chính: ngày nhỏ hơn 10 có số 0, còn tháng 3 trở đi thì không. Code đọc hóa đơn hoặc công văn hay bỏ sót dạng này.",
+    "why_en": "The form used in official documents: days below 10 get a leading 0, months from 3 on do not. Code that reads invoices or letters often misses it.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2025-04-03"
+    },
+    "sources": [
+      {
+        "title": "Nghị định 30/2020/NĐ-CP về công tác văn thư",
+        "url": "https://m.ctu.edu.vn/images/upload/vbdh/vbctu/Nghi_dinh_30_cua_Thu_tuong_Chinh_phu.pdf"
+      }
+    ]
+  },
+  {
+    "id": "datetime-006",
+    "category": "datetime",
+    "input": "29/02/2024",
+    "escaped": "29/02/2024",
+    "why": "Năm nhuận nên ngày này có thật. Bảng số ngày viết cứng 28 cho tháng 2 sẽ từ chối.",
+    "why_en": "A leap year, so the date exists. A table with 28 hard-coded for February rejects it.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2024-02-29"
+    },
+    "sources": [
+      {
+        "title": "RFC 3339: Date and Time on the Internet",
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.txt"
+      }
+    ]
+  },
+  {
+    "id": "datetime-007",
+    "category": "datetime",
+    "input": "29/02/2025",
+    "escaped": "29/02/2025",
+    "why": "Năm 2025 không nhuận. new Date(2025, 1, 29) trong JavaScript tự nhảy sang ngày 1 tháng 3 mà không báo lỗi.",
+    "why_en": "2025 is not a leap year. JavaScript's new Date(2025, 1, 29) silently rolls over to 1 March.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "RFC 3339: Date and Time on the Internet",
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.txt"
+      }
+    ]
+  },
+  {
+    "id": "datetime-008",
+    "category": "datetime",
+    "input": "31/04/2025",
+    "escaped": "31/04/2025",
+    "why": "Tháng 4 có 30 ngày. Kiểm tra \"ngày từ 1 đến 31, tháng từ 1 đến 12\" vẫn cho qua.",
+    "why_en": "April has 30 days. A check for day 1-31 and month 1-12 still lets it through.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": null
+    },
+    "sources": [
+      {
+        "title": "RFC 3339: Date and Time on the Internet",
+        "url": "https://www.rfc-editor.org/rfc/rfc3339.txt"
+      }
+    ]
+  },
+  {
+    "id": "datetime-009",
+    "category": "datetime",
+    "input": "03/04/2025 00:00",
+    "escaped": "03/04/2025 00:00",
+    "why": "Nửa đêm ở Việt Nam là 17:00 UTC hôm trước. toISOString().slice(0, 10) cho ra ngày 2 thay vì ngày 3.",
+    "why_en": "Midnight in Vietnam is 17:00 UTC the day before. toISOString().slice(0, 10) gives the 2nd instead of the 3rd.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "2025-04-02T17:00:00Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-010",
+    "category": "datetime",
+    "input": "01/07/2025 00:00",
+    "escaped": "01/07/2025 00:00",
+    "why": "Giây đầu của tháng 7 vẫn là tháng 6 theo UTC. Doanh thu gom theo tháng UTC bị tính nhầm tháng.",
+    "why_en": "The first second of July is still June in UTC. Revenue grouped by UTC month lands in the wrong month.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "2025-06-30T17:00:00Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-011",
+    "category": "datetime",
+    "input": "31/12/2025 23:59:59",
+    "escaped": "31/12/2025 23:59:59",
+    "why": "Giây cuối năm ở Việt Nam. Lọc \"đến hết 31/12\" theo UTC sẽ lấy thêm 7 giờ của năm sau.",
+    "why_en": "The last second of the year in Vietnam. Filtering up to 31 December in UTC also takes 7 hours of the next year.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "2025-12-31T16:59:59Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-012",
+    "category": "datetime",
+    "input": "01/03/2024 06:59",
+    "escaped": "01/03/2024 06:59",
+    "why": "Theo UTC giờ này còn là ngày 29/02. Cộng trừ ngày trên giờ UTC rồi mới đổi lại dễ lệch quanh ngày nhuận.",
+    "why_en": "In UTC this is still 29 February. Date arithmetic done in UTC and converted later goes wrong around the leap day.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "2024-02-29T23:59:00Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-013",
+    "category": "datetime",
+    "input": "01/06/1975 08:00",
+    "escaped": "01/06/1975 08:00",
+    "why": "Trước ngày 13/6/1975, múi giờ Asia/Ho_Chi_Minh trong tzdb là UTC+8. Trừ cứng 7 giờ sẽ sai với giờ sinh cũ.",
+    "why_en": "Before 13 June 1975 tzdb has Asia/Ho_Chi_Minh at UTC+8. Subtracting a fixed 7 hours is wrong for old birth times.",
+    "level": "fact",
+    "check": {
+      "op": "to_utc",
+      "expected": "1975-06-01T00:00:00Z"
+    },
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: asia",
+        "url": "https://data.iana.org/time-zones/tzdb/asia"
+      }
+    ]
+  },
+  {
+    "id": "datetime-014",
+    "category": "datetime",
+    "input": "03/04/25",
+    "escaped": "03/04/25",
+    "why": "Năm hai chữ số. Có thể là 2025 hoặc 1925, và người nước ngoài còn có thể đọc thành ngày 4 tháng 3 hoặc năm 2003.",
+    "why_en": "A two-digit year: 2025 or 1925, and foreign readers may also see 4 March or the year 2003.",
+    "level": "choice",
+    "options": [
+      "Bắt buộc năm bốn chữ số.",
+      "Đoán theo ngữ cảnh (ngày sinh, ngày hẹn) và hiện lại ngày đầy đủ."
+    ],
+    "options_en": [
+      "Require a four-digit year.",
+      "Guess from context (birth date, appointment) and show the full date."
+    ],
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-015",
+    "category": "datetime",
+    "input": "03/04",
+    "escaped": "03/04",
+    "why": "Thiếu năm. Nhiều thư viện tự điền năm hiện tại, hoặc năm 2001.",
+    "why_en": "No year. Libraries may fill in the current year, or 2001.",
+    "level": "choice",
+    "options": [
+      "Hỏi năm.",
+      "Lấy lần gần nhất sắp tới với lịch hẹn, và hiện lại đầy đủ."
+    ],
+    "options_en": [
+      "Ask for the year.",
+      "For appointments take the next occurrence and show it in full."
+    ],
+    "sources": []
+  },
+  {
+    "id": "datetime-016",
+    "category": "datetime",
+    "input": "1950",
+    "escaped": "1950",
+    "why": "Giấy tờ của một số người lớn tuổi có thể chỉ ghi năm sinh. Form bắt buộc đủ ngày tháng khiến họ phải khai 01/01.",
+    "why_en": "Papers of some older people may show only a birth year. A form that requires a full date makes them enter 1 January.",
+    "level": "choice",
+    "options": [
+      "Cho nhập riêng năm sinh và lưu là chưa rõ ngày tháng.",
+      "Tạm lưu 01/01 kèm cờ báo là không chính xác."
+    ],
+    "options_en": [
+      "Allow a year alone and store day and month as unknown.",
+      "Store 1 January with a flag saying it is not exact."
+    ],
+    "sources": []
+  },
+  {
+    "id": "datetime-017",
+    "category": "datetime",
+    "input": "14h30",
+    "escaped": "14h30",
+    "why": "Tiếng Việt hay viết giờ bằng chữ h thay dấu hai chấm. Bộ đọc giờ chỉ nhận 14:30 sẽ từ chối.",
+    "why_en": "Vietnamese often writes h instead of a colon. Time parsers that only accept 14:30 reject it.",
+    "level": "choice",
+    "options": [
+      "Nhận cả 14h30, 14h và 14:30.",
+      "Dùng ô chọn giờ, không cho gõ tự do."
+    ],
+    "options_en": [
+      "Accept 14h30, 14h and 14:30.",
+      "Use a time picker instead of free text."
+    ],
+    "sources": []
+  },
+  {
+    "id": "datetime-018",
+    "category": "datetime",
+    "input": "Thứ 2",
+    "escaped": "Th\\u1EE9 2",
+    "why": "CLDR viết tắt Monday là \"Thứ 2\", còn getDay() của JavaScript cho Monday là 1. Lấy số trong tên thứ làm chỉ số sẽ lệch một ngày.",
+    "why_en": "CLDR abbreviates Monday as \"Thứ 2\" (day 2), while JavaScript's getDay() returns 1 for Monday. Using the number in the name as an index is off by one.",
+    "level": "choice",
+    "options": [
+      "Tra tên thứ bằng bảng, không tính từ con số.",
+      "Hiển thị bằng Intl.DateTimeFormat với locale vi."
+    ],
+    "options_en": [
+      "Map weekday names with a table, not arithmetic.",
+      "Display with Intl.DateTimeFormat and locale vi."
+    ],
+    "sources": [
+      {
+        "title": "Unicode CLDR: Vietnamese locale data (vi.xml)",
+        "url": "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
+      }
+    ]
+  },
+  {
+    "id": "datetime-019",
+    "category": "datetime",
+    "input": "Asia/Saigon",
+    "escaped": "Asia/Saigon",
+    "why": "Tên cũ của Asia/Ho_Chi_Minh. Một số máy trả về tên này, nên so chuỗi múi giờ sẽ báo khác nhau.",
+    "why_en": "The old name of Asia/Ho_Chi_Minh. Some systems still return it, so comparing zone names as strings reports a difference.",
+    "level": "choice",
+    "options": [
+      "Đổi về một tên trước khi lưu và so sánh.",
+      "So độ lệch giờ tại thời điểm cần dùng, không so tên."
+    ],
+    "options_en": [
+      "Map both to one name before storing or comparing.",
+      "Compare the offset at the moment in question, not the name."
+    ],
+    "sources": [
+      {
+        "title": "IANA Time Zone Database: backward",
+        "url": "https://raw.githubusercontent.com/eggert/tz/main/backward"
       }
     ]
   }

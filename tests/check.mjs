@@ -134,7 +134,9 @@ function recompute(text, check) {
       JSON.stringify(Buffer.from(text, 'utf8').toString('utf8')))));
     case 'parse_money': return parseMoney(text);
     case 'parse_date': {
-      const match = text.match(/^([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})$/);
+      const plain = text.normalize('NFC')
+        .replace(/^ngày ([0-9]{1,2}) tháng ([0-9]{1,2}) năm ([0-9]{4})$/, '$1/$2/$3');
+      const match = plain.match(/^([0-9]{1,2})([/.-])([0-9]{1,2})\2([0-9]{4})$/);
       if (!match) return null;
       const date = utcDate(Number(match[4]), Number(match[3]), Number(match[1]));
       return date ? date.toISOString().slice(0, 10) : null;
@@ -149,6 +151,10 @@ function recompute(text, check) {
       else if (phone.startsWith('0')) phone = phone.slice(1);
       else return null;
       return /^(?:[35789][0-9]{8}|2[0-9]{9})$/.test(phone) ? '+84' + phone : null;
+    }
+    case 'parse_plate': {
+      const match = text.toUpperCase().replace(/[ .-]/g, '').match(/^(\d{2})([A-HK-NPSTUVXYZ]{1,2})(\d{5})$/);
+      return match ? { local: match[1], series: match[2], number: match[3] } : null;
     }
     case 'parse_citizen_id': {
       if (!/^[0-9]{12}$/.test(text)) return null;
@@ -233,9 +239,10 @@ function main() {
       }
       const units = [...item.escaped.matchAll(/\\u([0-9a-f]{4})/gi)];
       if (units.some(unit => /\p{M}/u.test(String.fromCharCode(parseInt(unit[1], 16))))) {
-        decomposed++;
+        // Some letters (ơ + breve) keep a combining mark even in NFC.
+        if (item.input !== item.input.normalize('NFC')) decomposed++;
         const bytes = Buffer.from(item.input, 'utf8');
-        if (item.input === item.input.normalize('NFC') || !raw.includes(bytes) || !txt.includes(bytes)) {
+        if (!raw.includes(bytes) || !txt.includes(bytes)) {
           fail('decomposed UTF-8 did not survive');
         }
       }
@@ -243,7 +250,9 @@ function main() {
       fail(error.message);
     }
   }
-  if (!decomposed) failures.push('NFD: no decomposed cases found');
+  if (!decomposed || cases.find(item => item.id === 'unicode-001')?.input !== 'Ho\u0300a') {
+    failures.push('NFD: decomposed cases are missing');
+  }
   if (!txt.equals(Buffer.from(cases.map(item => item.input + '\n').join(''), 'utf8'))) {
     failures.push('txt: lines differ from inputs in order');
   }

@@ -64,6 +64,9 @@ def generate(root=ROOT):
             for key in ("why", "why_en", "level", "check", "options", "options_en"):
                 if key in raw:
                     case[key] = raw[key]
+            # TOML has no null: `reject = true` means the input must be refused.
+            if case.get("check", {}).get("reject") is True:
+                case["check"] = {k: v for k, v in case["check"].items() if k != "reject"} | {"expected": None}
             case["sources"] = []
             for key in raw.get("sources", []):
                 if key not in sources:

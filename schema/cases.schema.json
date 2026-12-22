@@ -471,6 +471,45 @@
               "expected"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "parse_plate"
+              },
+              "expected": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "local": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "series": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "number": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "local",
+                  "series",
+                  "number"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "op",
+              "expected"
+            ],
+            "additionalProperties": false
           }
         ]
       },

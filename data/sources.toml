@@ -19,3 +19,203 @@ url = "https://github.com/unicode-org/cldr/blob/main/common/main/vi.xml"
 [tzdb]
 title = "IANA Time Zone Database: asia"
 url = "https://data.iana.org/time-zones/tzdb/asia"
+
+[civil-code-26]
+title = "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26"
+url = "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+
+[daklak-clans]
+title = "Trung tâm Văn hóa tỉnh Đắk Lắk: Đôi điều về họ của người Tây Nguyên"
+url = "http://ttvhdl.vhttdl.daklak.gov.vn/doi-dieu-ve-hocua-nguoi-tay-nguyen-3050.html"
+
+[daklak-records]
+title = "Phổ biến giáo dục pháp luật tỉnh Đắk Lắk: cải chính hộ tịch với các ký tự trong họ tên người đồng bào"
+url = "https://pbgdpl.daklak.gov.vn/cai-chinh-hay-khong-cai-chinh-ho-tich-doi-voi-cac-ky-tu-trong-ho-ten-nguoi-dong-bao-307.html"
+
+[cand-coho]
+title = "Báo Công an Nhân dân: Chuyện Ka và K'"
+url = "https://cand.vn/doi-song-van-hoa/Chuyen-Ka-va-Ko-i400781/"
+
+[wiki-ethnic-names]
+title = "Wikipedia: Tên người dân tộc thiểu số tại Việt Nam"
+url = "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_d%C3%A2n_t%E1%BB%99c_thi%E1%BB%83u_s%E1%BB%91_t%E1%BA%A1i_Vi%E1%BB%87t_Nam"
+
+[ede-alphabet]
+title = "Từ điển Ê Đê: bảng chữ cái"
+url = "https://ededic.thaiphong.net/bai-hoc/bai-02.php"
+
+[gialai-registry]
+title = "Tạp chí Dân chủ và Pháp luật: đăng ký khai sinh cho đồng bào dân tộc thiểu số tại Gia Lai"
+url = "https://danchuphapluat.vn/kho-khan-vuong-mac-trong-viec-dang-ky-khai-sinh-cho-dong-bao-dan-toc-thieu-so-tren-dia-ban-tinh-gia-lai-2202.html"
+
+[nguyen-khoi]
+title = "Nguyễn Khôi: Họ và tên của 54 dân tộc Việt Nam"
+url = "http://chimviet.free.fr/dantochoc/nguyenkhoi/ngkhoin066_TenHoCacDanToc2.htm"
+
+[hmong-names]
+title = "Thế giới Di sản: Tục đặt tên và đặt lại tên đệm của người Mông"
+url = "https://thegioidisan.vn/vi/tuc-dat-ten-va-dat-lai-ten-dem-cua-nguoi-mong.html"
+
+[danang-cotu]
+title = "Báo Đà Nẵng: Gốc gác dòng họ Cơ Tu"
+url = "https://baodanang.vn/goc-gac-dong-ho-co-tu-3029121.html"
+
+[wiki-viet-names]
+title = "Wikipedia: Tên người Việt Nam"
+url = "https://vi.wikipedia.org/wiki/T%C3%AAn_ng%C6%B0%E1%BB%9Di_Vi%E1%BB%87t_Nam"
+
+[wiki-vietnamese-name-en]
+title = "Wikipedia: Vietnamese name"
+url = "https://en.wikipedia.org/wiki/Vietnamese_name"
+
+[plo-length]
+title = "Báo Pháp luật TP.HCM: Không cấm việc đặt tên quá dài"
+url = "https://plo.vn/khong-cam-viec-dat-ten-qua-dai-post342703.html"
+
+[owasp-sqli]
+title = "OWASP: SQL Injection Prevention Cheat Sheet"
+url = "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+[address-guide]
+title = "Báo Điện tử Chính phủ: Cẩm nang về đơn vị hành chính sau sắp xếp và chính quyền địa phương hai cấp"
+url = "https://baochinhphu.vn/cam-nang-huu-ich-ve-don-vi-hanh-chinh-sau-sap-xep-va-van-hanh-chinh-quyen-dia-phuong-hai-cap-102260127094905678.htm"
+
+[na-190]
+title = "Nghị quyết 190/2025/QH15 (giấy tờ đã cấp trước khi sắp xếp bộ máy)"
+url = "https://luatvietnam.vn/co-cau-to-chuc/nghi-quyet-190-2025-qh15-cua-quoc-hoi-quy-dinh-ve-xu-ly-mot-so-van-de-lien-quan-den-sap-xep-to-chuc-bo-may-nha-nuoc-389938-d1.html"
+
+[na-202]
+title = "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh"
+url = "https://luatvietnam.vn/hanh-chinh/nghi-quyet-202-2025-qh15-cua-quoc-hoi-ve-viec-sap-xep-don-vi-hanh-chinh-cap-tinh-402728-d1.html"
+
+[ubtvqh-1685]
+title = "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)"
+url = "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1685-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tp-ho-chi-minh-403012-d1.html"
+
+[ubtvqh-1671]
+title = "Nghị quyết 1671/NQ-UBTVQH15 (tỉnh Lâm Đồng)"
+url = "https://baolamdong.vn/toan-van-nghi-quyet-so-1671-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-tinh-lam-dong-nam-2025-255777.html"
+
+[ubtvqh-1660]
+title = "Nghị quyết 1660/NQ-UBTVQH15 (tỉnh Đắk Lắk)"
+url = "https://luatvietnam.vn/hanh-chinh/nghi-quyet-1660-nq-ubtvqh15-2025-sap-xep-don-vi-hanh-chinh-cap-xa-tinh-dak-lak-403018-d1.html"
+
+[ubtvqh-1664]
+title = "Nghị quyết 1664/NQ-UBTVQH15 (tỉnh Gia Lai)"
+url = "https://hoatieu.vn/phap-luat/nghi-quyet-1664-nq-ubtvqh15-2025-233513"
+
+[qd-19-2025]
+title = "Quyết định 19/2025/QĐ-TTg: danh mục và mã số đơn vị hành chính"
+url = "https://xaydungchinhsach.chinhphu.vn/bang-danh-muc-va-ma-so-cua-34-tinh-thanh-moi-cac-don-vi-hanh-chinh-cap-xa-moi-11925070418263625.htm"
+
+[gso-1123]
+title = "Cục Thống kê, Công văn 1123/CTL-CSCL (2026): mã số và tên đơn vị hành chính mới"
+url = "https://luatvietnam.vn/hanh-chinh/cong-van-1123-ctl-cscl-2026-cua-cuc-thong-ke-thong-bao-ma-so-va-ten-don-vi-hanh-chinh-moi-434442-d6.html"
+
+[housing-08]
+title = "Thông tư 08/2024/TT-BXD về đánh số và gắn biển số nhà"
+url = "https://phapluat.gov.vn/legal-documents/169705"
+
+[ms-dates]
+title = "Microsoft Support: Stop automatically changing numbers to dates"
+url = "https://support.microsoft.com/en-us/excel/stop-automatically-changing-numbers-to-dates"
+
+[ms-numbers]
+title = "Microsoft Support: Format numbers as text"
+url = "https://support.microsoft.com/en-us/excel/format-numbers-as-text"
+
+[id-law]
+title = "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46"
+url = "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
+
+[id-structure]
+title = "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)"
+url = "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
+
+[id-codes]
+title = "Mã tỉnh trong 3 số đầu căn cước"
+url = "https://diachiviet.com/3-so-dau-can-cuoc-ma-tinh-sau-sap-nhap/"
+
+[tax-id]
+title = "Báo Điện tử Chính phủ: số định danh cá nhân thay cho mã số thuế từ 1/7/2025"
+url = "https://xaydungchinhsach.chinhphu.vn/so-dinh-danh-ca-nhan-thay-cho-ma-so-thue-tu-01-7-2025-luu-y-voi-nguoi-nop-thue-11925053109240203.htm"
+
+[libphonenumber]
+title = "Google libphonenumber: PhoneNumberMetadata.xml (VN)"
+url = "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
+
+[phone-2018]
+title = "VietNamNet: bảng đổi số di động 11 số thành 10 số"
+url = "https://vietnamnet.vn/bang-tong-hop-doi-11-so-thanh-10-so-cac-nha-mang-i375066.html"
+
+[numbering-plan]
+title = "Quy hoạch kho số viễn thông, văn bản hợp nhất 04/VBHN-BTTTT (2022)"
+url = "https://caselaw.vn/van-ban-phap-luat/401953-van-ban-hop-nhat-so-04-vbhn-btttt-ngay-31-03-2022-cua-bo-truong-bo-thong-tin-va-truyen-thong-hop-nhat-thong-tu-ve-quy-hoach-kho-so-vien-thong"
+
+[plate-rule]
+title = "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe"
+url = "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+
+[plate-codes]
+title = "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố"
+url = "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+
+[wiki-plates]
+title = "Wikipedia: Vehicle registration plates of Vietnam"
+url = "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+
+[accounting-11]
+title = "Luật Kế toán 2015 (88/2015/QH13), Điều 11"
+url = "https://luatvietnam.vn/ke-toan/luat-ke-toan-2015-101336-d1.html"
+
+[sbv-law-16]
+title = "Luật Ngân hàng Nhà nước Việt Nam 2010 (46/2010/QH12), Điều 16"
+url = "https://vi.wikisource.org/wiki/Lu%E1%BA%ADt_Ng%C3%A2n_h%C3%A0ng_Nh%C3%A0_n%C6%B0%E1%BB%9Bc_Vi%E1%BB%87t_Nam_2010"
+
+[iso-4217]
+title = "ISO 4217 currency list (SIX)"
+url = "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+
+[currency-slang]
+title = "Hoàng Hà Mobile: 1 củ là bao nhiêu tiền"
+url = "https://hoanghamobile.com/tin-tuc/1-cu-la-bao-nhieu-tien/"
+
+[k-thousand]
+title = "HoaTieu: 1k là gì"
+url = "https://hoatieu.vn/tai-lieu/1k-la-gi-tai-sao-1k-bang-1-000-203518"
+
+[decree-30]
+title = "Nghị định 30/2020/NĐ-CP về công tác văn thư"
+url = "https://m.ctu.edu.vn/images/upload/vbdh/vbctu/Nghi_dinh_30_cua_Thu_tuong_Chinh_phu.pdf"
+
+[rfc3339]
+title = "RFC 3339: Date and Time on the Internet"
+url = "https://www.rfc-editor.org/rfc/rfc3339.txt"
+
+[tzdb-backward]
+title = "IANA Time Zone Database: backward"
+url = "https://raw.githubusercontent.com/eggert/tz/main/backward"
+
+[uax29]
+title = "Unicode Standard Annex #29: Unicode Text Segmentation"
+url = "https://www.unicode.org/reports/tr29/"
+
+[uca]
+title = "Unicode Technical Standard #10: Unicode Collation Algorithm"
+url = "https://www.unicode.org/reports/tr10/"
+
+[unicode-ch7]
+title = "The Unicode Standard, chapter 7 (Vietnamese)"
+url = "https://www.unicode.org/versions/latest/core-spec/chapter-7"
+
+[rfc3629]
+title = "RFC 3629: UTF-8"
+url = "https://www.rfc-editor.org/rfc/rfc3629.txt"
+
+[moet-1989]
+title = "Quyết định 1989/QĐ-BGDĐT (2018): chính tả trong sách giáo khoa"
+url = "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh-ta-chuong-trinh-sach-giao-khoa-giao-duc-pho-thong-214530"
+
+[wiki-viet-computers]
+title = "Wikipedia: Vietnamese language and computers"
+url = "https://en.wikipedia.org/wiki/Vietnamese_language_and_computers"
