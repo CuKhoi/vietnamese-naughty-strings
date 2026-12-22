@@ -1,0 +1,12 @@
+{
+  "name": "vietnamese-naughty-strings",
+  "owner": { "name": "Võ Cự Khôi" },
+  "description": "Vietnamese test strings and a skill that checks your project with them.",
+  "plugins": [
+    {
+      "name": "vietnamese-naughty-strings",
+      "source": "./",
+      "description": "Test a project with Vietnamese names, addresses, money and dates that often break software."
+    }
+  ]
+}
