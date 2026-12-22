@@ -129,12 +129,8 @@ title = "Luật Căn cước 2023 (26/2023/QH15), Điều 12 và Điều 46"
 url = "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
 
 [id-structure]
-title = "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)"
-url = "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
-
-[id-codes]
-title = "Mã tỉnh trong 3 số đầu căn cước"
-url = "https://diachiviet.com/3-so-dau-can-cuoc-ma-tinh-sau-sap-nhap/"
+title = "Cổng TTĐT Chính phủ: ý nghĩa 12 số căn cước và bảng mã (theo Nghị định 137/2015 và Thông tư 07/2016)"
+url = "https://xaydungchinhsach.chinhphu.vn/cach-nho-12-so-can-cuoc-cong-dan-gan-chip-cuc-de-119220914161814354.htm"
 
 [tax-id]
 title = "Báo Điện tử Chính phủ: số định danh cá nhân thay cho mã số thuế từ 1/7/2025"
@@ -153,12 +149,12 @@ title = "Quy hoạch kho số viễn thông, văn bản hợp nhất 04/VBHN-BTT
 url = "https://caselaw.vn/van-ban-phap-luat/401953-van-ban-hop-nhat-so-04-vbhn-btttt-ngay-31-03-2022-cua-bo-truong-bo-thong-tin-va-truyen-thong-hop-nhat-thong-tu-ve-quy-hoach-kho-so-vien-thong"
 
 [plate-rule]
-title = "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe"
-url = "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+title = "Tạp chí Luật sư Việt Nam: sê-ri biển số theo khoản 5 Điều 37 Thông tư 79/2024/TT-BCA"
+url = "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
 
 [plate-codes]
-title = "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố"
-url = "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+title = "LuatVietnam: ký hiệu biển số 34 tỉnh, thành phố theo Thông tư 51/2025/TT-BCA"
+url = "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-bien-so-xe-cua-34-tinh-thanh-tu-01-7-2025-186-102811-article.html"
 
 [wiki-plates]
 title = "Wikipedia: Vehicle registration plates of Vietnam"
@@ -219,3 +215,15 @@ url = "https://hoatieu.vn/phap-luat/quyet-dinh-1989-qd-bgddt-2018-quy-dinh-chinh
 [wiki-viet-computers]
 title = "Wikipedia: Vietnamese language and computers"
 url = "https://en.wikipedia.org/wiki/Vietnamese_language_and_computers"
+
+[plate-old]
+title = "HoaTieu: biển xe máy một chữ một số và khoản 6 Điều 39 Thông tư 79/2024/TT-BCA"
+url = "https://hoatieu.vn/phap-luat/bien-so-xe-may-1-chu-1-so-chi-con-su-dung-duoc-den-31-12-2025-227474"
+
+[ks-names]
+title = "Kiểm sát Online: quy định của pháp luật về xác định họ, tên cho cá nhân"
+url = "https://kiemsat.vn/quy-dinh-cua-phap-luat-ve-xac-dinh-ho-ten-cho-ca-nhan-47963.html"
+
+[lunar-calendar]
+title = "Báo Nhân Dân: vì sao ngày âm lịch khác nhau trên một số loại lịch"
+url = "https://nhandan.vn/chung-quanh-thong-tin-ve-ngay-am-lich-khac-nhau-tren-mot-so-loai-lich-post489744.html"

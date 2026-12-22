@@ -130,7 +130,7 @@ why_en = "In the cited description of Xơ Đăng names, A marks a male name and 
 level = "choice"
 options = ["Dùng một ô họ và tên.", "Giữ hai ô nhưng cho phép bỏ trống ô họ."]
 options_en = ["Use a single full-name field.", "Keep two fields but allow an empty surname."]
-sources = ["nguyen-khoi"]
+sources = ["nguyen-khoi", "ks-names"]
 
 [[case]]
 id = "name-015"
@@ -291,3 +291,12 @@ why_en = "The regex range À-ỹ also contains the signs × (U+00D7) and ÷ (U+0
 level = "fact"
 check = { op = "valid_name", expected = false }
 sources = ["unicodedata", "civil-code-26"]
+
+[[case]]
+id = "name-032"
+input = "   "
+why = "Chỉ gồm dấu cách. Ô bắt buộc chỉ kiểm tra chuỗi khác rỗng, hoặc biểu thức có \\s, sẽ lưu một cái tên trống."
+why_en = "Only spaces. A required field that merely checks for a non-empty string, or a pattern containing \\s, saves a blank name."
+level = "fact"
+check = { op = "valid_name", expected = false }
+sources = ["civil-code-26"]

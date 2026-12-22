@@ -225,3 +225,13 @@ level = "choice"
 options = ["Nhận khi nhập, lưu và hiển thị là VND hoặc đ.", "Từ chối ở API, chỉ nhận mã ISO."]
 options_en = ["Accept it as input; store and show VND or đ.", "Reject it in APIs and accept only the ISO code."]
 sources = ["sbv-law-16", "iso-4217"]
+
+[[case]]
+id = "money-025"
+input = "hai mươi mốt triệu năm trăm nghìn đồng"
+why = "Số tiền bằng chữ trên hợp đồng, phiếu thu. \"Mốt\" là 1, \"lăm\" là 5, \"tư\" là 4 khi đứng sau hàng chục, nên bảng đổi từng chữ số sẽ thiếu."
+why_en = "An amount in words, as on contracts and receipts. After the tens, 1 becomes \"mốt\", 5 \"lăm\" and 4 often \"tư\", so a digit-by-digit table is incomplete."
+level = "choice"
+options = ["Chỉ sinh phần bằng chữ từ số, không đọc ngược.", "Đọc và so với phần bằng số, lệch thì báo."]
+options_en = ["Only generate words from the number, never parse them.", "Parse and compare with the figure, and flag a mismatch."]
+sources = []

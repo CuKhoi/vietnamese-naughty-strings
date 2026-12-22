@@ -1,11 +1,11 @@
 # Phần mềm của bạn có chấp nhận tên H'Hen Niê không?
 
-![Ảnh bìa: cùng nhập tên H'Hen Niê, bản có lỗi báo "Họ tên không hợp lệ" và đúng 30 trên 94 mẫu; bản đã sửa lưu được và đúng 94 trên 94 mẫu](demo/images/bia.png)
+![Ảnh bìa: cùng nhập tên H'Hen Niê, bản có lỗi báo "Họ tên không hợp lệ" và đúng 30 trên 97 mẫu; bản đã sửa lưu được và đúng 97 trên 97 mẫu](demo/images/bia.png)
 
 [![Kiểm tra](https://github.com/CuKhoi/vietnamese-naughty-strings/actions/workflows/check.yml/badge.svg)](https://github.com/CuKhoi/vietnamese-naughty-strings/actions/workflows/check.yml)
 [![Giấy phép MIT](https://img.shields.io/badge/gi%E1%BA%A5y%20ph%C3%A9p-MIT-35267f)](LICENSE)
 
-**157 mẫu tiếng Việt hay làm phần mềm chạy sai**, dành cho lập trình viên và người kiểm thử. Mỗi mẫu nói rõ vì sao dễ lỗi. Mẫu nào có đáp án thì kèm kết quả đúng và nguồn để bạn tự tra lại.
+**170 mẫu tiếng Việt hay làm phần mềm chạy sai**, dành cho lập trình viên và người kiểm thử. Mỗi mẫu nói rõ vì sao dễ lỗi. Mẫu nào có đáp án thì kèm kết quả đúng và nguồn để bạn tự tra lại.
 
 [Dùng trong 2 phút](#dùng-trong-2-phút) | [Lỗi thường gặp](#năm-lỗi-thường-gặp) | [Có những mẫu gì](#có-những-mẫu-gì) | [Dùng với Claude Code](#để-claude-code-kiểm-tra-giúp) | [Lưu ý an toàn](#lưu-ý-an-toàn) | [English](README.en.md)
 
@@ -61,15 +61,15 @@ Repo có sẵn hai bản của cùng một form đăng ký. Toàn bộ dữ li�
 
 | Nhóm | Bản có lỗi | Bản đã sửa |
 |---|---:|---:|
-| Tên người | 11/18 | 18/18 |
+| Tên người | 11/19 | 19/19 |
 | Dấu tiếng Việt | 10/28 | 28/28 |
-| Địa chỉ | 2/10 | 10/10 |
-| Điện thoại, căn cước | 4/10 | 10/10 |
+| Địa chỉ | 2/11 | 11/11 |
+| Điện thoại, căn cước | 4/11 | 11/11 |
 | Tiền | 0/14 | 14/14 |
 | Ngày giờ | 3/14 | 14/14 |
-| **Tổng** | **30/94** | **94/94** |
+| **Tổng** | **30/97** | **97/97** |
 
-63 mẫu còn lại không tính điểm, vì form không có chỗ để thử hoặc vì mẫu không có một đáp án chung. Bản đã sửa được viết để minh họa, nên 94/94 không có nghĩa là nó đúng với mọi dữ liệu ngoài đời.
+73 mẫu còn lại không tính điểm, vì form không có chỗ để thử hoặc vì mẫu không có một đáp án chung. Bản đã sửa được viết để minh họa, nên 97/97 không có nghĩa là nó đúng với mọi dữ liệu ngoài đời.
 
 Muốn tự xem thì mở [`demo/before.html`](demo/before.html) và [`demo/after.html`](demo/after.html) trên máy. Lệnh `npm run demo` chấm điểm lại và chụp lại các ảnh trên; lệnh này cần Playwright như ở phần trước.
 
@@ -77,17 +77,17 @@ Muốn tự xem thì mở [`demo/before.html`](demo/before.html) và [`demo/afte
 
 | Nhóm | Số mẫu | Ví dụ |
 |---|---:|---|
-| Tên người (`name`) | 31 | tên người dân tộc thiểu số, hai loại dấu nháy ' và ’, tên rất ngắn, rất dài |
-| Dấu tiếng Việt (`unicode`) | 40 | NFC và NFD, Đ/đ, hoà và hòa, viết hoa, sắp xếp, bỏ dấu, đếm chữ, cắt chuỗi |
-| Địa chỉ (`address`) | 21 | địa chỉ hai cấp từ 1/7/2025, địa chỉ ba cấp cũ, số nhà có dấu / |
-| Giấy tờ (`identity`) | 21 | số điện thoại, căn cước, biển số xe |
-| Tiền (`money`) | 24 | 1.500.000, 1,5 triệu, 1tr5, ₫, đ và VND |
-| Ngày giờ (`datetime`) | 20 | ngày/tháng/năm, 03/04 dễ nhầm, múi giờ +7 |
+| Tên người (`name`) | 32 | tên người dân tộc thiểu số, hai loại dấu nháy ' và ’, tên rất ngắn, rất dài, tên trống |
+| Dấu tiếng Việt (`unicode`) | 44 | NFC và NFD, Đ/đ, hoà và hòa, viết hoa, sắp xếp, bỏ dấu, đếm chữ, cắt chuỗi, tên tệp từ máy Mac, bảng mã cũ TCVN3 và VNI |
+| Địa chỉ (`address`) | 25 | địa chỉ hai cấp từ 1/7/2025, địa chỉ ba cấp cũ, số nhà có dấu /, viết tắt Q1 và TP.HCM |
+| Giấy tờ (`identity`) | 22 | số điện thoại, căn cước, biển số xe |
+| Tiền (`money`) | 25 | 1.500.000, 1,5 triệu, 1tr5, ₫, đ và VND, số tiền bằng chữ |
+| Ngày giờ (`datetime`) | 22 | ngày/tháng/năm, 03/04 dễ nhầm, múi giờ +7, ngày âm lịch |
 
 Mỗi mẫu thuộc một trong hai mức, đừng tính chung:
 
-- **`fact`, 106 mẫu: có đáp án.** Có luật, chuẩn hoặc tài liệu xác nhận. Làm khác là lỗi.
-- **`choice`, 51 mẫu: tùy sản phẩm.** Chẳng hạn ô nhập có nên hiểu `1tr5` không. Mẫu chỉ liệt kê các cách xử lý hợp lý để bạn chọn.
+- **`fact`, 111 mẫu: có đáp án.** Có luật, chuẩn hoặc tài liệu xác nhận. Làm khác là lỗi.
+- **`choice`, 59 mẫu: tùy sản phẩm.** Chẳng hạn ô nhập có nên hiểu `1tr5` không. Mẫu chỉ liệt kê các cách xử lý hợp lý để bạn chọn.
 
 <details>
 <summary>Xem một mẫu đầy đủ trong tệp JSON</summary>
@@ -144,6 +144,7 @@ Claude tìm chỗ xử lý tên, địa chỉ, tiền và ngày, chạy thử tr
 - Chỉ thử trên máy của bạn hoặc môi trường staging.
 - Số căn cước là số giả. Biển số có thể trùng với xe thật.
 - Tên người dân tộc thiểu số được ghép từ họ và từ chỉ giới tính có trong nguồn với tên gọi thường gặp, không nhằm chỉ ai. H'Hen Niê chỉ là ví dụ về dấu nháy, không kèm thông tin cá nhân nào.
+- Cách đọc giới tính và năm sinh từ số căn cước dựa trên Nghị định 137/2015. Chúng tôi chưa tìm được văn bản mới hơn công bố lại bảng mã này.
 - Địa giới và quy định có thể thay đổi. Dữ liệu được tra vào tháng 12/2026.
 
 ## Góp thêm mẫu

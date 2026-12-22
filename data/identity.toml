@@ -28,7 +28,7 @@ why = "Chữ số thứ tư là 0: nam, sinh thế kỷ 20. Code chỉ biết s�
 why_en = "The fourth digit is 0: male, born in the 1900s. Code that only knows 2 and 3 for people born since 2000, or guesses the century from two digits, gets it wrong. This number is made up."
 level = "fact"
 check = { op = "parse_citizen_id", expected = { province = "079", gender = "male", birth_year = 1999 } }
-sources = ["id-law", "id-structure", "id-codes"]
+sources = ["id-law", "id-structure"]
 
 [[case]]
 id = "identity-004"
@@ -192,9 +192,18 @@ sources = ["plate-codes"]
 [[case]]
 id = "identity-021"
 input = "29-H1 123.45"
-why = "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Xe đang chạy có thể vẫn mang biển này."
-why_en = "An older motorbike plate whose series is a letter and a digit. Vehicles on the road may still carry it."
+why = "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Theo Thông tư 79/2024, sê-ri không còn trong quy định chỉ được dùng đến hết 31/12/2025, nhưng hồ sơ gửi xe, bảo hiểm và phạt nguội cũ vẫn ghi biển này."
+why_en = "An older motorbike plate whose series is a letter and a digit. Under Circular 79/2024, series no longer in the rules could be used only until 31 December 2025, but old parking, insurance and fine records still carry it."
 level = "choice"
-options = ["Nhận cả dạng cũ lẫn dạng mới.", "Nhận dạng cũ nhưng đưa cho người kiểm tra."]
-options_en = ["Accept both old and new forms.", "Accept the old form but send it for review."]
-sources = ["wiki-plates"]
+options = ["Đọc được trong hồ sơ cũ, không nhận khi đăng ký mới.", "Nhận nhưng đưa cho người kiểm tra."]
+options_en = ["Read it in old records but do not accept it for new entries.", "Accept it but send it for review."]
+sources = ["plate-old", "wiki-plates"]
+
+[[case]]
+id = "identity-022"
+input = "84912345678"
+why = "Có mã nước nhưng thiếu dấu cộng, hay gặp trong tệp xuất từ hệ thống nhắn tin. Thêm +84 vào trước sẽ ra +8484912345678. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới."
+why_en = "Has the country code but no plus sign, common in exports from messaging systems. Prefixing +84 gives +8484912345678. The number may belong to a real person: never call or text it."
+level = "fact"
+check = { op = "phone_e164", expected = "+84912345678" }
+sources = ["libphonenumber"]

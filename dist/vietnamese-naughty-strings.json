@@ -335,6 +335,10 @@
       {
         "title": "Nguyễn Khôi: Họ và tên của 54 dân tộc Việt Nam",
         "url": "http://chimviet.free.fr/dantochoc/nguyenkhoi/ngkhoin066_TenHoCacDanToc2.htm"
+      },
+      {
+        "title": "Kiểm sát Online: quy định của pháp luật về xác định họ, tên cho cá nhân",
+        "url": "https://kiemsat.vn/quy-dinh-cua-phap-luat-ve-xac-dinh-ho-ten-cho-ca-nhan-47963.html"
       }
     ]
   },
@@ -717,6 +721,25 @@
         "title": "Unicode Character Database: UnicodeData.txt",
         "url": "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt"
       },
+      {
+        "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
+        "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
+      }
+    ]
+  },
+  {
+    "id": "name-032",
+    "category": "name",
+    "input": "   ",
+    "escaped": "   ",
+    "why": "Chỉ gồm dấu cách. Ô bắt buộc chỉ kiểm tra chuỗi khác rỗng, hoặc biểu thức có \\s, sẽ lưu một cái tên trống.",
+    "why_en": "Only spaces. A required field that merely checks for a non-empty string, or a pattern containing \\s, saves a blank name.",
+    "level": "fact",
+    "check": {
+      "op": "valid_name",
+      "expected": false
+    },
+    "sources": [
       {
         "title": "Bộ luật Dân sự 2015 (91/2015/QH13), Điều 26",
         "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2016/01/91.signed.pdf"
@@ -1676,6 +1699,90 @@
     ]
   },
   {
+    "id": "unicode-041",
+    "category": "unicode",
+    "input": "Hợp đồng số 1.pdf",
+    "escaped": "Ho\\u031B\\u0323p \\u0111o\\u0302\\u0300ng so\\u0302\\u0301 1.pdf",
+    "why": "Tên tệp dạng NFD, hay gặp với tệp đến từ máy Mac. Tìm theo tên gõ ở dạng NFC không ra, dù nhìn giống hệt.",
+    "why_en": "A file name in NFD, often seen with files that come from a Mac. Searching with the name typed in NFC finds nothing, although it looks identical.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Hợp đồng số 1.pdf",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "unicode-042",
+    "category": "unicode",
+    "input": "Tieáng Vieät",
+    "escaped": "Tie\\u00E1ng Vie\\u00E4t",
+    "why": "\"Tiếng Việt\" gõ bằng bảng mã VNI cũ, chỉ đọc được khi có phông tương ứng. Các ký tự đều hợp lệ trong Unicode nên bước kiểm tra chữ cái vẫn cho qua.",
+    "why_en": "\"Tiếng Việt\" in the legacy VNI encoding, readable only with a matching font. Every character is valid Unicode, so a letters-only check lets it through.",
+    "level": "choice",
+    "options": [
+      "Nhận ra và chuyển sang Unicode khi nhập dữ liệu cũ, có người kiểm tra lại.",
+      "Từ chối và nói rõ cần chuyển mã trước."
+    ],
+    "options_en": [
+      "Detect and convert to Unicode when importing old data, with a human check.",
+      "Reject it and say it must be converted first."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Vietnamese language and computers",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_language_and_computers"
+      }
+    ]
+  },
+  {
+    "id": "unicode-043",
+    "category": "unicode",
+    "input": "Nguyá»…n VÄƒn An",
+    "escaped": "Nguy\\u00E1\\u00BB\\u2026n V\\u00C4\\u0192n An",
+    "why": "\"Nguyễn Văn An\" lưu bằng UTF-8 nhưng bị đọc theo Windows-1252, như khi mở tệp CSV sai bảng mã. Lưu lại lần nữa thì lỗi nằm luôn trong dữ liệu.",
+    "why_en": "\"Nguyễn Văn An\" stored as UTF-8 but read as Windows-1252, as when a CSV file is opened with the wrong encoding. Saving it again makes the damage permanent.",
+    "level": "choice",
+    "options": [
+      "Nhận ra dấu hiệu này khi nhập tệp và hỏi lại bảng mã.",
+      "Từ chối cả tệp, yêu cầu lưu lại bằng UTF-8."
+    ],
+    "options_en": [
+      "Detect the pattern on import and ask for the encoding.",
+      "Reject the file and ask for UTF-8."
+    ],
+    "sources": []
+  },
+  {
+    "id": "unicode-044",
+    "category": "unicode",
+    "input": "Nguyeenx Vawn An",
+    "escaped": "Nguyeenx Vawn An",
+    "why": "\"Nguyễn Văn An\" gõ kiểu Telex khi bộ gõ đang tắt. Chuỗi chỉ có chữ cái nên mọi bước kiểm tra đều cho qua.",
+    "why_en": "\"Nguyễn Văn An\" typed in Telex style with the input method switched off. It contains only letters, so every check lets it through.",
+    "level": "choice",
+    "options": [
+      "Gợi ý tên đã chuyển dấu và để người dùng xác nhận.",
+      "Lưu nguyên, hiện lại tên để người dùng tự kiểm tra."
+    ],
+    "options_en": [
+      "Suggest the converted name and let the user confirm.",
+      "Store as typed and show it back for the user to check."
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia: Vietnamese language and computers",
+        "url": "https://en.wikipedia.org/wiki/Vietnamese_language_and_computers"
+      }
+    ]
+  },
+  {
     "id": "address-001",
     "category": "address",
     "input": "12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh",
@@ -2185,6 +2292,90 @@
     "sources": []
   },
   {
+    "id": "address-022",
+    "category": "address",
+    "input": "Số 5, ngõ 12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh",
+    "escaped": "S\\u1ED1 5, ng\\u00F5 12 L\\u00EA L\\u1EE3i, Ph\\u01B0\\u1EDDng S\\u00E0i G\\u00F2n, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh",
+    "why": "Phần số nhà, đường cũng có dấu phẩy. Tách từ trái sang và coi phần thứ hai là phường sẽ lưu \"ngõ 12 Lê Lợi\" thành phường.",
+    "why_en": "The street part has a comma too. Splitting from the left and taking the second part as the ward stores \"ngõ 12 Lê Lợi\" as the ward.",
+    "level": "fact",
+    "check": {
+      "op": "split_address",
+      "levels": 2,
+      "expected": {
+        "detail": "Số 5, ngõ 12 Lê Lợi",
+        "commune": "Phường Sài Gòn",
+        "province": "Thành phố Hồ Chí Minh"
+      }
+    },
+    "sources": [
+      {
+        "title": "Báo Điện tử Chính phủ: Cẩm nang về đơn vị hành chính sau sắp xếp và chính quyền địa phương hai cấp",
+        "url": "https://baochinhphu.vn/cam-nang-huu-ich-ve-don-vi-hanh-chinh-sau-sap-xep-va-van-hanh-chinh-quyen-dia-phuong-hai-cap-102260127094905678.htm"
+      },
+      {
+        "title": "Nghị quyết 1685/NQ-UBTVQH15 (Thành phố Hồ Chí Minh)",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-1685-nq-ubtvqh15-sap-xep-cac-dvhc-cap-xa-cua-thanh-pho-ho-chi-minh-nam-2025-119250616211341304.htm"
+      }
+    ]
+  },
+  {
+    "id": "address-023",
+    "category": "address",
+    "input": "Quận 1",
+    "escaped": "Qua\\u0323\\u0302n 1",
+    "why": "Dạng NFD. Code dò chữ \"Quận\" gõ ở dạng NFC để nhận ra cấp huyện sẽ bỏ sót, rồi xếp quận vào ô phường.",
+    "why_en": "In NFD. Code that looks for \"Quận\" typed in NFC to spot the district level misses it, then files the district as a ward.",
+    "level": "fact",
+    "check": {
+      "op": "same_text",
+      "other": "Quận 1",
+      "expected": true
+    },
+    "sources": [
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "address-024",
+    "category": "address",
+    "input": "12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam",
+    "escaped": "12 L\\u00EA L\\u1EE3i, Ph\\u01B0\\u1EDDng S\\u00E0i G\\u00F2n, Th\\u00E0nh ph\\u1ED1 H\\u1ED3 Ch\\u00ED Minh, Vi\\u1EC7t Nam",
+    "why": "Địa chỉ chép từ bản đồ thường có tên nước ở cuối. Code lấy phần cuối làm tỉnh sẽ lưu tỉnh là \"Việt Nam\".",
+    "why_en": "Addresses copied from maps often end with the country. Code that takes the last part as the province stores \"Việt Nam\" as the province.",
+    "level": "choice",
+    "options": [
+      "Bỏ tên nước rồi mới tách.",
+      "Lưu tên nước vào ô riêng."
+    ],
+    "options_en": [
+      "Drop the country before splitting.",
+      "Store the country in its own field."
+    ],
+    "sources": []
+  },
+  {
+    "id": "address-025",
+    "category": "address",
+    "input": "12 Lê Lợi, P. Bến Nghé, Q1, TP.HCM",
+    "escaped": "12 L\\u00EA L\\u1EE3i, P. B\\u1EBFn Ngh\\u00E9, Q1, TP.HCM",
+    "why": "Địa chỉ cũ viết tắt: Q1, Q.1, Q. 1 và Quận 1 là một. Code chỉ nhận chữ \"Quận\" sẽ tách sai cấp.",
+    "why_en": "An old address with abbreviations: Q1, Q.1, Q. 1 and Quận 1 are the same. Code that only knows \"Quận\" splits the levels wrongly.",
+    "level": "choice",
+    "options": [
+      "Đổi chữ viết tắt về dạng đầy đủ trước khi tách.",
+      "Dùng danh sách chọn thay cho ô gõ tự do."
+    ],
+    "options_en": [
+      "Expand abbreviations before splitting.",
+      "Use a picker instead of free text."
+    ],
+    "sources": []
+  },
+  {
     "id": "identity-001",
     "category": "identity",
     "input": "001300000001",
@@ -2206,8 +2397,8 @@
         "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
       },
       {
-        "title": "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)",
-        "url": "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
+        "title": "Cổng TTĐT Chính phủ: ý nghĩa 12 số căn cước và bảng mã (theo Nghị định 137/2015 và Thông tư 07/2016)",
+        "url": "https://xaydungchinhsach.chinhphu.vn/cach-nho-12-so-can-cuoc-cong-dan-gan-chip-cuc-de-119220914161814354.htm"
       }
     ]
   },
@@ -2252,12 +2443,8 @@
         "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-can-cuoc-119240130064813615.htm"
       },
       {
-        "title": "LuatVietnam: cấu trúc số định danh cá nhân (theo Nghị định 137/2015/NĐ-CP)",
-        "url": "https://luatvietnam.vn/hanh-chinh/5-dieu-co-the-ban-chua-biet-ve-so-dinh-danh-ca-nhan-570-25370-article.html"
-      },
-      {
-        "title": "Mã tỉnh trong 3 số đầu căn cước",
-        "url": "https://diachiviet.com/3-so-dau-can-cuoc-ma-tinh-sau-sap-nhap/"
+        "title": "Cổng TTĐT Chính phủ: ý nghĩa 12 số căn cước và bảng mã (theo Nghị định 137/2015 và Thông tư 07/2016)",
+        "url": "https://xaydungchinhsach.chinhphu.vn/cach-nho-12-so-can-cuoc-cong-dan-gan-chip-cuc-de-119220914161814354.htm"
       }
     ]
   },
@@ -2529,12 +2716,12 @@
     },
     "sources": [
       {
-        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+        "title": "Tạp chí Luật sư Việt Nam: sê-ri biển số theo khoản 5 Điều 37 Thông tư 79/2024/TT-BCA",
+        "url": "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
       },
       {
-        "title": "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+        "title": "LuatVietnam: ký hiệu biển số 34 tỉnh, thành phố theo Thông tư 51/2025/TT-BCA",
+        "url": "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-bien-so-xe-cua-34-tinh-thanh-tu-01-7-2025-186-102811-article.html"
       },
       {
         "title": "Wikipedia: Vehicle registration plates of Vietnam",
@@ -2560,8 +2747,8 @@
     },
     "sources": [
       {
-        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+        "title": "Tạp chí Luật sư Việt Nam: sê-ri biển số theo khoản 5 Điều 37 Thông tư 79/2024/TT-BCA",
+        "url": "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
       },
       {
         "title": "Wikipedia: Vehicle registration plates of Vietnam",
@@ -2587,8 +2774,8 @@
     },
     "sources": [
       {
-        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+        "title": "Tạp chí Luật sư Việt Nam: sê-ri biển số theo khoản 5 Điều 37 Thông tư 79/2024/TT-BCA",
+        "url": "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
       }
     ]
   },
@@ -2606,8 +2793,8 @@
     },
     "sources": [
       {
-        "title": "Thông tư 79/2024/TT-BCA về đăng ký xe, biển số xe",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-79-2024-tt-bca-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung-377888-d1.html"
+        "title": "Tạp chí Luật sư Việt Nam: sê-ri biển số theo khoản 5 Điều 37 Thông tư 79/2024/TT-BCA",
+        "url": "https://lsvn.vn/nhan-dien-mau-sac-seri-ky-hieu-bien-so-xe-cua-co-quan-to-chuc-ca-nhan-tu-nam-2025-a151859.html"
       }
     ]
   },
@@ -2629,8 +2816,8 @@
     ],
     "sources": [
       {
-        "title": "Thông tư 51/2025/TT-BCA: ký hiệu biển số của 34 tỉnh, thành phố",
-        "url": "https://luatvietnam.vn/giao-thong/thong-tu-51-2025-tt-bca-sua-doi-quy-dinh-cap-thu-hoi-dang-ky-xe-va-bien-so-xe-404487-d1.html"
+        "title": "LuatVietnam: ký hiệu biển số 34 tỉnh, thành phố theo Thông tư 51/2025/TT-BCA",
+        "url": "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-bien-so-xe-cua-34-tinh-thanh-tu-01-7-2025-186-102811-article.html"
       }
     ]
   },
@@ -2639,21 +2826,44 @@
     "category": "identity",
     "input": "29-H1 123.45",
     "escaped": "29-H1 123.45",
-    "why": "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Xe đang chạy có thể vẫn mang biển này.",
-    "why_en": "An older motorbike plate whose series is a letter and a digit. Vehicles on the road may still carry it.",
+    "why": "Biển xe máy kiểu cũ: sê-ri gồm một chữ cái và một chữ số. Theo Thông tư 79/2024, sê-ri không còn trong quy định chỉ được dùng đến hết 31/12/2025, nhưng hồ sơ gửi xe, bảo hiểm và phạt nguội cũ vẫn ghi biển này.",
+    "why_en": "An older motorbike plate whose series is a letter and a digit. Under Circular 79/2024, series no longer in the rules could be used only until 31 December 2025, but old parking, insurance and fine records still carry it.",
     "level": "choice",
     "options": [
-      "Nhận cả dạng cũ lẫn dạng mới.",
-      "Nhận dạng cũ nhưng đưa cho người kiểm tra."
+      "Đọc được trong hồ sơ cũ, không nhận khi đăng ký mới.",
+      "Nhận nhưng đưa cho người kiểm tra."
     ],
     "options_en": [
-      "Accept both old and new forms.",
-      "Accept the old form but send it for review."
+      "Read it in old records but do not accept it for new entries.",
+      "Accept it but send it for review."
     ],
     "sources": [
       {
+        "title": "HoaTieu: biển xe máy một chữ một số và khoản 6 Điều 39 Thông tư 79/2024/TT-BCA",
+        "url": "https://hoatieu.vn/phap-luat/bien-so-xe-may-1-chu-1-so-chi-con-su-dung-duoc-den-31-12-2025-227474"
+      },
+      {
         "title": "Wikipedia: Vehicle registration plates of Vietnam",
         "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Vietnam"
+      }
+    ]
+  },
+  {
+    "id": "identity-022",
+    "category": "identity",
+    "input": "84912345678",
+    "escaped": "84912345678",
+    "why": "Có mã nước nhưng thiếu dấu cộng, hay gặp trong tệp xuất từ hệ thống nhắn tin. Thêm +84 vào trước sẽ ra +8484912345678. Số có thể có người dùng thật, không gọi hoặc nhắn tin tới.",
+    "why_en": "Has the country code but no plus sign, common in exports from messaging systems. Prefixing +84 gives +8484912345678. The number may belong to a real person: never call or text it.",
+    "level": "fact",
+    "check": {
+      "op": "phone_e164",
+      "expected": "+84912345678"
+    },
+    "sources": [
+      {
+        "title": "Google libphonenumber: PhoneNumberMetadata.xml (VN)",
+        "url": "https://raw.githubusercontent.com/google/libphonenumber/master/resources/PhoneNumberMetadata.xml"
       }
     ]
   },
@@ -3180,6 +3390,24 @@
     ]
   },
   {
+    "id": "money-025",
+    "category": "money",
+    "input": "hai mươi mốt triệu năm trăm nghìn đồng",
+    "escaped": "hai m\\u01B0\\u01A1i m\\u1ED1t tri\\u1EC7u n\\u0103m tr\\u0103m ngh\\u00ECn \\u0111\\u1ED3ng",
+    "why": "Số tiền bằng chữ trên hợp đồng, phiếu thu. \"Mốt\" là 1, \"lăm\" là 5, \"tư\" là 4 khi đứng sau hàng chục, nên bảng đổi từng chữ số sẽ thiếu.",
+    "why_en": "An amount in words, as on contracts and receipts. After the tens, 1 becomes \"mốt\", 5 \"lăm\" and 4 often \"tư\", so a digit-by-digit table is incomplete.",
+    "level": "choice",
+    "options": [
+      "Chỉ sinh phần bằng chữ từ số, không đọc ngược.",
+      "Đọc và so với phần bằng số, lệch thì báo."
+    ],
+    "options_en": [
+      "Only generate words from the number, never parse them.",
+      "Parse and compare with the figure, and flag a mismatch."
+    ],
+    "sources": []
+  },
+  {
     "id": "datetime-001",
     "category": "datetime",
     "input": "03/04/2025",
@@ -3569,6 +3797,52 @@
       {
         "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
         "url": "https://www.unicode.org/reports/tr15/"
+      }
+    ]
+  },
+  {
+    "id": "datetime-021",
+    "category": "datetime",
+    "input": "mùng 1 Tết Đinh Hợi",
+    "escaped": "m\\u00F9ng 1 T\\u1EBFt \\u0110inh H\\u1EE3i",
+    "why": "Ở Việt Nam là ngày 17/02/2007, ở Trung Quốc là 18/02/2007, vì hai nước tính theo hai múi giờ. Thư viện lịch Trung Quốc, kể cả lịch \"chinese\" của Intl, cho kết quả lệch một ngày.",
+    "why_en": "17 February 2007 in Vietnam but 18 February 2007 in China, because each country uses its own time zone. Chinese calendar libraries, including the \"chinese\" calendar in Intl, are off by one day.",
+    "level": "choice",
+    "options": [
+      "Dùng thư viện âm lịch tính theo giờ Việt Nam.",
+      "Dùng bảng ngày Tết đã kiểm tra."
+    ],
+    "options_en": [
+      "Use a lunar calendar library that computes in Vietnam time.",
+      "Use a checked table of Tết dates."
+    ],
+    "sources": [
+      {
+        "title": "Báo Nhân Dân: vì sao ngày âm lịch khác nhau trên một số loại lịch",
+        "url": "https://nhandan.vn/chung-quanh-thong-tin-ve-ngay-am-lich-khac-nhau-tren-mot-so-loai-lich-post489744.html"
+      }
+    ]
+  },
+  {
+    "id": "datetime-022",
+    "category": "datetime",
+    "input": "30/02 âm lịch",
+    "escaped": "30/02 \\u00E2m l\\u1ECBch",
+    "why": "Tháng âm có 29 hoặc 30 ngày, nên ngày 30/02 có thật ở một số năm. Lưu ngày giỗ bằng kiểu ngày dương lịch sẽ báo lỗi hoặc nhảy sang tháng 3.",
+    "why_en": "Lunar months have 29 or 30 days, so 30/02 exists in some years. Storing a memorial day in a Gregorian date type fails or rolls into March.",
+    "level": "choice",
+    "options": [
+      "Lưu ngày, tháng âm thành hai số riêng, kèm dấu hiệu tháng nhuận.",
+      "Chỉ nhận ngày dương lịch và nói rõ."
+    ],
+    "options_en": [
+      "Store lunar day and month as separate numbers, with a leap-month flag.",
+      "Accept only Gregorian dates and say so."
+    ],
+    "sources": [
+      {
+        "title": "Báo Nhân Dân: vì sao ngày âm lịch khác nhau trên một số loại lịch",
+        "url": "https://nhandan.vn/chung-quanh-thong-tin-ve-ngay-am-lich-khac-nhau-tren-mot-so-loai-lich-post489744.html"
       }
     ]
   }

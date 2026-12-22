@@ -370,3 +370,42 @@ level = "choice"
 options = ["Nhận ra và chuyển sang Unicode khi nhập dữ liệu cũ, có người kiểm tra lại.", "Từ chối và nói rõ cần chuyển mã trước."]
 options_en = ["Detect and convert to Unicode when importing old data, with a human check.", "Reject it and say it must be converted first."]
 sources = ["wiki-viet-computers"]
+
+[[case]]
+id = "unicode-041"
+input = "Ho\u031b\u0323p đo\u0302\u0300ng so\u0302\u0301 1.pdf"
+why = "Tên tệp dạng NFD, hay gặp với tệp đến từ máy Mac. Tìm theo tên gõ ở dạng NFC không ra, dù nhìn giống hệt."
+why_en = "A file name in NFD, often seen with files that come from a Mac. Searching with the name typed in NFC finds nothing, although it looks identical."
+level = "fact"
+check = { op = "same_text", other = "Hợp đồng số 1.pdf", expected = true }
+sources = ["uax15"]
+
+[[case]]
+id = "unicode-042"
+input = "Tieáng Vieät"
+why = "\"Tiếng Việt\" gõ bằng bảng mã VNI cũ, chỉ đọc được khi có phông tương ứng. Các ký tự đều hợp lệ trong Unicode nên bước kiểm tra chữ cái vẫn cho qua."
+why_en = "\"Tiếng Việt\" in the legacy VNI encoding, readable only with a matching font. Every character is valid Unicode, so a letters-only check lets it through."
+level = "choice"
+options = ["Nhận ra và chuyển sang Unicode khi nhập dữ liệu cũ, có người kiểm tra lại.", "Từ chối và nói rõ cần chuyển mã trước."]
+options_en = ["Detect and convert to Unicode when importing old data, with a human check.", "Reject it and say it must be converted first."]
+sources = ["wiki-viet-computers"]
+
+[[case]]
+id = "unicode-043"
+input = "Nguyá»…n VÄƒn An"
+why = "\"Nguyễn Văn An\" lưu bằng UTF-8 nhưng bị đọc theo Windows-1252, như khi mở tệp CSV sai bảng mã. Lưu lại lần nữa thì lỗi nằm luôn trong dữ liệu."
+why_en = "\"Nguyễn Văn An\" stored as UTF-8 but read as Windows-1252, as when a CSV file is opened with the wrong encoding. Saving it again makes the damage permanent."
+level = "choice"
+options = ["Nhận ra dấu hiệu này khi nhập tệp và hỏi lại bảng mã.", "Từ chối cả tệp, yêu cầu lưu lại bằng UTF-8."]
+options_en = ["Detect the pattern on import and ask for the encoding.", "Reject the file and ask for UTF-8."]
+sources = []
+
+[[case]]
+id = "unicode-044"
+input = "Nguyeenx Vawn An"
+why = "\"Nguyễn Văn An\" gõ kiểu Telex khi bộ gõ đang tắt. Chuỗi chỉ có chữ cái nên mọi bước kiểm tra đều cho qua."
+why_en = "\"Nguyễn Văn An\" typed in Telex style with the input method switched off. It contains only letters, so every check lets it through."
+level = "choice"
+options = ["Gợi ý tên đã chuyển dấu và để người dùng xác nhận.", "Lưu nguyên, hiện lại tên để người dùng tự kiểm tra."]
+options_en = ["Suggest the converted name and let the user confirm.", "Store as typed and show it back for the user to check."]
+sources = ["wiki-viet-computers"]

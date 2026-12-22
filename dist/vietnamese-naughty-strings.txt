@@ -29,6 +29,7 @@ Nguyễn Văn An
 Nguyễn Văn 5
 *
 Nguyễn × An
+   
 Hòa
 Đặng Đình Đức
 Ánh
@@ -69,6 +70,10 @@ Nguyễn​ An
 da nang
 Lân
 TiÕng ViÖt
+Hợp đồng số 1.pdf
+Tieáng Vieät
+Nguyá»…n VÄƒn An
+Nguyeenx Vawn An
 12/3/4A Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh
 12 Lê Lợi, Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh
 Phường Bến Nghé, Quận 1, Thành phố Hồ Chí Minh
@@ -90,6 +95,10 @@ Phường Tân Phú
 Tỉnh Đồng Nai
 12 Lê Lợi, P. Sài Gòn, TP.HCM
 12 Lê Lợi Phường Sài Gòn Thành phố Hồ Chí Minh
+Số 5, ngõ 12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh
+Quận 1
+12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam
+12 Lê Lợi, P. Bến Nghé, Q1, TP.HCM
 001300000001
 +84 912 345 678
 079099000001
@@ -111,6 +120,7 @@ Tỉnh Đồng Nai
 30O-123.45
 72A-123.45
 29-H1 123.45
+84912345678
 1.500.000
 1,5 triệu
 1.500
@@ -135,6 +145,7 @@ Tỉnh Đồng Nai
 1.500.000,50
 (1.500.000)
 1.500.000 VNĐ
+hai mươi mốt triệu năm trăm nghìn đồng
 03/04/2025
 01/01/2025 06:30
 31/12/2025
@@ -155,3 +166,5 @@ ngày 03 tháng 4 năm 2025
 Thứ 2
 Asia/Saigon
 ngày 03 tháng 4 năm 2025
+mùng 1 Tết Đinh Hợi
+30/02 âm lịch

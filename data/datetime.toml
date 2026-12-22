@@ -185,3 +185,23 @@ why_en = "The same written-out date in NFD. A pattern that looks for \"ngày\", 
 level = "fact"
 check = { op = "parse_date", expected = "2025-04-03" }
 sources = ["decree-30", "uax15"]
+
+[[case]]
+id = "datetime-021"
+input = "mùng 1 Tết Đinh Hợi"
+why = "Ở Việt Nam là ngày 17/02/2007, ở Trung Quốc là 18/02/2007, vì hai nước tính theo hai múi giờ. Thư viện lịch Trung Quốc, kể cả lịch \"chinese\" của Intl, cho kết quả lệch một ngày."
+why_en = "17 February 2007 in Vietnam but 18 February 2007 in China, because each country uses its own time zone. Chinese calendar libraries, including the \"chinese\" calendar in Intl, are off by one day."
+level = "choice"
+options = ["Dùng thư viện âm lịch tính theo giờ Việt Nam.", "Dùng bảng ngày Tết đã kiểm tra."]
+options_en = ["Use a lunar calendar library that computes in Vietnam time.", "Use a checked table of Tết dates."]
+sources = ["lunar-calendar"]
+
+[[case]]
+id = "datetime-022"
+input = "30/02 âm lịch"
+why = "Tháng âm có 29 hoặc 30 ngày, nên ngày 30/02 có thật ở một số năm. Lưu ngày giỗ bằng kiểu ngày dương lịch sẽ báo lỗi hoặc nhảy sang tháng 3."
+why_en = "Lunar months have 29 or 30 days, so 30/02 exists in some years. Storing a memorial day in a Gregorian date type fails or rolls into March."
+level = "choice"
+options = ["Lưu ngày, tháng âm thành hai số riêng, kèm dấu hiệu tháng nhuận.", "Chỉ nhận ngày dương lịch và nói rõ."]
+options_en = ["Store lunar day and month as separate numbers, with a leap-month flag.", "Accept only Gregorian dates and say so."]
+sources = ["lunar-calendar"]

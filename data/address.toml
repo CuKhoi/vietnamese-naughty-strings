@@ -197,3 +197,41 @@ level = "choice"
 options = ["Tìm tên tỉnh rồi tên xã/phường từ cuối chuỗi.", "Yêu cầu chọn tỉnh và xã/phường từ danh sách."]
 options_en = ["Find the province, then the commune, from the end of the string.", "Ask the user to pick the province and commune from a list."]
 sources = []
+
+[[case]]
+id = "address-022"
+input = "Số 5, ngõ 12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh"
+why = "Phần số nhà, đường cũng có dấu phẩy. Tách từ trái sang và coi phần thứ hai là phường sẽ lưu \"ngõ 12 Lê Lợi\" thành phường."
+why_en = "The street part has a comma too. Splitting from the left and taking the second part as the ward stores \"ngõ 12 Lê Lợi\" as the ward."
+level = "fact"
+check = { op = "split_address", levels = 2, expected = { detail = "Số 5, ngõ 12 Lê Lợi", commune = "Phường Sài Gòn", province = "Thành phố Hồ Chí Minh" } }
+sources = ["address-guide", "ubtvqh-1685"]
+
+[[case]]
+id = "address-023"
+input = "Qua\u0323\u0302n 1"
+why = "Dạng NFD. Code dò chữ \"Quận\" gõ ở dạng NFC để nhận ra cấp huyện sẽ bỏ sót, rồi xếp quận vào ô phường."
+why_en = "In NFD. Code that looks for \"Quận\" typed in NFC to spot the district level misses it, then files the district as a ward."
+level = "fact"
+check = { op = "same_text", other = "Quận 1", expected = true }
+sources = ["uax15"]
+
+[[case]]
+id = "address-024"
+input = "12 Lê Lợi, Phường Sài Gòn, Thành phố Hồ Chí Minh, Việt Nam"
+why = "Địa chỉ chép từ bản đồ thường có tên nước ở cuối. Code lấy phần cuối làm tỉnh sẽ lưu tỉnh là \"Việt Nam\"."
+why_en = "Addresses copied from maps often end with the country. Code that takes the last part as the province stores \"Việt Nam\" as the province."
+level = "choice"
+options = ["Bỏ tên nước rồi mới tách.", "Lưu tên nước vào ô riêng."]
+options_en = ["Drop the country before splitting.", "Store the country in its own field."]
+sources = []
+
+[[case]]
+id = "address-025"
+input = "12 Lê Lợi, P. Bến Nghé, Q1, TP.HCM"
+why = "Địa chỉ cũ viết tắt: Q1, Q.1, Q. 1 và Quận 1 là một. Code chỉ nhận chữ \"Quận\" sẽ tách sai cấp."
+why_en = "An old address with abbreviations: Q1, Q.1, Q. 1 and Quận 1 are the same. Code that only knows \"Quận\" splits the levels wrongly."
+level = "choice"
+options = ["Đổi chữ viết tắt về dạng đầy đủ trước khi tách.", "Dùng danh sách chọn thay cho ô gõ tự do."]
+options_en = ["Expand abbreviations before splitting.", "Use a picker instead of free text."]
+sources = []
