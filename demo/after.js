@@ -210,7 +210,7 @@ function parseField(field, text) {
   if (field === 'appointmentUtc') return { appointmentUtc: toUtc(text) };
   if (field === 'address') {
     const parts = text.split(',').map(part => part.trim());
-// ponytail: guesses levels from free text; a real product should offer a picker backed by the official list.
+    // Guesses levels from free text; a real product should offer a picker backed by the official list.
     if (/^việt nam$/iu.test(parts.at(-1))) parts.pop();
     requireValue(parts.length >= 2);
     const district = /^(?:(?:quận|huyện|thị xã|thành phố|q|h|tx|tp)(?=[\s.])|q\d)/iu.test(parts.at(-2));
