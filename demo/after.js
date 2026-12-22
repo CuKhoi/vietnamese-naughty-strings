@@ -174,6 +174,8 @@ const graphemes = text => [...segmenter.segment(text)].map(part => part.segment)
 function isDuplicate(text) { return names.some(name => name.normalize('NFC') === text.normalize('NFC')); }
 function sortNames() { names.sort(collator.compare); }
 function parseField(field, text) {
+  // Names keep their original form until each output is computed; the rest is matched against NFC words.
+  if (field !== 'name') text = text.normalize('NFC');
   if (field === 'name') {
     requireValue(/\p{L}/u.test(text) && /^[\p{L}\p{M} .\-'’ʼ]+$/u.test(text));
     return { name: text.normalize('NFC'), nameUpper: text.toUpperCase(),
@@ -209,7 +211,7 @@ function parseField(field, text) {
   if (field === 'address') {
     const parts = text.split(',').map(part => part.trim());
     requireValue(parts.length >= 2);
-    const district = /^(quận|huyện|thị xã|thành phố|district)(?=\s|$)/iu.test(parts.at(-2));
+    const district = /^(?:(?:quận|huyện|thị xã|thành phố)(?=\s)|(?:q|h|tx|tp)\.)/iu.test(parts.at(-2));
     const levels = district ? 3 : 2;
     requireValue(parts.length >= levels);
     const output = { detail: parts.slice(0, -levels).join(', '), commune: parts.at(-levels) };

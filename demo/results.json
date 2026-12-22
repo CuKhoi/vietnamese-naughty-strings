@@ -1,7 +1,7 @@
 {
   "before": {
     "passed": 30,
-    "failed": 63,
+    "failed": 64,
     "skipped": 63,
     "cases": [
       {
@@ -1024,11 +1024,17 @@
         "id": "datetime-019",
         "status": "skipped",
         "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-020",
+        "status": "failed",
+        "got": null,
+        "expected": "2025-04-03"
       }
     ]
   },
   "after": {
-    "passed": 93,
+    "passed": 94,
     "failed": 0,
     "skipped": 63,
     "cases": [
@@ -2092,6 +2098,12 @@
         "id": "datetime-019",
         "status": "skipped",
         "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-020",
+        "status": "passed",
+        "got": "2025-04-03",
+        "expected": "2025-04-03"
       }
     ]
   }
