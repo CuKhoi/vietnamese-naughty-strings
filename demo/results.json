@@ -1,8 +1,8 @@
 {
   "before": {
     "passed": 30,
-    "failed": 64,
-    "skipped": 63,
+    "failed": 67,
+    "skipped": 73,
     "cases": [
       {
         "id": "name-001",
@@ -173,6 +173,12 @@
       },
       {
         "id": "name-031",
+        "status": "failed",
+        "got": true,
+        "expected": false
+      },
+      {
+        "id": "name-032",
         "status": "failed",
         "got": true,
         "expected": false
@@ -494,6 +500,26 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "unicode-041",
+        "status": "skipped",
+        "reason": "No form field for same_text."
+      },
+      {
+        "id": "unicode-042",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-043",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-044",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "address-001",
         "status": "failed",
         "got": null,
@@ -661,6 +687,36 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "address-022",
+        "status": "failed",
+        "got": {
+          "detail": "Số 5",
+          "commune": "ngõ 12 Lê Lợi",
+          "district": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "Số 5, ngõ 12 Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-023",
+        "status": "skipped",
+        "reason": "No form field for same_text."
+      },
+      {
+        "id": "address-024",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-025",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "identity-001",
         "status": "failed",
         "got": null,
@@ -782,6 +838,12 @@
         "id": "identity-021",
         "status": "skipped",
         "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-022",
+        "status": "failed",
+        "got": null,
+        "expected": "+84912345678"
       },
       {
         "id": "money-001",
@@ -918,6 +980,11 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "money-025",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "datetime-001",
         "status": "failed",
         "got": "2025-03-03",
@@ -1030,13 +1097,23 @@
         "status": "failed",
         "got": null,
         "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
       }
     ]
   },
   "after": {
-    "passed": 94,
+    "passed": 97,
     "failed": 0,
-    "skipped": 63,
+    "skipped": 73,
     "cases": [
       {
         "id": "name-001",
@@ -1207,6 +1284,12 @@
       },
       {
         "id": "name-031",
+        "status": "passed",
+        "got": false,
+        "expected": false
+      },
+      {
+        "id": "name-032",
         "status": "passed",
         "got": false,
         "expected": false
@@ -1528,6 +1611,26 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "unicode-041",
+        "status": "skipped",
+        "reason": "No form field for same_text."
+      },
+      {
+        "id": "unicode-042",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-043",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "unicode-044",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "address-001",
         "status": "passed",
         "got": {
@@ -1727,6 +1830,35 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "address-022",
+        "status": "passed",
+        "got": {
+          "detail": "Số 5, ngõ 12 Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        },
+        "expected": {
+          "detail": "Số 5, ngõ 12 Lê Lợi",
+          "commune": "Phường Sài Gòn",
+          "province": "Thành phố Hồ Chí Minh"
+        }
+      },
+      {
+        "id": "address-023",
+        "status": "skipped",
+        "reason": "No form field for same_text."
+      },
+      {
+        "id": "address-024",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "address-025",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "identity-001",
         "status": "passed",
         "got": {
@@ -1856,6 +1988,12 @@
         "id": "identity-021",
         "status": "skipped",
         "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "identity-022",
+        "status": "passed",
+        "got": "+84912345678",
+        "expected": "+84912345678"
       },
       {
         "id": "money-001",
@@ -1992,6 +2130,11 @@
         "reason": "Product choice; no reference result."
       },
       {
+        "id": "money-025",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
         "id": "datetime-001",
         "status": "passed",
         "got": "2025-04-03",
@@ -2104,6 +2247,16 @@
         "status": "passed",
         "got": "2025-04-03",
         "expected": "2025-04-03"
+      },
+      {
+        "id": "datetime-021",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
+      },
+      {
+        "id": "datetime-022",
+        "status": "skipped",
+        "reason": "Product choice; no reference result."
       }
     ]
   }

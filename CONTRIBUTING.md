@@ -18,7 +18,7 @@ Cần Python 3.11 trở lên và Node 20 trở lên, không phải cài thêm g�
 
 3. Nguồn mới thì khai báo trong `data/sources.toml`.
 4. Chạy `npm run build`, rồi `npm test`.
-5. Gửi pull request, gồm cả tệp trong `dist/`.
+5. Gửi pull request, gồm cả tệp trong `dist/`. Số mẫu trong README do `npm run build` tự cập nhật.
 
 ## fact hay choice?
 

@@ -80,18 +80,36 @@ def generate(root=ROOT):
     }
 
 
+def readme(text, cases):
+    """Refresh the case counts, so adding a case never means editing a README."""
+    count = lambda key, value: sum(case[key] == value for case in cases)
+    rules = [(rf"(`{name}`\)? \| )\d+", count("category", name)) for name in dict.fromkeys(case["category"] for case in cases)]
+    rules += [(r"(\*\*|a set of )\d+(?= (?:mẫu tiếng Việt|Vietnamese strings))", len(cases)),
+              (r"(`fact`, |breaks things\*\*\. )\d+(?= (?:mẫu|cases))", count("level", "fact")),
+              (r"(`choice`, |the other )\d+(?= (?:mẫu|depend))", count("level", "choice"))]
+    for pattern, number in rules:
+        text, found = re.subn(pattern, rf"\g<1>{number}", text)
+        if found != 1:
+            raise ValueError(f"README: expected one match for {pattern}, found {found}")
+    return text
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="compare dist without writing")
     args = parser.parse_args()
     try:
         outputs = generate()
+        cases = json.loads(outputs["vietnamese-naughty-strings.json"])
+        outputs = {f"dist/{name}": content for name, content in outputs.items()}
+        for name in ("README.md", "README.en.md"):
+            outputs[name] = readme((ROOT / name).read_text(encoding="utf-8"), cases).encode()
         different = []
         for name, content in outputs.items():
-            path = ROOT / "dist" / name
+            path = ROOT / name
             if args.check:
                 if not path.exists() or path.read_bytes() != content:
-                    different.append(f"dist/{name}")
+                    different.append(name)
             else:
                 path.parent.mkdir(exist_ok=True)
                 path.write_bytes(content)
@@ -100,7 +118,7 @@ def main():
     except (ValueError, OSError, KeyError) as error:
         print(f"build: {error}", file=sys.stderr)
         return 1
-    print("build: dist is current" if args.check else "build: wrote 2 files")
+    print("build: dist and README counts are current" if args.check else "build: wrote dist and README counts")
     return 0
 
 

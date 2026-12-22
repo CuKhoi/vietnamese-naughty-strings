@@ -34,7 +34,8 @@ async function checkSide(browser, side) {
   const results = { passed: 0, failed: 0, skipped: 0, cases: [] };
   for (const item of cases) {
     const { check } = item;
-    const mapped = check && mapping[check.op];
+    // Duplicate detection is tried on the name field, so file names and districts do not belong there.
+    const mapped = check && !(check.op === 'same_text' && /\d/.test(item.input)) && mapping[check.op];
     if (item.level === 'choice' || !mapped) {
       results.skipped++;
       results.cases.push({ id: item.id, status: 'skipped', reason: item.level === 'choice'
@@ -83,6 +84,36 @@ async function checkSide(browser, side) {
   await page.close();
   return results;
 }
+async function updateReadmes({ before, after }) {
+  const score = ({ cases }, groups) => {
+    const run = cases.filter(item => item.status !== 'skipped' && (!groups || groups.includes(item.id.split('-')[0])));
+    return `${run.filter(item => item.status === 'passed').length}/${run.length}`;
+  };
+  const total = before.passed + before.failed;
+  const rows = { 'Tên người': 'name', 'Dấu tiếng Việt': 'unicode', 'Địa chỉ': 'address', 'Điện thoại, căn cước': 'identity', 'Tiền': 'money', 'Ngày giờ': 'datetime' };
+  const rules = {
+    'README.md': [
+      ...Object.entries(rows).map(([label, group]) => [new RegExp(`(\\| ${label} \\| )\\d+/\\d+ \\| \\d+/\\d+`), `$1${score(before, [group])} | ${score(after, [group])}`]),
+      [/(\| \*\*Tổng\*\* \| ).*/, `$1**${score(before)}** | **${score(after)}** |`],
+      [/đúng \d+ trên \d+ mẫu; (.*?)đúng \d+ trên \d+ mẫu/, `đúng ${before.passed} trên ${total} mẫu; $1đúng ${after.passed} trên ${total} mẫu`],
+      [/^\d+( mẫu còn lại không tính điểm.*?nên )\d+\/\d+/m, `${before.skipped}$1${score(after)}`],
+    ],
+    'README.en.md': [
+      [/gets \d+ of \d+ cases right; the fixed one gets \d+ of \d+/, `gets ${before.passed} of ${total} cases right; the fixed one gets ${after.passed} of ${total}`],
+      [/The \d+ cases that fit/, `The ${total} cases that fit`],
+      [/The other \d+ are not counted/, `The other ${before.skipped} are not counted`],
+    ],
+  };
+  for (const [name, list] of Object.entries(rules)) {
+    const file = new URL(`../${name}`, here);
+    let text = await readFile(file, 'utf8');
+    for (const [pattern, value] of list) {
+      if (!pattern.test(text)) throw new Error(`${name}: no match for ${pattern}`);
+      text = text.replace(pattern, value);
+    }
+    await writeFile(file, text);
+  }
+}
 async function takePictures(browser, results) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2, timezoneId: 'Asia/Ho_Chi_Minh' });
   const record = { name: "H'Hen Niê", appointmentUtc: '15/01/2026 08:30',
@@ -119,6 +150,7 @@ try {
       if (item.status === 'skipped') console.log(`  ${item.id}: skipped — ${item.reason}`);
     }
   }
+  await updateReadmes(results);
   await takePictures(browser, results);
   process.exitCode = after.failed > 0 || before.failed === 0 ? 1 : 0;
 } catch (error) {
