@@ -29,6 +29,7 @@ Each case has `id`, `category`, `input`, `why`, `level` and either:
 2. **Match cases to code.** For each place, pick the cases whose `check.op` tests that behaviour. Skip categories the project does not handle, and say so. Do not demand features it does not claim to have: a field that only takes digits does not have to understand "1,5 triệu", but it must refuse it instead of storing 1.
 3. **Run the real code.** Prefer importing the project's own function and calling it with `input`. If it is not exported, load the original file in a sandbox (for example `node:vm` with a small stub of the page) or drive the local page in a browser. Do not retype the function: a copy proves nothing about the project. Compare with `check.expected` using the same meaning as the reference logic. Run all matching cases, not only the ones you expect to fail.
 4. **Recheck each failure.** Confirm the input reached the code unchanged (NFD strings are easily normalized by an editor or shell: read them from the JSON file) and that the result is wrong for a user, not merely in a different format. Drop findings that do not survive.
+   You may try variants of your own (the same input in NFD, another common spelling). Report one as a bug only if the code stores something wrong or refuses input it claims to accept, and mark it "ngoài bộ mẫu" (not in the dataset). If the right behaviour depends on a business rule nobody stated, such as whether a deposit may be negative, it is a product choice, not a bug.
 5. **Report.**
 
 ## Report format
@@ -44,7 +45,7 @@ Give the command or script that reproduces them.
 
 **Nghi ngờ, chưa chạy** (suspected): found by reading only. Say why it was not run and what would confirm it.
 
-**Cần bạn quyết định** (product choices): `choice` cases that matter here, with the options. Not counted as failures.
+**Cần bạn quyết định** (product choices): `choice` cases and unstated business rules that matter here, with the options. Not counted as failures.
 
 **Không kiểm tra**: what was skipped and why.
 
