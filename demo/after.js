@@ -211,9 +211,9 @@ function parseField(field, text) {
   if (field === 'address') {
     const parts = text.split(',').map(part => part.trim());
     requireValue(parts.length >= 2);
-    const district = /^(?:(?:quận|huyện|thị xã|thành phố)(?=\s)|(?:q|h|tx|tp)\.)/iu.test(parts.at(-2));
+    const district = /^(?:(?:quận|huyện|thị xã|thành phố)(?=\s)|(?:q|h|tx|tp)\.|q\d)/iu.test(parts.at(-2));
     const levels = district ? 3 : 2;
-    requireValue(parts.length >= levels);
+    requireValue(parts.length >= levels && parts.slice(-levels).every(Boolean));
     const output = { detail: parts.slice(0, -levels).join(', '), commune: parts.at(-levels) };
     if (levels === 3) output.district = parts.at(-2);
     output.addressProvince = parts.at(-1);
