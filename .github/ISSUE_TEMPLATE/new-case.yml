@@ -1,0 +1,42 @@
+name: Góp một mẫu mới / Suggest a case
+description: Một chuỗi tiếng Việt làm phần mềm bị lỗi. A Vietnamese string that breaks software.
+title: "[Mẫu mới] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Xin đừng gửi thông tin của người thật (họ tên kèm số điện thoại, căn cước, địa chỉ) và đừng nêu tên công ty bị lỗi.
+        Please do not post real people's data or name the company whose software failed.
+  - type: input
+    id: input
+    attributes:
+      label: Chuỗi nhập / Input
+      description: Nếu có dấu rời hoặc ký tự vô hình, ghi dạng \uXXXX.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Nhóm / Category
+      options: [name, unicode, address, identity, money, datetime]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Vì sao dễ lỗi / Why it breaks
+      description: Đoạn code hoặc cách làm nào cho kết quả sai, và sai thế nào.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kết quả đúng / Correct result
+      description: Nếu tùy sản phẩm, hãy nêu ít nhất hai cách xử lý hợp lý.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Nguồn / Source
+      description: Văn bản nhà nước, Unicode, CLDR... Không có nguồn thì mẫu sẽ được xếp là "choice".
