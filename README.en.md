@@ -2,11 +2,11 @@
 
 [Tiếng Việt](README.md)
 
-![The same sign-up form twice: the broken one rejects the name H'Hen Niê and gets 30 of 93 cases right; the fixed one gets 93 of 93](demo/screenshot.png)
+![The same sign-up form twice: the broken one rejects the name H'Hen Niê and gets 30 of 94 cases right; the fixed one gets 94 of 94](demo/screenshot.png)
 
 `vietnamese-naughty-strings` is a set of 157 Vietnamese strings that often break software: names, diacritics, addresses, phone numbers, citizen IDs, plates, money, dates. Every case says **why it breaks things**. 106 cases have a **correct result** with sources; the other 51 depend on the product and list reasonable ways to handle them.
 
-The picture shows a real run. The 93 cases that fit a field on the form were typed into both versions through a browser. The other 63 are not counted, because the form has nowhere to test them or because they have no single right answer.
+The picture shows a real run. The 94 cases that fit a field on the form were typed into both versions through a browser. The other 63 are not counted, because the form has nowhere to test them or because they have no single right answer.
 
 ## Two-minute start
 

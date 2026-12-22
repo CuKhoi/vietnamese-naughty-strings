@@ -2,11 +2,11 @@
 
 [English](README.en.md)
 
-![Cùng một form đăng ký: bản có lỗi từ chối tên H'Hen Niê, đúng 30 trên 93 mẫu; bản đã sửa đúng 93 trên 93 mẫu](demo/screenshot.png)
+![Cùng một form đăng ký: bản có lỗi từ chối tên H'Hen Niê, đúng 30 trên 94 mẫu; bản đã sửa đúng 94 trên 94 mẫu](demo/screenshot.png)
 
 `vietnamese-naughty-strings` là 157 mẫu tiếng Việt hay làm phần mềm bị lỗi: tên người, dấu, địa chỉ, số điện thoại, căn cước, biển số, tiền, ngày giờ. Mỗi mẫu nói rõ **vì sao dễ lỗi**. 106 mẫu có **kết quả đúng** kèm nguồn; 51 mẫu tùy từng sản phẩm thì nêu các cách xử lý hợp lý.
 
-Ảnh trên là kết quả chạy thật: 93 mẫu có ô tương ứng trên form được gõ vào cả hai bản qua trình duyệt. 63 mẫu còn lại không tính, vì form không có chỗ thử hoặc vì mẫu không có một đáp án duy nhất.
+Ảnh trên là kết quả chạy thật: 94 mẫu có ô tương ứng trên form được gõ vào cả hai bản qua trình duyệt. 63 mẫu còn lại không tính, vì form không có chỗ thử hoặc vì mẫu không có một đáp án duy nhất.
 
 ## Dùng trong 2 phút
 
