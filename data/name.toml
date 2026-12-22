@@ -1,6 +1,6 @@
 # Personal names. The names are fine; it is the software that needs fixing.
-# Names here are composed from clan names, markers and given names found in the
-# cited sources. They are not meant to refer to anyone.
+# Names combine clan names and markers from the cited sources with common given
+# names. They are not meant to refer to anyone.
 
 [[case]]
 id = "name-001"
@@ -268,8 +268,8 @@ sources = ["wiki-vietnamese-name-en"]
 [[case]]
 id = "name-029"
 input = "Nguyễn Văn 5"
-why = "Luật không cho đặt tên bằng số. Bộ lọc dùng \\w hoặc isalnum() lại cho qua."
-why_en = "The law does not allow digits as a name. Filters built on \\w or isalnum() let this through."
+why = "Luật không cho đặt tên bằng số. Trong Python, \\w khớp cả chữ số, nên re.fullmatch(r'[\\w ]+', ten) vẫn cho qua."
+why_en = "The law does not allow digits as a name. In Python \\w also matches digits, so re.fullmatch(r'[\\w ]+', name) lets this through."
 level = "fact"
 check = { op = "valid_name", expected = false }
 sources = ["civil-code-26"]

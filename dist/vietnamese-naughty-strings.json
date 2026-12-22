@@ -667,8 +667,8 @@
     "category": "name",
     "input": "Nguyễn Văn 5",
     "escaped": "Nguy\\u1EC5n V\\u0103n 5",
-    "why": "Luật không cho đặt tên bằng số. Bộ lọc dùng \\w hoặc isalnum() lại cho qua.",
-    "why_en": "The law does not allow digits as a name. Filters built on \\w or isalnum() let this through.",
+    "why": "Luật không cho đặt tên bằng số. Trong Python, \\w khớp cả chữ số, nên re.fullmatch(r'[\\w ]+', ten) vẫn cho qua.",
+    "why_en": "The law does not allow digits as a name. In Python \\w also matches digits, so re.fullmatch(r'[\\w ]+', name) lets this through.",
     "level": "fact",
     "check": {
       "op": "valid_name",
@@ -3393,8 +3393,8 @@
     "category": "datetime",
     "input": "01/03/2024 06:59",
     "escaped": "01/03/2024 06:59",
-    "why": "Theo UTC giờ này còn là ngày 29/02. Cộng trừ ngày trên giờ UTC rồi mới đổi lại dễ lệch quanh ngày nhuận.",
-    "why_en": "In UTC this is still 29 February. Date arithmetic done in UTC and converted later goes wrong around the leap day.",
+    "why": "Theo UTC giờ này còn là ngày 29/02. Lấy ngày từ chuỗi UTC sẽ ra 29/02 thay vì 01/03, rơi cả sang tháng khác.",
+    "why_en": "In UTC this is still 29 February. Taking the date from the UTC string gives 29 February instead of 1 March, which is even a different month.",
     "level": "fact",
     "check": {
       "op": "to_utc",
@@ -3412,8 +3412,8 @@
     "category": "datetime",
     "input": "01/06/1975 08:00",
     "escaped": "01/06/1975 08:00",
-    "why": "Trước ngày 13/6/1975, múi giờ Asia/Ho_Chi_Minh trong tzdb là UTC+8. Trừ cứng 7 giờ sẽ sai với giờ sinh cũ.",
-    "why_en": "Before 13 June 1975 tzdb has Asia/Ho_Chi_Minh at UTC+8. Subtracting a fixed 7 hours is wrong for old birth times.",
+    "why": "Ngày này múi giờ Asia/Ho_Chi_Minh trong tzdb là UTC+8, đến 13/6/1975 mới về UTC+7. Các giai đoạn trước đó còn đổi nhiều lần. Trừ cứng 7 giờ sẽ sai với giờ sinh cũ.",
+    "why_en": "On this date tzdb has Asia/Ho_Chi_Minh at UTC+8; it returned to UTC+7 on 13 June 1975, and changed several times before that. Subtracting a fixed 7 hours is wrong for old birth times.",
     "level": "fact",
     "check": {
       "op": "to_utc",
@@ -3508,8 +3508,8 @@
     "category": "datetime",
     "input": "Thứ 2",
     "escaped": "Th\\u1EE9 2",
-    "why": "CLDR viết tắt Monday là \"Thứ 2\", còn getDay() của JavaScript cho Monday là 1. Lấy số trong tên thứ làm chỉ số sẽ lệch một ngày.",
-    "why_en": "CLDR abbreviates Monday as \"Thứ 2\" (day 2), while JavaScript's getDay() returns 1 for Monday. Using the number in the name as an index is off by one.",
+    "why": "Người Việt hay viết Monday là \"Thứ 2\", còn getDay() của JavaScript cho Monday là 1. Lấy số trong tên thứ làm chỉ số sẽ lệch một ngày.",
+    "why_en": "Vietnamese often writes Monday as \"Thứ 2\" (day 2), while JavaScript's getDay() returns 1 for Monday. Using the number in the name as an index is off by one.",
     "level": "choice",
     "options": [
       "Tra tên thứ bằng bảng, không tính từ con số.",
@@ -3546,6 +3546,29 @@
       {
         "title": "IANA Time Zone Database: backward",
         "url": "https://raw.githubusercontent.com/eggert/tz/main/backward"
+      }
+    ]
+  },
+  {
+    "id": "datetime-020",
+    "category": "datetime",
+    "input": "ngày 03 tháng 4 năm 2025",
+    "escaped": "nga\\u0300y 03 tha\\u0301ng 4 na\\u0306m 2025",
+    "why": "Cùng ngày viết bằng chữ nhưng ở dạng NFD. Biểu thức tìm chữ \"ngày\", \"tháng\", \"năm\" gõ ở dạng NFC không khớp, dù nhìn giống hệt.",
+    "why_en": "The same written-out date in NFD. A pattern that looks for \"ngày\", \"tháng\" and \"năm\" typed in NFC does not match, although the text looks identical.",
+    "level": "fact",
+    "check": {
+      "op": "parse_date",
+      "expected": "2025-04-03"
+    },
+    "sources": [
+      {
+        "title": "Nghị định 30/2020/NĐ-CP về công tác văn thư",
+        "url": "https://m.ctu.edu.vn/images/upload/vbdh/vbctu/Nghi_dinh_30_cua_Thu_tuong_Chinh_phu.pdf"
+      },
+      {
+        "title": "Unicode Standard Annex #15: Unicode Normalization Forms",
+        "url": "https://www.unicode.org/reports/tr15/"
       }
     ]
   }
